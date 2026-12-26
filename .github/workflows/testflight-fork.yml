@@ -50,14 +50,14 @@ jobs:
           path: ios-client
           submodules: recursive
 
+      # The fork carries no release tags, and the SDK version comes from them.
       - name: Fetch netbird history and tags
         working-directory: ios-client/netbird-core
         run: |
           if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
-            git fetch --unshallow --tags
-          else
-            git fetch --tags
+            git fetch --unshallow
           fi
+          git fetch https://github.com/netbirdio/netbird.git 'refs/tags/v*:refs/tags/v*'
 
       - name: Setup Go
         uses: actions/setup-go@v5
