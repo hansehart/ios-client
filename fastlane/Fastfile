@@ -1,0 +1,125 @@
+# Signs the app with the fork owner's Apple team for TestFlight.
+# This file lives on the fork's testflight branch only.
+
+require 'base64'
+require 'openssl'
+require 'xcodeproj'
+
+ROOT = File.expand_path('..', __dir__)
+UPSTREAM_ID = 'io.netbird.app'
+APP_TARGETS = {
+  'NetBird' => '',
+  'NetbirdNetworkExtension' => '.NetbirdNetworkExtension',
+  'NetBirdWidgetExtensionExtension' => '.NetBirdWidgetExtension'
+}.freeze
+
+desc 'Rewrite the identifiers, install the certificate and profiles, write ExportOptions.plist'
+lane :setup_signing do
+  api = Spaceship::ConnectAPI
+  api.token = api::Token.create(
+    key_id: ENV.fetch('API_KEY_ID'),
+    issuer_id: ENV.fetch('API_ISSUER_ID'),
+    key: ENV.fetch('API_PRIVATE_KEY')
+  )
+  app_id = ENV.fetch('APP_ID')
+  team_id = ENV.fetch('TEAM_ID')
+
+  rewrite_identifiers(app_id)
+  certificate = install_certificate(api)
+
+  project = Xcodeproj::Project.open(File.join(ROOT, 'NetBird.xcodeproj'))
+  profiles = APP_TARGETS.to_h do |name, suffix|
+    identifier = app_id + suffix
+    profile_name = install_profile(api, identifier, certificate)
+    target = project.targets.find { |t| t.name == name } || UI.user_error!("No target #{name}")
+    target.build_configurations.each do |config|
+      config.build_settings.merge!(
+        'CODE_SIGN_STYLE' => 'Manual',
+        'CODE_SIGN_IDENTITY' => 'Apple Distribution',
+        'DEVELOPMENT_TEAM' => team_id,
+        'PRODUCT_BUNDLE_IDENTIFIER' => identifier,
+        'PROVISIONING_PROFILE_SPECIFIER' => profile_name
+      )
+    end
+    [identifier, profile_name]
+  end
+  project.save
+
+  Xcodeproj::Plist.write_to_path(
+    {
+      'method' => 'app-store-connect',
+      'destination' => 'upload',
+      'signingStyle' => 'manual',
+      'teamID' => team_id,
+      'uploadSymbols' => true,
+      'provisioningProfiles' => profiles
+    },
+    File.join(ROOT, 'ExportOptions.plist')
+  )
+end
+
+# The app group is spelled out in the entitlements, the extension's Info.plist
+# and the sources. The bundle identifiers follow from the target settings.
+def rewrite_identifiers(app_id)
+  files = Dir.chdir(ROOT) { `git ls-files -z -- '*.swift' '*.entitlements' '*.plist'`.split("\0") }
+  files.each do |file|
+    path = File.join(ROOT, file)
+    text = File.read(path)
+    changed = text.gsub(/group\.#{Regexp.escape(UPSTREAM_ID)}\b/, "group.#{app_id}")
+    File.write(path, changed) unless changed == text
+  end
+end
+
+# Reuses the distribution certificate that belongs to the signing key, so that
+# repeated builds share one certificate.
+def install_certificate(api)
+  key = OpenSSL::PKey::RSA.new(ENV.fetch('SIGNING_KEY'))
+  type = api::Certificate::CertificateType::DISTRIBUTION
+  certificate = api::Certificate.all(filter: { certificateType: type }).find do |c|
+    c.valid? && x509(c).public_key.to_der == key.public_key.to_der
+  end
+  certificate ||= api::Certificate.create(certificate_type: type, csr_content: signing_request(key).to_pem)
+
+  keychain = ENV.fetch('KEYCHAIN_PATH')
+  dir = ENV.fetch('RUNNER_TEMP')
+  { 'signing.pem' => key.to_pem, 'signing.cer' => x509(certificate).to_der }.each do |name, content|
+    path = File.join(dir, name)
+    File.binwrite(path, content)
+    sh('security', 'import', path, '-k', keychain, '-T', '/usr/bin/codesign', '-T', '/usr/bin/security', log: false)
+    File.delete(path)
+  end
+  FastlaneCore::CertChecker.install_missing_wwdr_certificates(in_keychain: keychain)
+  certificate
+end
+
+def x509(certificate)
+  OpenSSL::X509::Certificate.new(Base64.decode64(certificate.certificate_content))
+end
+
+def signing_request(key)
+  csr = OpenSSL::X509::Request.new
+  csr.version = 0
+  csr.subject = OpenSSL::X509::Name.new([['CN', 'NetBird TestFlight', OpenSSL::ASN1::UTF8STRING]])
+  csr.public_key = key.public_key
+  csr.sign(key, OpenSSL::Digest.new('SHA256'))
+  csr
+end
+
+# Creates the profile anew on every build, so it always carries the current
+# capabilities of the identifier.
+def install_profile(api, identifier, certificate)
+  bundle_id = api::BundleId.find(identifier) ||
+              UI.user_error!("Register the identifier #{identifier} in the Apple developer portal first")
+  name = "#{identifier} TestFlight"
+  api::Profile.all(filter: { name: name }).select { |p| p.name == name }.each(&:delete!)
+  profile = api::Profile.create(
+    name: name,
+    profile_type: api::Profile::ProfileType::IOS_APP_STORE,
+    bundle_id_id: bundle_id.id,
+    certificate_ids: [certificate.id]
+  )
+  path = File.join(ENV.fetch('RUNNER_TEMP'), "#{identifier}.mobileprovision")
+  File.binwrite(path, Base64.decode64(profile.profile_content))
+  FastlaneCore::ProvisioningProfile.install(path, ENV.fetch('KEYCHAIN_PATH'))
+  name
+end
