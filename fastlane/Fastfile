@@ -13,7 +13,16 @@ APP_TARGETS = {
   'NetBirdWidgetExtensionExtension' => '.NetBirdWidgetExtension'
 }.freeze
 
-desc 'Rewrite the identifiers, install the certificate and profiles, write ExportOptions.plist'
+desc 'Give the app its own bundle identifiers and app group'
+lane :set_identifiers do
+  app_id = ENV.fetch('APP_ID')
+  rewrite_app_group(app_id)
+  each_app_target(app_id) do |target, identifier|
+    target.build_configurations.each { |c| c.build_settings['PRODUCT_BUNDLE_IDENTIFIER'] = identifier }
+  end
+end
+
+desc 'Install the certificate and profiles, write ExportOptions.plist'
 lane :setup_signing do
   api = Spaceship::ConnectAPI
   api.token = api::Token.create(
@@ -24,26 +33,19 @@ lane :setup_signing do
   app_id = ENV.fetch('APP_ID')
   team_id = ENV.fetch('TEAM_ID')
 
-  rewrite_identifiers(app_id)
   certificate = install_certificate(api)
-
-  project = Xcodeproj::Project.open(File.join(ROOT, 'NetBird.xcodeproj'))
-  profiles = APP_TARGETS.to_h do |name, suffix|
-    identifier = app_id + suffix
-    profile_name = install_profile(api, identifier, certificate)
-    target = project.targets.find { |t| t.name == name } || UI.user_error!("No target #{name}")
+  profiles = {}
+  each_app_target(app_id) do |target, identifier|
+    profile_name = profiles[identifier] = install_profile(api, identifier, certificate)
     target.build_configurations.each do |config|
       config.build_settings.merge!(
         'CODE_SIGN_STYLE' => 'Manual',
         'CODE_SIGN_IDENTITY' => 'Apple Distribution',
         'DEVELOPMENT_TEAM' => team_id,
-        'PRODUCT_BUNDLE_IDENTIFIER' => identifier,
         'PROVISIONING_PROFILE_SPECIFIER' => profile_name
       )
     end
-    [identifier, profile_name]
   end
-  project.save
 
   Xcodeproj::Plist.write_to_path(
     {
@@ -58,9 +60,18 @@ lane :setup_signing do
   )
 end
 
+def each_app_target(app_id)
+  project = Xcodeproj::Project.open(File.join(ROOT, 'NetBird.xcodeproj'))
+  APP_TARGETS.each do |name, suffix|
+    target = project.targets.find { |t| t.name == name } || UI.user_error!("No target #{name}")
+    yield target, app_id + suffix
+  end
+  project.save
+end
+
 # The app group is spelled out in the entitlements, the extension's Info.plist
 # and the sources. The bundle identifiers follow from the target settings.
-def rewrite_identifiers(app_id)
+def rewrite_app_group(app_id)
   files = Dir.chdir(ROOT) { `git ls-files -z -- '*.swift' '*.entitlements' '*.plist'`.split("\0") }
   files.each do |file|
     path = File.join(ROOT, file)
