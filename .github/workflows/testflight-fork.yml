@@ -37,173 +37,23 @@ jobs:
           echo "ready=$READY" >> "$GITHUB_OUTPUT"
           [ "$READY" = "true" ] || echo "::notice::Signing secrets are not complete yet, the archive stays unsigned"
 
-  build-and-upload:
-    name: Archive and Upload
+  arm:
+    name: ARM Mac
     needs: gate
-    env:
-      APP_ID: io.github.hansehart.netbird
-    runs-on: macos-15
-    steps:
-      - name: Select Xcode 26.1.1
-        run: sudo xcode-select -s /Applications/Xcode_26.1.1.app/Contents/Developer
+    uses: ./.github/workflows/testflight-fork-build.yml
+    with:
+      runner: macos-15
+      sign: ${{ needs.gate.outputs.ready == 'true' }}
+    secrets: inherit
 
-      - name: Checkout ios-client
-        uses: actions/checkout@v4
-        with:
-          path: ios-client
-          submodules: recursive
-
-      # The fork carries no release tags, and the SDK version comes from them.
-      - name: Fetch netbird history and tags
-        working-directory: ios-client/netbird-core
-        run: |
-          if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
-            git fetch --unshallow
-          fi
-          git fetch https://github.com/netbirdio/netbird.git 'refs/tags/v*:refs/tags/v*'
-
-      - name: Setup Go
-        uses: actions/setup-go@v5
-        with:
-          go-version-file: 'ios-client/netbird-core/go.mod'
-          cache-dependency-path: ios-client/netbird-core/go.sum
-
-      - name: Build NetBirdSDK xcframework
-        working-directory: ios-client
-        run: ./build-go-lib.sh
-
-      - name: Setup App Store Connect API key
-        if: needs.gate.outputs.ready == 'true'
-        env:
-          API_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
-          API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
-        run: |
-          mkdir -p ~/.appstoreconnect/private_keys
-          printf '%s\n' "$API_KEY" > ~/.appstoreconnect/private_keys/AuthKey_${API_KEY_ID}.p8
-
-      - name: Create keychain
-        if: needs.gate.outputs.ready == 'true'
-        run: |
-          KEYCHAIN_PATH=$RUNNER_TEMP/app-signing.keychain-db
-          KEYCHAIN_PASSWORD=$(openssl rand -base64 32)
-          echo "::add-mask::$KEYCHAIN_PASSWORD"
-
-          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
-          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
-          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
-          security list-keychain -d user -s "$KEYCHAIN_PATH"
-
-          echo "KEYCHAIN_PATH=$KEYCHAIN_PATH" >> "$GITHUB_ENV"
-          echo "KEYCHAIN_PASSWORD=$KEYCHAIN_PASSWORD" >> "$GITHUB_ENV"
-
-      - name: Create dummy GoogleService-Info.plist
-        working-directory: ios-client
-        run: |
-          cat > GoogleService-Info.plist << 'EOF'
-          <?xml version="1.0" encoding="UTF-8"?>
-          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-          <plist version="1.0">
-          <dict>
-            <key>CLIENT_ID</key>
-            <string>dummy</string>
-            <key>REVERSED_CLIENT_ID</key>
-            <string>dummy</string>
-            <key>API_KEY</key>
-            <string>dummy</string>
-            <key>GCM_SENDER_ID</key>
-            <string>dummy</string>
-            <key>PLIST_VERSION</key>
-            <string>1</string>
-            <key>BUNDLE_ID</key>
-            <string>io.netbird.app</string>
-            <key>PROJECT_ID</key>
-            <string>dummy</string>
-            <key>STORAGE_BUCKET</key>
-            <string>dummy</string>
-            <key>IS_ADS_ENABLED</key>
-            <false/>
-            <key>IS_ANALYTICS_ENABLED</key>
-            <false/>
-            <key>IS_APPINVITE_ENABLED</key>
-            <false/>
-            <key>IS_GCM_ENABLED</key>
-            <false/>
-            <key>IS_SIGNIN_ENABLED</key>
-            <false/>
-            <key>GOOGLE_APP_ID</key>
-            <string>1:1234567890:ios:abcdef1234567890abcdef</string>
-          </dict>
-          </plist>
-          EOF
-
-      - name: Set identifiers
-        working-directory: ios-client
-        run: fastlane set_identifiers
-
-      - name: Set up signing
-        if: needs.gate.outputs.ready == 'true'
-        working-directory: ios-client
-        env:
-          API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
-          API_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
-          API_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
-          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
-          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-        run: |
-          fastlane setup_signing
-          security set-key-partition-list -S apple-tool:,apple: \
-            -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH" > /dev/null
-
-      - name: Resolve Swift packages
-        working-directory: ios-client
-        run: |
-          xcodebuild -resolvePackageDependencies \
-            -project NetBird.xcodeproj \
-            -scheme NetBird
-
-      - name: Archive
-        working-directory: ios-client
-        env:
-          SIGNING_ARGS: ${{ needs.gate.outputs.ready != 'true' && 'CODE_SIGNING_ALLOWED=NO' || '' }}
-        run: |
-          xcodebuild archive \
-            -project NetBird.xcodeproj \
-            -scheme NetBird \
-            -destination 'generic/platform=iOS' \
-            -archivePath $RUNNER_TEMP/NetBird.xcarchive \
-            CURRENT_PROJECT_VERSION=${GITHUB_RUN_NUMBER} \
-            MARKETING_VERSION=0.1.6 \
-            $SIGNING_ARGS
-
-      - name: Show the archived identifiers
-        working-directory: ios-client
-        run: |
-          git diff --stat
-          APP=$(echo $RUNNER_TEMP/NetBird.xcarchive/Products/Applications/*.app)
-          for plist in "$APP/Info.plist" "$APP"/PlugIns/*.appex/Info.plist; do
-            for key in CFBundleIdentifier CFBundleShortVersionString CFBundleVersion; do
-              echo "$key: $(/usr/libexec/PlistBuddy -c "Print :$key" "$plist")"
-            done
-          done
-          ls "$APP/Terminal"
-
-      - name: Export and Upload to App Store Connect
-        if: needs.gate.outputs.ready == 'true'
-        working-directory: ios-client
-        env:
-          API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
-          API_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
-        run: |
-          xcodebuild -exportArchive \
-            -archivePath $RUNNER_TEMP/NetBird.xcarchive \
-            -exportOptionsPlist ExportOptions.plist \
-            -exportPath $RUNNER_TEMP/export \
-            -authenticationKeyPath ~/".appstoreconnect/private_keys/AuthKey_${API_KEY_ID}.p8" \
-            -authenticationKeyID "$API_KEY_ID" \
-            -authenticationKeyIssuerID "$API_ISSUER_ID"
-
-      - name: Clean up signing assets
-        if: always()
-        run: |
-          security delete-keychain "$KEYCHAIN_PATH" 2>/dev/null || true
-          rm -rf ~/.appstoreconnect/private_keys 2>/dev/null || true
+  # GitHub drops a job that finds no free runner. The Intel Macs are a separate
+  # pool, so they take over then. A build that ran and failed stays failed.
+  intel:
+    name: Intel Mac
+    needs: [gate, arm]
+    if: ${{ !cancelled() && needs.gate.result == 'success' && needs.arm.result != 'success' && needs.arm.outputs.acquired != 'true' }}
+    uses: ./.github/workflows/testflight-fork-build.yml
+    with:
+      runner: macos-15-intel
+      sign: ${{ needs.gate.outputs.ready == 'true' }}
+    secrets: inherit
