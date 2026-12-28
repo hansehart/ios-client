@@ -6,21 +6,11 @@ require 'openssl'
 require 'xcodeproj'
 
 ROOT = File.expand_path('..', __dir__)
-UPSTREAM_ID = 'io.netbird.app'
 APP_TARGETS = {
   'NetBird' => '',
   'NetbirdNetworkExtension' => '.NetbirdNetworkExtension',
   'NetBirdWidgetExtensionExtension' => '.NetBirdWidgetExtension'
 }.freeze
-
-desc 'Give the app its own bundle identifiers and app group'
-lane :set_identifiers do
-  app_id = ENV.fetch('APP_ID')
-  rewrite_app_group(app_id)
-  each_app_target(app_id) do |target, identifier|
-    target.build_configurations.each { |c| c.build_settings['PRODUCT_BUNDLE_IDENTIFIER'] = identifier }
-  end
-end
 
 desc 'Install the certificate and profiles, write ExportOptions.plist'
 lane :setup_signing do
@@ -67,18 +57,6 @@ def each_app_target(app_id)
     yield target, app_id + suffix
   end
   project.save
-end
-
-# The app group is spelled out in the entitlements, the extension's Info.plist
-# and the sources. The bundle identifiers follow from the target settings.
-def rewrite_app_group(app_id)
-  files = Dir.chdir(ROOT) { `git ls-files -z -- '*.swift' '*.entitlements' '*.plist'`.split("\0") }
-  files.each do |file|
-    path = File.join(ROOT, file)
-    text = File.read(path)
-    changed = text.gsub(/group\.#{Regexp.escape(UPSTREAM_ID)}\b/, "group.#{app_id}")
-    File.write(path, changed) unless changed == text
-  end
 end
 
 # Reuses the distribution certificate that belongs to the signing key, so that

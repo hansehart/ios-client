@@ -104,47 +104,7 @@ jobs:
 
       - name: Create dummy GoogleService-Info.plist
         working-directory: ios-client
-        run: |
-          cat > GoogleService-Info.plist << 'EOF'
-          <?xml version="1.0" encoding="UTF-8"?>
-          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-          <plist version="1.0">
-          <dict>
-            <key>CLIENT_ID</key>
-            <string>dummy</string>
-            <key>REVERSED_CLIENT_ID</key>
-            <string>dummy</string>
-            <key>API_KEY</key>
-            <string>dummy</string>
-            <key>GCM_SENDER_ID</key>
-            <string>dummy</string>
-            <key>PLIST_VERSION</key>
-            <string>1</string>
-            <key>BUNDLE_ID</key>
-            <string>io.netbird.app</string>
-            <key>PROJECT_ID</key>
-            <string>dummy</string>
-            <key>STORAGE_BUCKET</key>
-            <string>dummy</string>
-            <key>IS_ADS_ENABLED</key>
-            <false/>
-            <key>IS_ANALYTICS_ENABLED</key>
-            <false/>
-            <key>IS_APPINVITE_ENABLED</key>
-            <false/>
-            <key>IS_GCM_ENABLED</key>
-            <false/>
-            <key>IS_SIGNIN_ENABLED</key>
-            <false/>
-            <key>GOOGLE_APP_ID</key>
-            <string>1:1234567890:ios:abcdef1234567890abcdef</string>
-          </dict>
-          </plist>
-          EOF
-
-      - name: Set identifiers
-        working-directory: ios-client
-        run: fastlane set_identifiers
+        run: cp ci_scripts/dummy-google-service.plist GoogleService-Info.plist
 
       - name: Set up signing
         if: inputs.sign

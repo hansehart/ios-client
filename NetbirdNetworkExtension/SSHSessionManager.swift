@@ -20,7 +20,7 @@ import NetBirdSDK
 private let sshJWTNotificationName = "io.netbird.app.ssh.jwtRequired"
 private let sshJWTURLDefaultsKey   = "io.netbird.ssh.jwtURL"
 private let sshJWTCodeDefaultsKey  = "io.netbird.ssh.jwtUserCode"
-private let sshAppGroupID          = "group.io.netbird.app"
+private let sshAppGroupID          = "group.io.github.hansehart.netbird"
 
 /// Handles the Go URLOpener callback for NetBird SSH servers that require JWT.
 /// Writes the auth URL to the terminal stream and notifies the main app to open

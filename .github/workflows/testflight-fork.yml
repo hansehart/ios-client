@@ -29,6 +29,10 @@ jobs:
       - name: Check the signing lane
         run: ruby -c fastlane/Fastfile
 
+      # A merge from the app's own branches can bring NetBird's app group back.
+      - name: Check the app group
+        run: "! git grep -n 'group\\.io\\.netbird\\.app' -- '*.swift' '*.entitlements' '*.plist'"
+
       - name: Check signing secrets
         id: check
         env:
@@ -37,23 +41,24 @@ jobs:
           echo "ready=$READY" >> "$GITHUB_OUTPUT"
           [ "$READY" = "true" ] || echo "::notice::Signing secrets are not complete yet, the archive stays unsigned"
 
-  arm:
-    name: ARM Mac
+  # The Intel Macs are free far more often than the ARM Macs.
+  intel:
+    name: Intel Mac
     needs: gate
     uses: ./.github/workflows/testflight-fork-build.yml
     with:
-      runner: macos-15
+      runner: macos-15-intel
       sign: ${{ needs.gate.outputs.ready == 'true' }}
     secrets: inherit
 
-  # GitHub drops a job that finds no free runner. The Intel Macs are a separate
+  # GitHub drops a job that finds no free runner. The ARM Macs are a separate
   # pool, so they take over then. A build that ran and failed stays failed.
-  intel:
-    name: Intel Mac
-    needs: [gate, arm]
-    if: ${{ !cancelled() && needs.gate.result == 'success' && needs.arm.result != 'success' && needs.arm.outputs.acquired != 'true' }}
+  arm:
+    name: ARM Mac
+    needs: [gate, intel]
+    if: ${{ !cancelled() && needs.gate.result == 'success' && needs.intel.result != 'success' && needs.intel.outputs.acquired != 'true' }}
     uses: ./.github/workflows/testflight-fork-build.yml
     with:
-      runner: macos-15-intel
+      runner: macos-15
       sign: ${{ needs.gate.outputs.ready == 'true' }}
     secrets: inherit

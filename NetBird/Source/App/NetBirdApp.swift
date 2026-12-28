@@ -98,7 +98,7 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
             { _, _, _, _, _ in
                 DispatchQueue.main.async {
                     guard
-                        let raw = UserDefaults(suiteName: "group.io.netbird.app")?.string(forKey: "io.netbird.ssh.jwtURL"),
+                        let raw = UserDefaults(suiteName: "group.io.github.hansehart.netbird")?.string(forKey: "io.netbird.ssh.jwtURL"),
                         let url = URL(string: raw)
                     else { return }
                     UIApplication.shared.open(url)
