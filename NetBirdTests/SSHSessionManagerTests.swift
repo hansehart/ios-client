@@ -6,12 +6,26 @@
 //
 
 import XCTest
+import NetBirdSDK
 @testable import NetBird
 
 final class SSHSessionManagerTests: XCTestCase {
 
-    func testInputOfASessionRunsInOrder() {
+    /// A manager with sessions "a" and "b". Their dial fails at once without a
+    /// running client, and a session stays listed after that.
+    private func makeManager() throws -> SSHSessionManager {
+        let client = try XCTUnwrap(NetBirdSDKNewClient("", "", "", "", "test", "", "", nil, nil))
         let manager = SSHSessionManager()
+        for id in ["a", "b"] {
+            let reply = manager.open(command: SSHCommand(kind: .open, sessionID: id, host: "host", port: 22, user: "user"),
+                                     nbClient: client)
+            XCTAssertTrue(reply.ok)
+        }
+        return manager
+    }
+
+    func testInputOfASessionRunsInOrder() throws {
+        let manager = try makeManager()
         let done = expectation(description: "all input ran")
         let count = 500
         var order: [Int] = []
@@ -29,8 +43,8 @@ final class SSHSessionManagerTests: XCTestCase {
     }
 
     /// A shell that stops reading blocks its own input only.
-    func testBlockedInputHoldsUpNothingElse() {
-        let manager = SSHSessionManager()
+    func testBlockedInputHoldsUpNothingElse() throws {
+        let manager = try makeManager()
         let release = DispatchSemaphore(value: 0)
         defer { release.signal() }
         manager.dispatch(SSHCommand(kind: .write, sessionID: "a")) { release.wait() }

@@ -43,6 +43,9 @@ private final class TerminalPage: NSObject, WKScriptMessageHandler {
     private(set) var input: [String] = []
     private let webView: WKWebView
     private let ready = XCTestExpectation(description: "terminal page is ready")
+    private let parsed = XCTestExpectation(description: "everything written is parsed")
+    /// Answer to the status query that waitUntilParsed sends.
+    private let marker = "\u{1b}[0n"
 
     private override init() {
         webView = WKWebView(frame: CGRect(x: 0, y: 0, width: 390, height: 600))
@@ -67,19 +70,20 @@ private final class TerminalPage: NSObject, WKScriptMessageHandler {
 
     /// Sends one last query and waits for its answer, which follows all earlier ones.
     func waitUntilParsed() async throws {
-        let marker = "\u{1b}[0n"
         try await call("writeFromHost", Data("\u{1b}[5n".utf8))
-        for _ in 0..<100 where input.last != marker {
-            try await Task.sleep(nanoseconds: 100_000_000)
-        }
-        XCTAssertEqual(input.popLast(), marker)
+        let result = await XCTWaiter().fulfillment(of: [parsed], timeout: 30)
+        XCTAssertEqual(result, .completed)
     }
 
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
         if message.name == "terminalReady" {
             ready.fulfill()
         } else if let body = message.body as? [String: Any], let text = body["data"] as? String {
-            input.append(text)
+            if text == marker {
+                parsed.fulfill()
+            } else {
+                input.append(text)
+            }
         }
     }
 }
