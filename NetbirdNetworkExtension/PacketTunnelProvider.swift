@@ -31,7 +31,6 @@ class PacketTunnelProvider: NEPacketTunnelProvider {
 
     private var adapter: NetBirdAdapter?
     private let sshSessionManager = SSHSessionManager()
-    private let sshQueue = DispatchQueue(label: "io.netbird.app.ssh", attributes: .concurrent)
 
     var pathMonitor: NWPathMonitor?
     let monitorQueue = DispatchQueue(label: "NetworkMonitor")
@@ -1289,17 +1288,15 @@ class PacketTunnelProvider: NEPacketTunnelProvider {
 
     // MARK: SSH
 
-    /// Runs one SSH command from the app. Everything is dispatched onto the
-    /// concurrent `sshQueue`: a poll parks its thread until output arrives, so
-    /// handling it inline would stall the provider's message handler and, with
-    /// a serial queue, every other session's commands too.
+    /// Runs one SSH command from the app. Nothing runs inline, as a poll parks its
+    /// thread until output arrives and would stall the provider's message handler.
     private func handleSSHCommand(_ payload: String, completionHandler: @escaping (Data?) -> Void) {
         guard let command = SSHMessageCoder.decodeCommand(payload) else {
             completionHandler(SSHMessageCoder.encode(.failure("malformed SSH command")))
             return
         }
 
-        sshQueue.async { [weak self] in
+        sshSessionManager.dispatch(command) { [weak self] in
             guard let self else {
                 completionHandler(SSHMessageCoder.encode(.failure("extension unavailable")))
                 return

@@ -366,6 +366,30 @@ final class SSHSession: NSObject, NetBirdSDKSSHTerminalListenerProtocol {
 final class SSHSessionManager {
     private let lock = NSLock()
     private var sessions: [String: SSHSession] = [:]
+    private let queue = DispatchQueue(label: "io.netbird.app.ssh", attributes: .concurrent)
+    /// One serial queue per session for its keystrokes and resizes.
+    private var inputQueues: [String: DispatchQueue] = [:]
+
+    /// Runs a command's work off the caller's thread. Commands run concurrently,
+    /// as a poll parks its thread until output arrives, except for a session's
+    /// input, which has to reach the shell in the order it was sent.
+    func dispatch(_ command: SSHCommand, work: @escaping () -> Void) {
+        switch command.kind {
+        case .write, .resize:
+            inputQueue(for: command.sessionID).async(execute: work)
+        default:
+            queue.async(execute: work)
+        }
+    }
+
+    private func inputQueue(for sessionID: String) -> DispatchQueue {
+        lock.lock()
+        defer { lock.unlock() }
+        if let existing = inputQueues[sessionID] { return existing }
+        let created = DispatchQueue(label: "io.netbird.app.ssh.input", target: queue)
+        inputQueues[sessionID] = created
+        return created
+    }
 
     /// Creates the session and starts dialling. Returns immediately: progress
     /// is reported through `poll`, exactly as on Android, so the app can show a
@@ -463,6 +487,7 @@ final class SSHSessionManager {
         lock.lock()
         let all = Array(sessions.values)
         sessions.removeAll()
+        inputQueues.removeAll()
         lock.unlock()
         all.forEach { $0.close() }
     }
@@ -476,6 +501,7 @@ final class SSHSessionManager {
     private func remove(_ sessionID: String) {
         lock.lock()
         sessions.removeValue(forKey: sessionID)
+        inputQueues.removeValue(forKey: sessionID)
         lock.unlock()
     }
 }
