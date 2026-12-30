@@ -80,6 +80,8 @@ final class SSHSession: NSObject, NetBirdSDKSSHTerminalListenerProtocol {
     private let lock = NSLock()
     private let dataAvailable = DispatchSemaphore(value: 0)
     private let connectQueue: DispatchQueue
+    /// Runs the session's keystrokes and resizes in the order they were sent.
+    let inputQueue = DispatchQueue(label: "io.netbird.ssh.session.input")
 
     let host: String
     let port: Int
@@ -367,8 +369,6 @@ final class SSHSessionManager {
     private let lock = NSLock()
     private var sessions: [String: SSHSession] = [:]
     private let queue = DispatchQueue(label: "io.netbird.app.ssh", attributes: .concurrent)
-    /// One serial queue per session for its keystrokes and resizes.
-    private var inputQueues: [String: DispatchQueue] = [:]
 
     /// Runs a command's work off the caller's thread. Commands run concurrently,
     /// as a poll parks its thread until output arrives, except for a session's
@@ -376,19 +376,10 @@ final class SSHSessionManager {
     func dispatch(_ command: SSHCommand, work: @escaping () -> Void) {
         switch command.kind {
         case .write, .resize:
-            inputQueue(for: command.sessionID).async(execute: work)
+            (session(for: command.sessionID)?.inputQueue ?? queue).async(execute: work)
         default:
             queue.async(execute: work)
         }
-    }
-
-    private func inputQueue(for sessionID: String) -> DispatchQueue {
-        lock.lock()
-        defer { lock.unlock() }
-        if let existing = inputQueues[sessionID] { return existing }
-        let created = DispatchQueue(label: "io.netbird.app.ssh.input", target: queue)
-        inputQueues[sessionID] = created
-        return created
     }
 
     /// Creates the session and starts dialling. Returns immediately: progress
@@ -487,7 +478,6 @@ final class SSHSessionManager {
         lock.lock()
         let all = Array(sessions.values)
         sessions.removeAll()
-        inputQueues.removeAll()
         lock.unlock()
         all.forEach { $0.close() }
     }
@@ -501,7 +491,6 @@ final class SSHSessionManager {
     private func remove(_ sessionID: String) {
         lock.lock()
         sessions.removeValue(forKey: sessionID)
-        inputQueues.removeValue(forKey: sessionID)
         lock.unlock()
     }
 }
