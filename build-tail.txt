@@ -1,0 +1,60 @@
+2026-12-31 16:07:25.893 appintentsnltrainingprocessor[8615:29685] No AppShortcuts found - Skipping.
+
+MkDir /tmp/derived/Build/Products/Debug-iphonesimulator/ProbeUITests-Runner.app (in target 'ProbeUITests' from project 'SelectionProbe')
+    cd /Users/runner/work/ios-client/ios-client/SelectionProbe
+    /bin/mkdir -p /tmp/derived/Build/Products/Debug-iphonesimulator/ProbeUITests-Runner.app
+
+CopyPlistFile /tmp/derived/Build/Products/Debug-iphonesimulator/ProbeUITests-Runner.app/Info.plist /Applications/Xcode_26.1.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'ProbeUITests' from project 'SelectionProbe')
+    cd /Users/runner/work/ios-client/ios-client/SelectionProbe
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME ProbeUITests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER probe.selection.ProbeUITests.xctrunner --macro-expansion TESTPRODUCTNAME ProbeUITests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER probe.selection.ProbeUITests --copy-value UIDeviceFamily /tmp/derived/Build/Products/Debug-iphonesimulator/ProbeUITests-Runner.app/PlugIns/ProbeUITests.xctest/Info.plist --outdir /tmp/derived/Build/Products/Debug-iphonesimulator/ProbeUITests-Runner.app -- /Applications/Xcode_26.1.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+CopyAndPreserveArchs /tmp/derived/Build/Products/Debug-iphonesimulator/ProbeUITests-Runner.app/ProbeUITests-Runner (in target 'ProbeUITests' from project 'SelectionProbe')
+    cd /Users/runner/work/ios-client/ios-client/SelectionProbe
+    /Applications/Xcode_26.1.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_26.1.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /tmp/derived/Build/Products/Debug-iphonesimulator/ProbeUITests-Runner.app/ProbeUITests-Runner -extract x86_64
+
+Copy /tmp/derived/Build/Products/Debug-iphonesimulator/ProbeUITests-Runner.app/PkgInfo /Applications/Xcode_26.1.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'ProbeUITests' from project 'SelectionProbe')
+    cd /Users/runner/work/ios-client/ios-client/SelectionProbe
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_26.1.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /tmp/derived/Build/Products/Debug-iphonesimulator/ProbeUITests-Runner.app
+
+Copy /tmp/derived/Build/Products/Debug-iphonesimulator/ProbeUITests-Runner.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_26.1.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'ProbeUITests' from project 'SelectionProbe')
+    cd /Users/runner/work/ios-client/ios-client/SelectionProbe
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.1.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /tmp/derived/Build/Products/Debug-iphonesimulator/ProbeUITests-Runner.app/Frameworks
+
+Copy /tmp/derived/Build/Products/Debug-iphonesimulator/ProbeUITests-Runner.app/Frameworks/XCUnit.framework /Applications/Xcode_26.1.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'ProbeUITests' from project 'SelectionProbe')
+    cd /Users/runner/work/ios-client/ios-client/SelectionProbe
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.1.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /tmp/derived/Build/Products/Debug-iphonesimulator/ProbeUITests-Runner.app/Frameworks
+
+Copy /tmp/derived/Build/Products/Debug-iphonesimulator/ProbeUITests-Runner.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_26.1.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'ProbeUITests' from project 'SelectionProbe')
+    cd /Users/runner/work/ios-client/ios-client/SelectionProbe
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.1.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /tmp/derived/Build/Products/Debug-iphonesimulator/ProbeUITests-Runner.app/Frameworks
+
+Copy /tmp/derived/Build/Products/Debug-iphonesimulator/ProbeUITests-Runner.app/Frameworks/XCTestCore.framework /Applications/Xcode_26.1.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'ProbeUITests' from project 'SelectionProbe')
+    cd /Users/runner/work/ios-client/ios-client/SelectionProbe
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.1.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /tmp/derived/Build/Products/Debug-iphonesimulator/ProbeUITests-Runner.app/Frameworks
+
+Copy /tmp/derived/Build/Products/Debug-iphonesimulator/ProbeUITests-Runner.app/Frameworks/XCTestSupport.framework /Applications/Xcode_26.1.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'ProbeUITests' from project 'SelectionProbe')
+    cd /Users/runner/work/ios-client/ios-client/SelectionProbe
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.1.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /tmp/derived/Build/Products/Debug-iphonesimulator/ProbeUITests-Runner.app/Frameworks
+
+Copy /tmp/derived/Build/Products/Debug-iphonesimulator/ProbeUITests-Runner.app/Frameworks/XCTest.framework /Applications/Xcode_26.1.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'ProbeUITests' from project 'SelectionProbe')
+    cd /Users/runner/work/ios-client/ios-client/SelectionProbe
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.1.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /tmp/derived/Build/Products/Debug-iphonesimulator/ProbeUITests-Runner.app/Frameworks
+
+Copy /tmp/derived/Build/Products/Debug-iphonesimulator/ProbeUITests-Runner.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_26.1.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'ProbeUITests' from project 'SelectionProbe')
+    cd /Users/runner/work/ios-client/ios-client/SelectionProbe
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.1.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /tmp/derived/Build/Products/Debug-iphonesimulator/ProbeUITests-Runner.app/Frameworks
+
+Copy /tmp/derived/Build/Products/Debug-iphonesimulator/ProbeUITests-Runner.app/Frameworks/Testing.framework /Applications/Xcode_26.1.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'ProbeUITests' from project 'SelectionProbe')
+    cd /Users/runner/work/ios-client/ios-client/SelectionProbe
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.1.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /tmp/derived/Build/Products/Debug-iphonesimulator/ProbeUITests-Runner.app/Frameworks
+
+RegisterExecutionPolicyException /tmp/derived/Build/Products/Debug-iphonesimulator/ProbeUITests-Runner.app/PlugIns/ProbeUITests.xctest (in target 'ProbeUITests' from project 'SelectionProbe')
+    cd /Users/runner/work/ios-client/ios-client/SelectionProbe
+    builtin-RegisterExecutionPolicyException /tmp/derived/Build/Products/Debug-iphonesimulator/ProbeUITests-Runner.app/PlugIns/ProbeUITests.xctest
+
+Touch /tmp/derived/Build/Products/Debug-iphonesimulator/ProbeUITests-Runner.app/PlugIns/ProbeUITests.xctest (in target 'ProbeUITests' from project 'SelectionProbe')
+    cd /Users/runner/work/ios-client/ios-client/SelectionProbe
+    /usr/bin/touch -c /tmp/derived/Build/Products/Debug-iphonesimulator/ProbeUITests-Runner.app/PlugIns/ProbeUITests.xctest
+
+** TEST BUILD SUCCEEDED **
+

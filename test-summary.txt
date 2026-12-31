@@ -1,0 +1,2 @@
+*** If you believe this error represents a bug, please attach the result bundle at /tmp/derived/Logs/Test/Test-ProbeHost-2026.12.31_16-07-50-+0000.xcresult
+** TEST EXECUTE FAILED **
