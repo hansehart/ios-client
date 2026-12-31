@@ -505,6 +505,10 @@ var TERMINAL_THEME = {
         if (Math.max(Math.abs(touch.clientX - startX), Math.abs(touch.clientY - startY)) < SCROLL_SLOP_PX) {
           return;
         }
+        if (e.timeStamp - startTime > MAX_TAP_MS) {
+          gesture = null;
+          return;
+        }
         gesture = 'scrolling';
         lastY = touch.clientY;
       }
