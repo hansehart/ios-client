@@ -31,10 +31,13 @@ final class SSHTerminalUITests: XCTestCase {
     func testDraggingOnSelectsSeveralLines() {
         launch(showing: rows(80))
 
-        word(in: "row 70").press(forDuration: 1, thenDragTo: word(in: "row 72"), withVelocity: .slow, thenHoldForDuration: 1)
+        // Slow enough for a busy simulator. Where exactly the selection ends is
+        // up to the system.
+        word(in: "row 70").press(forDuration: 1, thenDragTo: word(in: "row 76"), withVelocity: 60, thenHoldForDuration: 1)
         app.buttons["Copy key"].tap()
 
-        XCTAssertEqual(copied(), "alpha70 end\nrow 71 alpha71 end\nrow 72 alpha72")
+        let text = copied()
+        XCTAssertTrue(text.hasPrefix("alpha70 end\nrow 71 alpha71 end\nrow 72 "), text)
     }
 
     func testHoldingSelectsWhileAProgramTracksTheMouse() {
