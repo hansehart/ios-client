@@ -1,0 +1,35 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "06AAB959-2B6C-4DF0-98E2-359877513300",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "70E5AC43-E4CA-4D94-837B-456615CBCB92",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-31 at 11.43.29 PM",
+        "timestamp" : 1798760609.249
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "06AAB959-2B6C-4DF0-98E2-359877513300",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "282307F7-DCE3-4A8F-8E87-399443160CEA",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-31 at 11.43.26 PM",
+        "timestamp" : 1798760606.727
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "06AAB959-2B6C-4DF0-98E2-359877513300",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "52ED6339-DAB3-4A5B-A403-82C02FA3AEA6.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-12-31 at 11.43.12 PM.mp4",
+        "timestamp" : 1798760592.252
+      }
+    ],
+    "testIdentifier" : "SSHTerminalUITests/testDraggingOnSelectsSeveralLines()",
+    "testIdentifierURL" : "test://com.apple.xcode/NetBird/NetBirdUITests/SSHTerminalUITests/testDraggingOnSelectsSeveralLines"
+  }
+]

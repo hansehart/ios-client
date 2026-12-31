@@ -1,0 +1,80 @@
+Test case 'WidgetTapActionTests.testSetupNeededOpensAppToConnect()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.000 seconds)
+Test case 'WidgetTapActionTests.testTransitionShowsProgressWithOnDemand()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.001 seconds)
+Test suite 'GlobalConstantsTests' started on 'Clone 1 of iPhone 16 - NetBird (18160)'
+Test case 'GlobalConstantsTests.testForceRelayConnectionKey()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.001 seconds)
+Test case 'GlobalConstantsTests.testLoginRequiredKey()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.001 seconds)
+Test case 'GlobalConstantsTests.testUserPreferencesSuiteName()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.001 seconds)
+Test case 'GlobalConstantsTests.testWidgetLoginRequiredKeyIsSeparate()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.001 seconds)
+Test suite 'SSHScrollbackTests' started on 'Clone 1 of iPhone 16 - NetBird (18160)'
+Test case 'SSHScrollbackTests.testADroppedModeResetLeavesTheDefaultModesOn()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.007 seconds)
+Test case 'SSHScrollbackTests.testAFullResetForgetsTheModes()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.003 seconds)
+Test case 'SSHScrollbackTests.testDoesNotCutAModeChangeInTwo()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.002 seconds)
+Test case 'SSHScrollbackTests.testKeepsOnlyTheLastChangeOfAMode()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.008 seconds)
+Test case 'SSHScrollbackTests.testKeepsTheModesOfDroppedOutput()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.001 seconds)
+Test case 'SSHScrollbackTests.testModeResetIsEmptyInAPlainShell()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.000 seconds)
+Test case 'SSHScrollbackTests.testModeResetTurnsOffWhatIsStillOn()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.000 seconds)
+Test case 'SSHScrollbackTests.testReplaysTheOutputUnchangedWhileItFits()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.001 seconds)
+Test suite 'AppLoggerTests' started on 'Clone 1 of iPhone 16 - NetBird (18160)'
+Test case 'AppLoggerTests.testGetGoLogFileURLReturnsURL()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.002 seconds)
+Test case 'AppLoggerTests.testGetLogFileURLReturnsURL()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.410 seconds)
+Test case 'AppLoggerTests.testLogDoesNotCrash()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.001 seconds)
+Test case 'AppLoggerTests.testSharedInstanceExists()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.013 seconds)
+Test case 'AppLoggerTests.testSharedInstanceIsSingleton()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.001 seconds)
+Test suite 'MDMRestrictionsTests' started on 'Clone 1 of iPhone 16 - NetBird (18160)'
+Test case 'MDMRestrictionsTests.testAllowServerSSHTriState()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.001 seconds)
+Test case 'MDMRestrictionsTests.testDecodesFullSnapshot()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.001 seconds)
+Test case 'MDMRestrictionsTests.testDisableAdvancedViewTriState()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.001 seconds)
+Test case 'MDMRestrictionsTests.testDisableIPv6IsManagedOnlyWhenPresent()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.001 seconds)
+Test case 'MDMRestrictionsTests.testEmptyPolicyManagesNothing()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.001 seconds)
+Test case 'MDMRestrictionsTests.testEmptyStringDecodesToEmpty()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.000 seconds)
+Test case 'MDMRestrictionsTests.testForceRelayIsManagedOnlyWhenPresent()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.001 seconds)
+Test case 'MDMRestrictionsTests.testMalformedSnapshotDegradesToEmpty()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.035 seconds)
+Test case 'MDMRestrictionsTests.testManagedRejectionMessage()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.001 seconds)
+Test case 'MDMRestrictionsTests.testManagesManagementURLRequiresNonEmptyValue()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.001 seconds)
+Test case 'MDMRestrictionsTests.testMissingKeysDefaultToUnmanaged()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.001 seconds)
+Test case 'MDMRestrictionsTests.testRemoteJobsAllowedDefaultsToUnmanaged()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.000 seconds)
+Test case 'MDMRestrictionsTests.testUnknownKeysAreIgnored()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.000 seconds)
+Test suite 'SharedUserDefaultsTests' started on 'Clone 1 of iPhone 16 - NetBird (18160)'
+Test case 'SharedUserDefaultsTests.testForceRelayConnectionDefaultsToTrue()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.001 seconds)
+Test case 'SharedUserDefaultsTests.testLoginRequiredFlagCanBeCleared()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.003 seconds)
+Test case 'SharedUserDefaultsTests.testLoginRequiredFlagCanBeSet()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.004 seconds)
+Test case 'SharedUserDefaultsTests.testLoginRequiredFlagDefaultsToFalse()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.001 seconds)
+Test case 'SharedUserDefaultsTests.testUserDefaultsSuiteExists()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.004 seconds)
+Test suite 'ProfileMigrationTests' started on 'Clone 1 of iPhone 16 - NetBird (18160)'
+Test case 'ProfileMigrationTests.testDefaultStaysDefaultAtRootNotUUID()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.023 seconds)
+Test case 'ProfileMigrationTests.testDeletedProfileIsNotMigrated()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.015 seconds)
+Test case 'ProfileMigrationTests.testLoggedOutProfileStillListedWithServerURL()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.025 seconds)
+Test case 'ProfileMigrationTests.testNamedProfileMigratesToIdFileAndGoReadsItBack()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.015 seconds)
+Test case 'ProfileMigrationTests.testNoLegacyLayoutWritesMarkerWithoutCreatingProfiles()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.010 seconds)
+Test case 'ProfileMigrationTests.testReRunIsIdempotent()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.011 seconds)
+Test case 'ProfileMigrationTests.testSettingsModificationTargetsResolvedProfileAndReadsBack()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.172 seconds)
+Test suite 'SSHSessionManagerTests' started on 'Clone 1 of iPhone 16 - NetBird (18160)'
+Test case 'SSHSessionManagerTests.testBlockedInputHoldsUpNothingElse()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.017 seconds)
+Test case 'SSHSessionManagerTests.testInputOfASessionRunsInOrder()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.003 seconds)
+Test suite 'MDMBridgeIntegrationTests' started on 'Clone 1 of iPhone 16 - NetBird (18160)'
+Test case 'MDMBridgeIntegrationTests.testAppProcessNeverReadsTheMirror()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.004 seconds)
+Test case 'MDMBridgeIntegrationTests.testExtensionPrefersItsOwnDomainWhenPresent()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.004 seconds)
+Test case 'MDMBridgeIntegrationTests.testFetcherSerializesManagedConfiguration()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.020 seconds)
+Test case 'MDMBridgeIntegrationTests.testMirrorCarriesPolicyToTheExtension()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.005 seconds)
+Test case 'MDMBridgeIntegrationTests.testNoManagedConfigurationYieldsEmptyPolicy()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.003 seconds)
+Test case 'MDMBridgeIntegrationTests.testPartialPolicyLocksOnlyNamedKeys()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.006 seconds)
+Test case 'MDMBridgeIntegrationTests.testPushedPolicyReachesRestrictions()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.005 seconds)
+Test case 'MDMBridgeIntegrationTests.testRemovingThePolicyClearsTheMirror()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.007 seconds)
+Test case 'MDMBridgeIntegrationTests.testUnchangedPolicyDoesNotRewriteTheMirror()' passed on 'Clone 1 of iPhone 16 - NetBird (12026-12-31 23:52:58.769 xcodebuild[4135:14728] [MT] IDETestOperationsObserverDebug: 859.538 elapsed -- Testing started completed.
+2026-12-31 23:52:58.770 xcodebuild[4135:14728] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 23:52:58.770 xcodebuild[4135:14728] [MT] IDETestOperationsObserverDebug: 859.538 sec, +859.538 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/ios-client/ios-client/ios-client/TestResults.xcresult
+
+** TEST FAILED **
+
+8160)' (0.006 seconds)
+Test suite 'SSHTerminalPageTests' started on 'Clone 1 of iPhone 16 - NetBird (18160)'
+Test case 'SSHTerminalPageTests.testArrowKeysFollowTheProgramsMode()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (17.526 seconds)
+Test case 'SSHTerminalPageTests.testASwipeOnTheAlternateScreenSendsCursorKeys()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (1.484 seconds)
+Test case 'SSHTerminalPageTests.testASwipeReachesAProgramThatTracksTheMouse()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (1.158 seconds)
+Test case 'SSHTerminalPageTests.testATapClicksInAProgramThatTracksTheMouse()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.884 seconds)
+Test case 'SSHTerminalPageTests.testLiveQueriesAreAnsweredAfterAReplay()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.943 seconds)
+Test case 'SSHTerminalPageTests.testReplayedQueriesSendNothing()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.931 seconds)
+Test case 'SSHTerminalPageTests.testTypedTextAndKeysAreSentInOrder()' passed on 'Clone 1 of iPhone 16 - NetBird (18160)' (0.795 seconds)
