@@ -1,0 +1,587 @@
+    t =      nans Interface orientation changed to Portrait
+Test Case '-[NetBirdUITests.SSHTerminalUITests testASwipeScrollsAProgramThatTracksTheMouse]' started.
+    t =     0.00s Start Test at 2026-12-31 22:37:55.201
+    t =     1.22s Set Up
+    t =     1.22s Open io.netbird.app.sshterminalhost
+    t =     1.22s     Launch io.netbird.app.sshterminalhost
+    t =    30.17s         Setting up automation session
+    t =    39.47s         Wait for io.netbird.app.sshterminalhost to idle
+    t =    51.95s Waiting 120.0s for StaticText (First Match) to exist
+    t =    52.97s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    52.97s         Checking existence of `StaticText (First Match)`
+    t =    53.44s         Capturing element debug description
+    t =    53.96s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    53.97s         Checking existence of `StaticText (First Match)`
+    t =    55.45s         Capturing element debug description
+    t =    55.97s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    55.97s         Checking existence of `StaticText (First Match)`
+    t =    56.74s         Capturing element debug description
+    t =    57.05s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    57.05s         Checking existence of `StaticText (First Match)`
+    t =    58.42s         Capturing element debug description
+    t =    59.00s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    59.01s         Checking existence of `StaticText (First Match)`
+    t =    67.76s         Capturing element debug description
+    t =    67.96s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    67.97s         Checking existence of `StaticText (First Match)`
+    t =    69.47s Swipe down WebView (First Match)
+    t =    69.48s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    69.49s     Find the WebView (First Match)
+    t =    69.65s     Check for interrupting elements affecting WebView
+    t =    69.92s     Synthesize event
+    t =    70.63s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    70.64s Waiting 30.0s for "input" StaticText to exist
+    t =    71.65s     Checking `Expect predicate `existsNoRetry == 1` for object "input" StaticText`
+    t =    71.65s         Checking existence of `"input" StaticText`
+    t =    71.71s Tear Down
+Test Case '-[NetBirdUITests.SSHTerminalUITests testASwipeScrollsAProgramThatTracksTheMouse]' passed (72.993 seconds).
+Test Case '-[NetBirdUITests.SSHTerminalUITests testASwipeScrollsTheShell]' started.
+    t =     0.00s Start Test at 2026-12-31 22:39:08.197
+    t =     0.05s Set Up
+    t =     0.05s Open io.netbird.app.sshterminalhost
+    t =     0.05s     Launch io.netbird.app.sshterminalhost
+    t =     0.06s         Terminate io.netbird.app.sshterminalhost:47204
+    t =     6.53s         Setting up automation session
+    t =    17.01s         Wait for io.netbird.app.sshterminalhost to idle
+    t =    20.01s Waiting 120.0s for StaticText (First Match) to exist
+    t =    21.03s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    21.04s         Checking existence of `StaticText (First Match)`
+    t =    21.36s         Capturing element debug description
+    t =    22.09s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    22.09s         Checking existence of `StaticText (First Match)`
+    t =    23.99s Checking existence of `StaticText (First Match)`
+    t =    24.35s Checking existence of `StaticText (First Match)`
+    t =    24.88s Swipe down WebView (First Match)
+    t =    24.88s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    24.89s     Find the WebView (First Match)
+    t =    25.02s     Check for interrupting elements affecting WebView
+    t =    25.32s     Synthesize event
+    t =    25.84s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    25.85s Checking existence of `StaticText (First Match)`
+    t =    26.32s Swipe down WebView (First Match)
+    t =    26.32s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    26.34s     Find the WebView (First Match)
+    t =    26.40s     Check for interrupting elements affecting WebView
+    t =    26.59s     Synthesize event
+    t =    27.14s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    27.15s Checking existence of `StaticText (First Match)`
+    t =    27.65s Swipe down WebView (First Match)
+    t =    27.65s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    27.66s     Find the WebView (First Match)
+    t =    27.74s     Check for interrupting elements affecting WebView
+    t =    27.98s     Synthesize event
+    t =    28.54s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    28.55s Checking existence of `StaticText (First Match)`
+    t =    28.90s Swipe down WebView (First Match)
+    t =    28.91s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    28.92s     Find the WebView (First Match)
+    t =    29.00s     Check for interrupting elements affecting WebView
+    t =    29.16s     Synthesize event
+    t =    29.73s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    29.74s Checking existence of `StaticText (First Match)`
+    t =    30.18s Swipe down WebView (First Match)
+    t =    30.18s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    30.19s     Find the WebView (First Match)
+    t =    30.26s     Check for interrupting elements affecting WebView
+    t =    30.46s     Synthesize event
+    t =    30.98s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    30.99s Waiting 30.0s for StaticText (First Match) to exist
+    t =    31.99s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    31.99s         Checking existence of `StaticText (First Match)`
+    t =    32.26s Find the "input" StaticText
+    t =    32.61s Tear Down
+Test Case '-[NetBirdUITests.SSHTerminalUITests testASwipeScrollsTheShell]' passed (34.414 seconds).
+Test Case '-[NetBirdUITests.SSHTerminalUITests testAWrappedLineIsCopiedAsOne]' started.
+    t =     0.00s Start Test at 2026-12-31 22:39:42.612
+    t =     0.03s Set Up
+    t =     0.03s Open io.netbird.app.sshterminalhost
+    t =     0.03s     Launch io.netbird.app.sshterminalhost
+    t =     0.03s         Terminate io.netbird.app.sshterminalhost:48414
+    t =     4.47s         Setting up automation session
+    t =    10.09s         Wait for io.netbird.app.sshterminalhost to idle
+    t =    13.58s Waiting 120.0s for StaticText (First Match) to exist
+    t =    14.60s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    14.60s         Checking existence of `StaticText (First Match)`
+    t =    14.94s         Capturing element debug description
+    t =    15.67s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    15.67s         Checking existence of `StaticText (First Match)`
+    t =    17.92s Tap StaticText (First Match) with 3 taps and 1 touch
+    t =    17.92s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    17.93s     Find the StaticText (First Match)
+    t =    18.29s     Check for interrupting elements affecting "row 80 https://example.com/aaaaaaaaaaaaaaaaaaaaaaaa" StaticText
+    t =    18.56s     Synthesize event
+    t =    19.25s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    19.82s Tap "Copy key" Button
+    t =    19.82s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    19.85s     Find the "Copy key" Button
+    t =    20.23s     Check for interrupting elements affecting "Copy key" Button
+    t =    20.44s     Synthesize event
+    t =    20.85s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    21.82s Waiting 30.0s for "copied" StaticText to exist
+    t =    22.84s     Checking `Expect predicate `existsNoRetry == 1` for object "copied" StaticText`
+    t =    22.84s         Checking existence of `"copied" StaticText`
+    t =    24.31s Find the "copied" StaticText
+    t =    24.88s Tear Down
+Test Case '-[NetBirdUITests.SSHTerminalUITests testAWrappedLineIsCopiedAsOne]' passed (28.755 seconds).
+Test Case '-[NetBirdUITests.SSHTerminalUITests testDraggingOnSelectsSeveralLines]' started.
+    t =     0.00s Start Test at 2026-12-31 22:40:11.368
+    t =     0.03s Set Up
+    t =     0.04s Open io.netbird.app.sshterminalhost
+    t =     0.04s     Launch io.netbird.app.sshterminalhost
+    t =     0.04s         Terminate io.netbird.app.sshterminalhost:49711
+    t =     3.01s         Setting up automation session
+    t =     8.97s         Wait for io.netbird.app.sshterminalhost to idle
+    t =    13.59s Waiting 120.0s for StaticText (First Match) to exist
+    t =    14.60s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    14.60s         Checking existence of `StaticText (First Match)`
+    t =    17.12s Press StaticText (First Match)[0.00, 0.50] -> (75.0, 0.0) for 1.0 seconds, then drag to StaticText (First Match)[0.00, 0.50] -> (75.0, 0.0) with velocity of 250.00 pixels per second, and then hold for 1.0 seconds 
+    t =    17.12s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    17.13s     Find the StaticText (First Match)
+    t =    17.51s     Check for interrupting elements affecting "row 70 alpha70 end" StaticText
+    t =    18.01s     Synthesize event
+    t =    18.01s         Find the "row 70 alpha70 end" StaticText
+    t =    19.02s         Find the "row 70 alpha70 end" StaticText
+    t =    20.20s         Find the StaticText (First Match)
+    t =    20.59s         Find the "row 72 alpha72 end" StaticText
+    t =    20.89s         Find the "row 70 alpha70 end" StaticText
+    t =    24.11s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    30.31s Tap "Copy key" Button
+    t =    30.32s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    31.11s     Find the "Copy key" Button
+    t =    32.06s     Check for interrupting elements affecting "Copy key" Button
+    t =    32.48s     Synthesize event
+    t =    33.03s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    33.33s Waiting 30.0s for "copied" StaticText to exist
+    t =    34.40s     Checking `Expect predicate `existsNoRetry == 1` for object "copied" StaticText`
+    t =    34.40s         Checking existence of `"copied" StaticText`
+    t =    34.51s Find the "copied" StaticText
+    t =    35.04s Tear Down
+Test Case '-[NetBirdUITests.SSHTerminalUITests testDraggingOnSelectsSeveralLines]' passed (38.683 seconds).
+Test Case '-[NetBirdUITests.SSHTerminalUITests testHardwareKeysKeepTheirModifiers]' started.
+    t =     0.00s Start Test at 2026-12-31 22:40:50.052
+    t =     0.03s Set Up
+    t =     0.04s Open io.netbird.app.sshterminalhost
+    t =     0.04s     Launch io.netbird.app.sshterminalhost
+    t =     0.04s         Terminate io.netbird.app.sshterminalhost:50581
+    t =     2.90s         Setting up automation session
+    t =    11.11s         Wait for io.netbird.app.sshterminalhost to idle
+    t =    29.17s Waiting 120.0s for StaticText (First Match) to exist
+    t =    30.20s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    30.20s         Checking existence of `StaticText (First Match)`
+    t =    31.08s         Capturing element debug description
+    t =    31.20s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    31.20s         Checking existence of `StaticText (First Match)`
+    t =    33.34s Tap StaticText (First Match)
+    t =    33.34s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    33.35s     Find the StaticText (First Match)
+    t =    34.15s     Check for interrupting elements affecting "row 75 alpha75 end" StaticText
+    t =    34.35s     Synthesize event
+    t =    34.76s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    34.77s Waiting 30.0s for Keyboard (First Match) to exist
+    t =    35.79s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =    35.80s         Checking existence of `Keyboard (First Match)`
+    t =    36.30s Type '→' key (XCUIKeyboardKeyRightArrow) with modifiers '⌃⇧' (0x06)
+    t =    36.30s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    38.11s     Find the Target Application 'io.netbird.app.sshterminalhost'
+    t =    39.00s     Check for interrupting elements affecting "SSHTerminalHost" Application
+    t =    39.23s     Synthesize event
+    t =    39.97s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    39.98s Type 'F5' key (XCUIKeyboardKeyF5) with modifiers '⌃' (0x04)
+    t =    39.98s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    40.06s     Find the Target Application 'io.netbird.app.sshterminalhost'
+    t =    40.40s     Check for interrupting elements affecting "SSHTerminalHost" Application
+    t =    40.88s     Synthesize event
+    t =    41.32s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    41.34s Type '⇥' key (XCUIKeyboardKeyTab) with modifiers '⇧' (0x02)
+    t =    41.34s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    41.35s     Find the Target Application 'io.netbird.app.sshterminalhost'
+    t =    41.59s     Check for interrupting elements affecting "SSHTerminalHost" Application
+    t =    42.03s     Synthesize event
+    t =    42.42s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    42.44s Type '⌫' key (XCUIKeyboardKeyDelete) with no modifiers
+    t =    42.44s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    42.46s     Find the Target Application 'io.netbird.app.sshterminalhost'
+    t =    42.79s     Check for interrupting elements affecting "SSHTerminalHost" Application
+    t =    42.99s     Synthesize event
+    t =    43.26s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    43.28s Type '⌦' key (XCUIKeyboardKeyForwardDelete) with no modifiers
+    t =    43.28s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    43.32s     Find the Target Application 'io.netbird.app.sshterminalhost'
+    t =    43.60s     Check for interrupting elements affecting "SSHTerminalHost" Application
+    t =    43.91s     Synthesize event
+    t =    44.18s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    44.19s Type 'c' key with modifiers '⌃' (0x04)
+    t =    44.20s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    44.26s     Find the Target Application 'io.netbird.app.sshterminalhost'
+    t =    44.49s     Check for interrupting elements affecting "SSHTerminalHost" Application
+    t =    44.82s     Synthesize event
+    t =    45.23s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    45.26s Waiting 30.0s for "input" StaticText to exist
+    t =    46.32s     Checking `Expect predicate `existsNoRetry == 1` for object "input" StaticText`
+    t =    46.32s         Checking existence of `"input" StaticText`
+    t =    46.88s Find the "input" StaticText
+/Users/runner/work/ios-client/ios-client/NetBirdUITests/SSHTerminalUITests.swift:162: error: -[NetBirdUITests.SSHTerminalUITests testHardwareKeysKeepTheirModifiers] : XCTAssertEqual failed: (""\u{1B}[1;6C\u{1B}[1;5S\u{1B}[Z\u{03}"") is not equal to (""\u{1B}[1;6C\u{1B}[15;5~\u{1B}[Z\u{7F}\u{1B}[3~\u{03}"")
+    t =    59.86s Tear Down
+Test Case '-[NetBirdUITests.SSHTerminalUITests testHardwareKeysKeepTheirModifiers]' failed (64.409 seconds).
+Test Case '-[NetBirdUITests.SSHTerminalUITests testHoldingSelectsAWordForTheSystemsCopyMenu]' started.
+    t =     0.00s Start Test at 2026-12-31 22:41:54.463
+    t =     0.04s Set Up
+    t =     0.04s Open io.netbird.app.sshterminalhost
+    t =     0.04s     Launch io.netbird.app.sshterminalhost
+    t =     0.05s         Terminate io.netbird.app.sshterminalhost:51440
+    t =     2.78s         Setting up automation session
+    t =     9.50s         Wait for io.netbird.app.sshterminalhost to idle
+    t =    12.52s Waiting 120.0s for StaticText (First Match) to exist
+    t =    13.52s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    13.52s         Checking existence of `StaticText (First Match)`
+    t =    13.84s         Capturing element debug description
+    t =    14.52s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    14.53s         Checking existence of `StaticText (First Match)`
+    t =    14.91s         Capturing element debug description
+    t =    15.52s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    15.52s         Checking existence of `StaticText (First Match)`
+    t =    15.66s         Capturing element debug description
+    t =    16.59s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    16.59s         Checking existence of `StaticText (First Match)`
+    t =    17.00s Press StaticText (First Match)[0.00, 0.50] -> (75.0, 0.0) for 1.0 seconds
+    t =    17.01s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    17.02s     Find the StaticText (First Match)
+    t =    17.40s     Check for interrupting elements affecting "row 70 alpha70 end" StaticText
+    t =    17.62s     Synthesize event
+    t =    17.62s         Find the "row 70 alpha70 end" StaticText
+    t =    18.06s         Find the "row 70 alpha70 end" StaticText
+    t =    18.66s         Find the "row 70 alpha70 end" StaticText
+    t =    20.43s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    21.27s Waiting 5.0s for "Copy" MenuItem to exist
+    t =    22.32s     Checking `Expect predicate `existsNoRetry == 1` for object "Copy" MenuItem`
+    t =    22.32s         Checking existence of `"Copy" MenuItem`
+    t =    25.42s Waiting 30.0s for "Copy" MenuItem to exist
+    t =    26.44s     Checking `Expect predicate `existsNoRetry == 1` for object "Copy" MenuItem`
+    t =    26.44s         Checking existence of `"Copy" MenuItem`
+    t =    26.78s Tap "Copy" MenuItem
+    t =    26.78s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    26.79s     Find the "Copy" MenuItem
+    t =    27.14s     Check for interrupting elements affecting "Copy" MenuItem
+    t =    27.34s     Synthesize event
+    t =    27.72s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    28.10s Waiting 30.0s for "copied" StaticText to exist
+    t =    29.12s     Checking `Expect predicate `existsNoRetry == 1` for object "copied" StaticText`
+    t =    29.12s         Checking existence of `"copied" StaticText`
+    t =    29.18s Find the "copied" StaticText
+    t =    29.51s Tear Down
+Test Case '-[NetBirdUITests.SSHTerminalUITests testHoldingSelectsAWordForTheSystemsCopyMenu]' passed (30.108 seconds).
+Test Case '-[NetBirdUITests.SSHTerminalUITests testHoldingSelectsWhileAProgramTracksTheMouse]' started.
+    t =     0.00s Start Test at 2026-12-31 22:42:24.573
+    t =     0.03s Set Up
+    t =     0.03s Open io.netbird.app.sshterminalhost
+    t =     0.03s     Launch io.netbird.app.sshterminalhost
+    t =     0.03s         Terminate io.netbird.app.sshterminalhost:54002
+    t =     2.05s         Setting up automation session
+    t =     7.22s         Wait for io.netbird.app.sshterminalhost to idle
+    t =    10.24s Waiting 120.0s for StaticText (First Match) to exist
+    t =    11.25s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    11.25s         Checking existence of `StaticText (First Match)`
+    t =    12.69s Press StaticText (First Match)[0.00, 0.50] -> (75.0, 0.0) for 1.0 seconds
+    t =    12.70s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    12.74s     Find the StaticText (First Match)
+    t =    14.15s     Check for interrupting elements affecting "row 10 alpha10 end" StaticText
+    t =    14.30s     Synthesize event
+    t =    14.31s         Find the "row 10 alpha10 end" StaticText
+    t =    14.59s         Find the "row 10 alpha10 end" StaticText
+    t =    14.91s         Find the "row 10 alpha10 end" StaticText
+    t =    16.66s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    17.45s Waiting 5.0s for "Copy" MenuItem to exist
+    t =    18.46s     Checking `Expect predicate `existsNoRetry == 1` for object "Copy" MenuItem`
+    t =    18.46s         Checking existence of `"Copy" MenuItem`
+    t =    18.88s Waiting 30.0s for "Copy" MenuItem to exist
+    t =    20.09s     Checking `Expect predicate `existsNoRetry == 1` for object "Copy" MenuItem`
+    t =    20.09s         Checking existence of `"Copy" MenuItem`
+    t =    21.58s Tap "Copy" MenuItem
+    t =    21.58s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    21.60s     Find the "Copy" MenuItem
+    t =    21.88s     Check for interrupting elements affecting "Copy" MenuItem
+    t =    22.28s     Synthesize event
+    t =    22.68s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    23.03s Waiting 30.0s for "copied" StaticText to exist
+    t =    24.06s     Checking `Expect predicate `existsNoRetry == 1` for object "copied" StaticText`
+    t =    24.06s         Checking existence of `"copied" StaticText`
+    t =    24.20s Find the "copied" StaticText
+    t =    24.54s Find the "input" StaticText
+    t =    24.90s Tear Down
+Test Case '-[NetBirdUITests.SSHTerminalUITests testHoldingSelectsWhileAProgramTracksTheMouse]' passed (25.521 seconds).
+Test Case '-[NetBirdUITests.SSHTerminalUITests testOutputWaitsWhileTextIsSelected]' started.
+    t =     0.00s Start Test at 2026-12-31 22:42:50.095
+    t =     0.03s Set Up
+    t =     0.04s Open io.netbird.app.sshterminalhost
+    t =     0.04s     Launch io.netbird.app.sshterminalhost
+    t =     0.04s         Terminate io.netbird.app.sshterminalhost:54956
+    t =     2.85s         Setting up automation session
+    t =     9.51s         Wait for io.netbird.app.sshterminalhost to idle
+    t =    13.35s Waiting 120.0s for StaticText (First Match) to exist
+    t =    14.36s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    14.36s         Checking existence of `StaticText (First Match)`
+    t =    14.92s         Capturing element debug description
+    t =    15.42s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    15.42s         Checking existence of `StaticText (First Match)`
+    t =    17.68s         Capturing element debug description
+    t =    18.36s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    18.36s         Checking existence of `StaticText (First Match)`
+    t =    18.95s Press StaticText (First Match)[0.00, 0.50] -> (75.0, 0.0) for 1.0 seconds
+    t =    18.95s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    18.96s     Find the StaticText (First Match)
+    t =    19.52s     Check for interrupting elements affecting "row 70 alpha70 end" StaticText
+    t =    19.86s     Synthesize event
+    t =    19.87s         Find the "row 70 alpha70 end" StaticText
+    t =    20.36s         Find the "row 70 alpha70 end" StaticText
+    t =    20.90s         Find the "row 70 alpha70 end" StaticText
+    t =    22.77s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    24.19s Tap "More output" Button
+    t =    24.19s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    24.21s     Find the "More output" Button
+    t =    24.94s     Check for interrupting elements affecting "More output" Button
+    t =    25.21s     Synthesize event
+    t =    25.73s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    26.09s Tap "Copy key" Button
+    t =    26.09s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    26.45s     Find the "Copy key" Button
+    t =    27.11s     Check for interrupting elements affecting "Copy key" Button
+    t =    27.28s     Synthesize event
+    t =    27.62s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    27.91s Waiting 30.0s for "copied" StaticText to exist
+    t =    28.94s     Checking `Expect predicate `existsNoRetry == 1` for object "copied" StaticText`
+    t =    28.94s         Checking existence of `"copied" StaticText`
+    t =    29.01s Find the "copied" StaticText
+    t =    29.34s Checking existence of `"row more" StaticText`
+    t =    29.63s Tap StaticText (First Match)[0.00, 0.50] -> (75.0, 0.0)
+    t =    29.63s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    29.64s     Find the StaticText (First Match)
+    t =    29.96s     Check for interrupting elements affecting "row 77 alpha77 end" StaticText
+    t =    30.16s     Synthesize event
+    t =    30.16s         Find the "row 77 alpha77 end" StaticText
+    t =    30.53s         Find the "row 77 alpha77 end" StaticText
+    t =    30.91s         Find the "row 77 alpha77 end" StaticText
+    t =    31.64s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    31.65s Waiting 30.0s for "row more" StaticText to exist
+    t =    32.67s     Checking `Expect predicate `existsNoRetry == 1` for object "row more" StaticText`
+    t =    32.67s         Checking existence of `"row more" StaticText`
+    t =    33.10s Tear Down
+Test Case '-[NetBirdUITests.SSHTerminalUITests testOutputWaitsWhileTextIsSelected]' passed (35.260 seconds).
+Test Case '-[NetBirdUITests.SSHTerminalUITests testTheKeyboardReturnsAfterASelection]' started.
+    t =     0.00s Start Test at 2026-12-31 22:43:25.356
+    t =     0.03s Set Up
+    t =     0.03s Open io.netbird.app.sshterminalhost
+    t =     0.04s     Launch io.netbird.app.sshterminalhost
+    t =     0.04s         Terminate io.netbird.app.sshterminalhost:55721
+    t =     3.01s         Setting up automation session
+    t =     8.65s         Wait for io.netbird.app.sshterminalhost to idle
+    t =    11.73s Waiting 120.0s for StaticText (First Match) to exist
+    t =    12.74s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    12.74s         Checking existence of `StaticText (First Match)`
+    t =    13.10s         Capturing element debug description
+    t =    13.83s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    13.83s         Checking existence of `StaticText (First Match)`
+    t =    16.84s Tap StaticText (First Match)
+    t =    16.84s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    16.85s     Find the StaticText (First Match)
+    t =    17.29s     Check for interrupting elements affecting "row 75 alpha75 end" StaticText
+    t =    17.76s     Synthesize event
+    t =    18.32s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    18.33s Waiting 30.0s for Keyboard (First Match) to exist
+    t =    19.34s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =    19.35s         Checking existence of `Keyboard (First Match)`
+    t =    20.38s Waiting 30.0s for StaticText (First Match) to not exist
+    t =    21.43s     Checking `Expect predicate `existsNoRetry == 0` for object StaticText (First Match)`
+    t =    21.44s         Checking existence of `StaticText (First Match)`
+    t =    23.17s Find the StaticText (First Match)
+    t =    24.29s Press StaticText (First Match)[0.00, 0.50] -> (75.0, 0.0) for 1.0 seconds
+    t =    24.29s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    24.30s     Find the StaticText (First Match)
+    t =    25.21s     Check for interrupting elements affecting "row 70 alpha70 end" StaticText
+    t =    25.56s     Synthesize event
+    t =    25.56s         Find the "row 70 alpha70 end" StaticText
+    t =    26.55s         Find the "row 70 alpha70 end" StaticText
+    t =    27.48s         Find the "row 70 alpha70 end" StaticText
+    t =    29.78s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    32.85s Waiting 30.0s for Keyboard (First Match) to not exist
+    t =    33.89s     Checking `Expect predicate `existsNoRetry == 0` for object Keyboard (First Match)`
+    t =    33.89s         Checking existence of `Keyboard (First Match)`
+    t =    34.55s Find the StaticText (First Match)
+    t =    35.32s Tap StaticText (First Match)[0.00, 0.50] -> (75.0, 0.0)
+    t =    35.32s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    35.33s     Find the StaticText (First Match)
+    t =    35.82s     Check for interrupting elements affecting "row 77 alpha77 end" StaticText
+    t =    36.01s     Synthesize event
+    t =    36.02s         Find the "row 77 alpha77 end" StaticText
+    t =    36.63s         Find the "row 77 alpha77 end" StaticText
+    t =    37.46s         Find the "row 77 alpha77 end" StaticText
+    t =    38.54s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    39.42s Waiting 30.0s for Keyboard (First Match) to exist
+    t =    40.44s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =    40.44s         Checking existence of `Keyboard (First Match)`
+    t =    41.27s Find the StaticText (First Match)
+    t =    46.76s Tear Down
+Test Case '-[NetBirdUITests.SSHTerminalUITests testTheKeyboardReturnsAfterASelection]' passed (53.609 seconds).
+Test Case '-[NetBirdUITests.SSHTerminalUITests testTheKeyboardStaysClosedAfterASelectionWithoutIt]' started.
+    t =     0.00s Start Test at 2026-12-31 22:44:18.967
+    t =     0.03s Set Up
+    t =     0.03s Open io.netbird.app.sshterminalhost
+    t =     0.04s     Launch io.netbird.app.sshterminalhost
+    t =     0.04s         Terminate io.netbird.app.sshterminalhost:56693
+    t =     2.77s         Setting up automation session
+    t =    11.09s         Wait for io.netbird.app.sshterminalhost to idle
+    t =    15.21s Waiting 120.0s for StaticText (First Match) to exist
+    t =    16.22s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    16.22s         Checking existence of `StaticText (First Match)`
+    t =    16.45s         Capturing element debug description
+    t =    17.28s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    17.28s         Checking existence of `StaticText (First Match)`
+    t =    19.10s Find the StaticText (First Match)
+    t =    19.54s Press StaticText (First Match)[0.00, 0.50] -> (75.0, 0.0) for 1.0 seconds
+    t =    19.54s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    19.55s     Find the StaticText (First Match)
+    t =    19.90s     Check for interrupting elements affecting "row 70 alpha70 end" StaticText
+    t =    20.09s     Synthesize event
+    t =    20.09s         Find the "row 70 alpha70 end" StaticText
+    t =    20.49s         Find the "row 70 alpha70 end" StaticText
+    t =    21.13s         Find the "row 70 alpha70 end" StaticText
+    t =    23.14s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    23.74s Tap "More output" Button
+    t =    23.77s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    24.01s     Find the "More output" Button
+    t =    24.47s     Check for interrupting elements affecting "More output" Button
+    t =    24.73s     Synthesize event
+    t =    25.11s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    25.37s Tap StaticText (First Match)[0.00, 0.50] -> (75.0, 0.0)
+    t =    25.38s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    25.39s     Find the StaticText (First Match)
+    t =    25.88s     Check for interrupting elements affecting "row 77 alpha77 end" StaticText
+    t =    26.08s     Synthesize event
+    t =    26.08s         Find the "row 77 alpha77 end" StaticText
+    t =    26.47s         Find the "row 77 alpha77 end" StaticText
+    t =    26.94s         Find the "row 77 alpha77 end" StaticText
+    t =    27.65s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    27.66s Waiting 30.0s for "row more" StaticText to exist
+    t =    28.70s     Checking `Expect predicate `existsNoRetry == 1` for object "row more" StaticText`
+    t =    28.70s         Checking existence of `"row more" StaticText`
+    t =    29.03s Waiting 3.0s for Keyboard (First Match) to exist
+    t =    30.03s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =    30.03s         Checking existence of `Keyboard (First Match)`
+    t =    30.25s         Capturing element debug description
+    t =    31.06s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =    31.07s         Checking existence of `Keyboard (First Match)`
+    t =    31.29s         Capturing element debug description
+    t =    32.03s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =    32.03s         Checking existence of `Keyboard (First Match)`
+    t =    32.29s         Capturing element debug description
+    t =    32.30s     Checking existence of `Keyboard (First Match)`
+    t =    32.60s Collecting debug information to assist test failure triage
+    t =    32.60s     Requesting snapshot of accessibility hierarchy for app with pid 58173
+    t =    33.14s Find the StaticText (First Match)
+    t =    33.49s Tear Down
+Test Case '-[NetBirdUITests.SSHTerminalUITests testTheKeyboardStaysClosedAfterASelectionWithoutIt]' passed (34.043 seconds).
+Test Case '-[NetBirdUITests.SSHTerminalUITests testThreeTapsSelectTheLine]' started.
+    t =     0.00s Start Test at 2026-12-31 22:44:53.012
+    t =     0.03s Set Up
+    t =     0.04s Open io.netbird.app.sshterminalhost
+    t =     0.04s     Launch io.netbird.app.sshterminalhost
+    t =     0.04s         Terminate io.netbird.app.sshterminalhost:58173
+    t =     1.77s         Setting up automation session
+    t =     7.11s         Wait for io.netbird.app.sshterminalhost to idle
+    t =    10.42s Waiting 120.0s for StaticText (First Match) to exist
+    t =    11.46s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    11.46s         Checking existence of `StaticText (First Match)`
+    t =    14.05s         Capturing element debug description
+    t =    14.45s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    14.45s         Checking existence of `StaticText (First Match)`
+    t =    15.08s Tap StaticText (First Match) with 3 taps and 1 touch
+    t =    15.09s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    15.13s     Find the StaticText (First Match)
+    t =    15.67s     Check for interrupting elements affecting "row 70 alpha70 end" StaticText
+    t =    15.98s     Synthesize event
+    t =    16.47s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    16.52s Waiting 5.0s for "Copy" MenuItem to exist
+    t =    17.54s     Checking `Expect predicate `existsNoRetry == 1` for object "Copy" MenuItem`
+    t =    17.55s         Checking existence of `"Copy" MenuItem`
+    t =    17.89s         Capturing element debug description
+    t =    18.58s     Checking `Expect predicate `existsNoRetry == 1` for object "Copy" MenuItem`
+    t =    18.58s         Checking existence of `"Copy" MenuItem`
+    t =    18.93s         Capturing element debug description
+    t =    19.56s     Checking `Expect predicate `existsNoRetry == 1` for object "Copy" MenuItem`
+    t =    19.56s         Checking existence of `"Copy" MenuItem`
+    t =    20.02s         Capturing element debug description
+    t =    20.52s     Checking `Expect predicate `existsNoRetry == 1` for object "Copy" MenuItem`
+    t =    20.52s         Checking existence of `"Copy" MenuItem`
+    t =    20.86s         Capturing element debug description
+    t =    21.53s     Checking `Expect predicate `existsNoRetry == 1` for object "Copy" MenuItem`
+    t =    21.53s         Checking existence of `"Copy" MenuItem`
+    t =    21.78s         Capturing element debug description
+    t =    21.78s     Checking existence of `"Copy" MenuItem`
+    t =    22.14s Collecting debug information to assist test failure triage
+    t =    22.14s     Requesting snapshot of accessibility hierarchy for app with pid 59459
+    t =    22.69s Tap StaticText (First Match)[0.00, 0.50] -> (75.0, 0.0)
+    t =    22.69s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    22.69s     Find the StaticText (First Match)
+    t =    23.02s     Check for interrupting elements affecting "row 70 alpha70 end" StaticText
+    t =    23.30s     Synthesize event
+    t =    23.34s         Find the "row 70 alpha70 end" StaticText
+    t =    23.73s         Find the "row 70 alpha70 end" StaticText
+    t =    24.18s         Find the "row 70 alpha70 end" StaticText
+    t =    24.88s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    24.93s Waiting 30.0s for "Copy" MenuItem to exist
+    t =    25.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Copy" MenuItem`
+    t =    25.99s         Checking existence of `"Copy" MenuItem`
+    t =    26.33s Tap "Copy" MenuItem
+    t =    26.33s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    26.34s     Find the "Copy" MenuItem
+    t =    26.72s     Check for interrupting elements affecting "Copy" MenuItem
+    t =    26.95s     Synthesize event
+    t =    27.39s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    27.74s Waiting 30.0s for "copied" StaticText to exist
+    t =    28.75s     Checking `Expect predicate `existsNoRetry == 1` for object "copied" StaticText`
+    t =    28.76s         Checking existence of `"copied" StaticText`
+    t =    28.83s Find the "copied" StaticText
+    t =    29.20s Tear Down
+Test Case '-[NetBirdUITests.SSHTerminalUITests testThreeTapsSelectTheLine]' passed (29.704 seconds).
+Test Case '-[NetBirdUITests.SSHTerminalUITests testTypingReachesTheSessionUnchanged]' started.
+    t =     0.00s Start Test at 2026-12-31 22:45:22.717
+    t =     0.03s Set Up
+    t =     0.03s Open io.netbird.app.sshterminalhost
+    t =     0.03s     Launch io.netbird.app.sshterminalhost
+    t =     0.03s         Terminate io.netbird.app.sshterminalhost:59459
+    t =     2.41s         Setting up automation session
+    t =     7.83s         Wait for io.netbird.app.sshterminalhost to idle
+    t =    10.56s Waiting 120.0s for StaticText (First Match) to exist
+    t =    11.58s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    11.58s         Checking existence of `StaticText (First Match)`
+    t =    11.90s         Capturing element debug description
+    t =    12.60s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    12.60s         Checking existence of `StaticText (First Match)`
+    t =    13.32s         Capturing element debug description
+    t =    13.61s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    13.62s         Checking existence of `StaticText (First Match)`
+    t =    15.37s Tap StaticText (First Match)
+    t =    15.37s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    15.38s     Find the StaticText (First Match)
+    t =    15.67s     Check for interrupting elements affecting "row 75 alpha75 end" StaticText
+    t =    15.85s     Synthesize event
+    t =    16.26s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    16.27s Waiting 30.0s for Keyboard (First Match) to exist
+    t =    17.27s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =    17.27s         Checking existence of `Keyboard (First Match)`
+    t =    17.92s Type 'teh  "ls" --all
+    t =    17.92s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    18.72s     Find the Target Application 'io.netbird.app.sshterminalhost'
+    t =    19.56s     Check for interrupting elements affecting "SSHTerminalHost" Application
+    t =    19.82s     Synthesize event
+    t =    20.23s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =    21.02s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    21.08s Waiting 30.0s for "input" StaticText to exist
+    t =    22.12s     Checking `Expect predicate `existsNoRetry == 1` for object "input" StaticText`
+    t =    22.12s         Checking existence of `"input" StaticText`
+    t =    22.36s Find the "input" StaticText
+    t =    22.88s Tear Down
+Test Case '-[NetBirdUITests.SSHTerminalUITests testTypingReachesTheSessionUnchanged]' passed (24.917 seconds).
+	 Executed 12 tests, with 1 failure (0 unexpected) in 472.417 (472.437) seconds
+	 Executed 12 tests, with 1 failure (0 unexpected) in 472.417 (472.441) seconds
+	 Executed 12 tests, with 1 failure (0 unexpected) in 472.417 (472.445) seconds
+** TEST EXECUTE FAILED **
