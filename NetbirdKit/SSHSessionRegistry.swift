@@ -102,8 +102,7 @@ final class SSHSessionHandle {
     /// connect, which is what tells the terminal whether to clear itself.
     private(set) var hasEverConnected = false
 
-    private var scrollback = Data()
-    private(set) var isScrollbackTruncated = false
+    private var scrollback = SSHScrollback(limit: maxScrollback)
 
     private var listeners: [ObjectIdentifier: WeakListener] = [:]
     private var isPolling = false
@@ -141,7 +140,7 @@ final class SSHSessionHandle {
     func attach(_ listener: SSHSessionListener) {
         listeners[ObjectIdentifier(listener)] = WeakListener(value: listener)
         if !scrollback.isEmpty {
-            listener.sshSessionDidReplayScrollback(scrollback)
+            listener.sshSessionDidReplayScrollback(scrollback.replay)
         }
         listener.sshSessionDidChangeState(state, message: stateMessage)
     }
@@ -188,7 +187,6 @@ final class SSHSessionHandle {
         self.port = port
         self.user = user
         scrollback.removeAll()
-        isScrollbackTruncated = false
         hasEverConnected = false
         setState(.closed, "")
     }
@@ -217,6 +215,11 @@ final class SSHSessionHandle {
         lastCols = cols
         lastRows = rows
         let gen = beginAttempt()
+        let modeReset = scrollback.modeReset
+        if !modeReset.isEmpty {
+            append(modeReset)
+            notifyData(modeReset)
+        }
         setState(.connecting, "")
 
         registry.adapter?.sshReconnect(sessionID: id,
@@ -368,10 +371,6 @@ final class SSHSessionHandle {
 
     private func append(_ data: Data) {
         scrollback.append(data)
-        if scrollback.count > Self.maxScrollback {
-            scrollback = Data(scrollback.suffix(Self.maxScrollback))
-            isScrollbackTruncated = true
-        }
     }
 }
 
