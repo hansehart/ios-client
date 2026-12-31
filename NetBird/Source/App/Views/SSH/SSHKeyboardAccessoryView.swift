@@ -4,7 +4,8 @@
 //
 //  The key bar under the terminal: the keys a phone keyboard has no room for.
 //  Same set and same order as the Android client's, so a screenshot of one
-//  reads as the other.
+//  reads as the other. Only the key that hides the keyboard is extra, because
+//  iOS has no back button for it.
 //
 
 import SwiftUI
@@ -14,14 +15,32 @@ import SwiftUI
 struct SSHKeyboardAccessoryView: View {
     let ctrlArmed: Bool
     let altArmed: Bool
+    let keyboardActive: Bool
     let onKey: (Data) -> Void
     let onCursor: (Character) -> Void
     let onToggleCtrl: () -> Void
     let onToggleAlt: () -> Void
     let onCopy: () -> Void
     let onPaste: () -> Void
+    let onHideKeyboard: () -> Void
 
     var body: some View {
+        HStack(spacing: 0) {
+            keys
+            if keyboardActive {
+                Button(action: onHideKeyboard) {
+                    Image(systemName: "keyboard.chevron.compact.down")
+                        .foregroundColor(.white)
+                        .frame(minWidth: 48, minHeight: 36)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Hide keyboard")
+            }
+        }
+        .background(Color(white: 0.10))
+    }
+
+    private var keys: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 4) {
                 key("Esc") { onKey(Data([0x1b])) }
@@ -62,7 +81,6 @@ struct SSHKeyboardAccessoryView: View {
             }
             .padding(4)
         }
-        .background(Color(white: 0.10))
     }
 
     private func key(_ title: String,

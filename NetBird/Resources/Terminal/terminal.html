@@ -31,6 +31,31 @@
   /* xterm 6 draws its own scrollbar element instead of using the native one. */
   .xterm-viewport::-webkit-scrollbar { width: 0; }
   .xterm .xterm-scrollable-element > .scrollbar { display: none; }
+  /* The rows as real text on top of the drawing, for the system to select. */
+  .text-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    overflow: hidden;
+    color: transparent;
+    white-space: pre;
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-text-size-adjust: none;
+  }
+  .text-layer > div {
+    height: var(--cell-height);
+    line-height: var(--cell-height);
+    overflow: hidden;
+  }
+  /* A glyph from another font has its own width, so it gets the one of its cells. */
+  .text-layer span {
+    display: inline-block;
+    height: 100%;
+    vertical-align: top;
+    overflow: hidden;
+    letter-spacing: 0;
+  }
 </style>
 </head>
 <body>
@@ -117,7 +142,122 @@ var TERMINAL_THEME = {
     // No usable WebGL (simulator, blocklisted driver) — the DOM renderer stays.
   }
 
+  var screen = document.querySelector('.xterm-screen');
+  var layer = document.createElement('div');
+  layer.className = 'text-layer';
+  layer.style.fontFamily = term.options.fontFamily;
+  layer.style.fontSize = term.options.fontSize + 'px';
+  screen.appendChild(layer);
+  var ruler = document.createElement('canvas').getContext('2d');
+
+  function selecting() {
+    var selection = document.getSelection();
+    return !selection.isCollapsed && layer.contains(selection.anchorNode);
+  }
+
+  window.clearTerminalSelection = function () {
+    document.getSelection().removeAllRanges();
+  };
+
+  function layOutRow(row, line, nextLine) {
+    // Spaces at the end only count where the line runs on in the next row.
+    var text = line ? line.translateToString(!(nextLine && nextLine.isWrapped)) : '';
+    row.wrapped = !!line && line.isWrapped;
+    if (row.textContent === text) return;
+    row.textContent = text;
+    if (!/[^\x20-\x7e]/.test(text)) return;
+    row.textContent = '';
+    for (var col = 0; col < term.cols && row.textContent.length < text.length; col++) {
+      var cell = line.getCell(col);
+      // The second half of a wide character is a cell of width 0.
+      if (cell.getWidth() === 0) continue;
+      var chars = cell.getChars() || ' ';
+      if (/^[\x20-\x7e]$/.test(chars)) {
+        row.append(chars);
+      } else {
+        var glyph = document.createElement('span');
+        glyph.textContent = chars;
+        glyph.style.width = 'calc(var(--cell-width) * ' + cell.getWidth() + ')';
+        row.append(glyph);
+      }
+    }
+    row.normalize();
+  }
+
+  // Changing a selected row would drop the selection, so the layer waits for
+  // its end and is laid out anew then.
+  function layOut(start, end) {
+    if (selecting()) return;
+    var rect = screen.getBoundingClientRect();
+    var cellWidth = rect.width / term.cols;
+    ruler.font = getComputedStyle(layer).fontSize + ' ' + getComputedStyle(layer).fontFamily;
+    layer.style.setProperty('--cell-width', cellWidth + 'px');
+    layer.style.setProperty('--cell-height', rect.height / term.rows + 'px');
+    layer.style.letterSpacing = cellWidth - ruler.measureText('W').width + 'px';
+    while (layer.children.length < term.rows) layer.append(document.createElement('div'));
+    while (layer.children.length > term.rows) layer.lastChild.remove();
+    var buffer = term.buffer.active;
+    for (var i = start; i <= end; i++) {
+      layOutRow(layer.children[i], buffer.getLine(buffer.viewportY + i), buffer.getLine(buffer.viewportY + i + 1));
+    }
+  }
+  term.onRender(function (e) { layOut(e.start, Math.min(e.end, term.rows - 1)); });
+
+  // The selected text, with the rows of a wrapped line joined again.
+  function selectedText() {
+    if (!selecting()) return '';
+    var range = document.getSelection().getRangeAt(0);
+    var text = null;
+    Array.from(layer.children).forEach(function (row) {
+      if (!range.intersectsNode(row)) return;
+      var part = document.createRange();
+      part.selectNodeContents(row);
+      if (range.compareBoundaryPoints(Range.START_TO_START, part) > 0) part.setStart(range.startContainer, range.startOffset);
+      if (range.compareBoundaryPoints(Range.END_TO_END, part) < 0) part.setEnd(range.endContainer, range.endOffset);
+      text = text === null ? String(part) : text + (row.wrapped ? '' : '\n') + part;
+    });
+    return text || '';
+  }
+  layer.addEventListener('copy', function (e) {
+    e.clipboardData.setData('text/plain', selectedText());
+    e.preventDefault();
+  });
+
+  // Output waits while text is selected, or it would move away underneath.
+  // Too much of it ends the selection.
+  var MAX_HELD_UPDATES = 5000;
+  var held = [];
+  function whenUnselected(update) {
+    if (!held.length && !selecting()) {
+      update();
+      return;
+    }
+    held.push(update);
+    if (held.length === MAX_HELD_UPDATES) window.clearTerminalSelection();
+  }
+  var selected = false;
+  document.addEventListener('selectionchange', function () {
+    var wasSelected = selected;
+    selected = selecting();
+    if (selected || !wasSelected) return;
+    held.splice(0).forEach(function (update) { update(); });
+    layOut(0, term.rows - 1);
+    post('terminalFocus', { keyboard: true });
+  });
+
+  // The system closes the keyboard to select, before the page hears of a
+  // selection. The rows stay in place until it ends and the keyboard is back.
+  // A rotation changes the columns, which no selection survives.
+  var touching = false;
+  var fitWaits = false;
   function applyFit() {
+    var size = fit.proposeDimensions();
+    if ((touching || selecting()) && size && size.cols === term.cols) {
+      fitWaits = true;
+      return;
+    }
+    fitWaits = false;
+    window.clearTerminalSelection();
     try {
       fit.fit();
     } catch (e) {
@@ -156,7 +296,7 @@ var TERMINAL_THEME = {
   // Called from Swift to clear the terminal before replaying the scrollback
   // when the view re-attaches to an existing session.
   window.resetTerminal = function () {
-    term.reset();
+    whenUnselected(function () { term.reset(); });
   };
 
   function decodeBase64(b64) {
@@ -168,47 +308,69 @@ var TERMINAL_THEME = {
 
   // Called from Swift with base64-encoded UTF-8 bytes from the SSH session.
   window.writeFromHost = function (b64) {
-    try {
-      term.write(decodeBase64(b64));
-    } catch (e) {
-      term.write('\r\n[terminal decode error]\r\n');
-    }
+    whenUnselected(function () {
+      try {
+        term.write(decodeBase64(b64));
+      } catch (e) {
+        term.write('\r\n[terminal decode error]\r\n');
+      }
+    });
   };
 
   // Called from Swift with the scrollback when the view re-attaches to an
   // existing session. Shows it without sending anything back to the session.
   window.replayFromHost = function (b64) {
-    try {
-      var bytes = decodeBase64(b64);
-      // A write's callback runs right after its own output is parsed, so live
-      // output before and after the replay still gets its answers.
-      term.write('', function () { replaying = true; });
-      term.write(bytes, function () { replaying = false; });
-    } catch (e) {
-      term.write('\r\n[terminal decode error]\r\n');
-    }
+    whenUnselected(function () {
+      try {
+        var bytes = decodeBase64(b64);
+        // A write's callback runs right after its own output is parsed, so live
+        // output before and after the replay still gets its answers.
+        term.write('', function () { replaying = true; });
+        term.write(bytes, function () { replaying = false; });
+      } catch (e) {
+        term.write('\r\n[terminal decode error]\r\n');
+      }
+    });
   };
 
   // Called from Swift to print a status / error line in the terminal.
   window.printStatus = function (text) {
-    term.write('\r\n\x1b[33m' + text + '\x1b[0m\r\n');
+    whenUnselected(function () { term.write('\r\n\x1b[33m' + text + '\x1b[0m\r\n'); });
   };
 
   // Called from Swift for the Copy key; returns '' when nothing is selected.
   // Deliberately not named getSelection: that would shadow the DOM builtin
-  // xterm itself relies on.
-  window.getTerminalSelection = function () {
-    return term.getSelection();
-  };
+  // this page itself relies on.
+  window.getTerminalSelection = selectedText;
 
   // Called from Swift for the Paste key, so pasted text takes the same path as
   // typed input (including bracketed paste when the server asked for it).
   window.pasteText = function (text) {
+    window.clearTerminalSelection();
     term.paste(text);
   };
 
-  window.focusTerminal = function () {
-    term.focus();
+  // A native view owns the keyboard. WebKit selects nothing outside a focused
+  // field, so xterm's own one must never take the focus.
+  term.textarea.disabled = true;
+
+  // Called from Swift with typed text.
+  window.typeText = function (text) {
+    window.clearTerminalSelection();
+    term.input(text);
+  };
+
+  // Called from Swift for a key that types no text. xterm knows its sequence.
+  window.pressKey = function (key) {
+    window.clearTerminalSelection();
+    term.textarea.dispatchEvent(new KeyboardEvent('keydown', key));
+  };
+
+  // Called from Swift when the keyboard comes or goes. xterm reports it to
+  // programs that ask, and draws the cursor of a terminal with the focus.
+  window.setKeyboardActive = function (active) {
+    term.options.cursorInactiveStyle = active ? 'block' : 'outline';
+    term.textarea.dispatchEvent(new FocusEvent(active ? 'focus' : 'blur'));
   };
 
   // Called from Swift for the arrow keys. Full-screen programs switch the
@@ -217,127 +379,26 @@ var TERMINAL_THEME = {
   // live mode rather than hardcoded. Sent through the input bridge so the
   // Swift side applies the same modifier handling as for typed characters.
   window.sendCursorKey = function (ch) {
+    window.clearTerminalSelection();
     var prefix = term.modes.applicationCursorKeysMode ? '\x1bO' : '\x1b[';
     post('terminalInput', { data: prefix + ch });
   };
 
-  // iOS otherwise autocorrects and capitalises what is typed into xterm's
-  // hidden textarea, which silently rewrites commands. These attributes are the
-  // only way to reach it: the textarea is created by xterm, not by this page,
-  // and a web view level setting does not apply to it.
-  var helper = document.querySelector('.xterm-helper-textarea');
-  if (helper) {
-    helper.setAttribute('autocorrect', 'off');
-    helper.setAttribute('autocapitalize', 'none');
-    helper.setAttribute('autocomplete', 'off');
-    helper.setAttribute('spellcheck', 'false');
-  }
-
-  // Predictive keyboards hold each typed letter in an IME composition and
-  // commit it only at a word boundary, so the armed Ctrl/Alt on the native side
-  // never sees the lone letter it waits for and stays armed. While a modifier
-  // is armed the letter is lifted straight out of the composition and sent
-  // through the input bridge, where the native side applies the modifier and
-  // disarms as for a plainly delivered letter. The pending composition is
-  // dropped with a blur: xterm clears its textarea on blur, so the letter
-  // cannot arrive a second time when the keyboard would have committed it.
-  var modifierArmed = false;
-  window.setModifierArmed = function (armed) {
-    modifierArmed = armed;
-  };
-  if (helper) {
-    helper.addEventListener('compositionupdate', function (e) {
-      if (!modifierArmed || !e.data) {
-        return;
-      }
-      var ch = e.data.charAt(e.data.length - 1);
-      if (!/[a-zA-Z]/.test(ch)) {
-        return;
-      }
-      helper.blur();
-      helper.focus();
-      post('terminalInput', { data: ch });
-    });
-  }
-
-  // xterm 6 replaced the natively scrollable viewport with a wheel-driven
-  // scrollable element, and this build never wires up its touch gesture
-  // support, so on a phone neither the scrollback nor the selection can be
-  // reached. One finger does both here: a drag scrolls, a long press selects
-  // the word under it and dragging on extends the selection. The slop keeps a
-  // plain tap focusing the terminal, and preventDefault (only once the touch
-  // became a drag or a selection) stops the browser from replaying it as
-  // synthetic mouse events, which would clear the selection.
+  // One finger scrolls, unless the system selects with it: a hold selects the
+  // word under it and dragging on extends the selection. A tap opens the
+  // keyboard, and three select the line. The slop keeps a tap from scrolling.
   (function () {
     var SCROLL_SLOP_PX = 12;
-    var LONG_PRESS_MS = 500;
-    var container = document.getElementById('terminal');
-    // What the current touch does: 'pending' until it is told apart, then
-    // 'scrolling' or 'selecting'. null when no single finger is down.
+    var MULTI_TAP_MS = 300;
+    // What the current touch does: 'pending' until it moves, then 'scrolling'.
+    // null when it is not ours.
     var gesture = null;
-    var longPress = 0;
     var startX = 0;
     var startY = 0;
     var lastY = 0;
     var carry = 0;
-    // The long-pressed word, as buffer offsets (row * cols + col, end excluded).
-    var word = null;
-
-    // The screen element spans exactly the cell grid with both renderers,
-    // which makes it the one reliable source for the cell size.
-    function screenElement() {
-      return container.querySelector('.xterm-screen');
-    }
-
-    function cellHeight() {
-      var h = screenElement().getBoundingClientRect().height / term.rows;
-      return h > 0 ? h : 16;
-    }
-
-    // Buffer offset of the cell under a point, clamped to the visible grid.
-    function offsetAt(x, y) {
-      var rect = screenElement().getBoundingClientRect();
-      var col = Math.floor((x - rect.left) / rect.width * term.cols);
-      var row = Math.floor((y - rect.top) / rect.height * term.rows);
-      col = Math.min(Math.max(col, 0), term.cols - 1);
-      row = Math.min(Math.max(row, 0), term.rows - 1);
-      return (term.buffer.active.viewportY + row) * term.cols + col;
-    }
-
-    function isWordCell(offset) {
-      var line = term.buffer.active.getLine(Math.floor(offset / term.cols));
-      var cell = line && line.getCell(offset % term.cols);
-      if (!cell) return false;
-      // The second half of a wide character is a cell of width 0.
-      if (cell.getWidth() === 0) return true;
-      var chars = cell.getChars();
-      return chars !== '' && term.options.wordSeparator.indexOf(chars) === -1;
-    }
-
-    // Whether the cell continues the one before it, across a wrapped line too.
-    function continuesLine(offset) {
-      if (offset % term.cols !== 0) return true;
-      var line = term.buffer.active.getLine(offset / term.cols);
-      return !!line && line.isWrapped;
-    }
-
-    function wordAt(offset) {
-      var start = offset;
-      var end = offset + 1;
-      if (isWordCell(offset)) {
-        while (continuesLine(start) && isWordCell(start - 1)) start--;
-        while (continuesLine(end) && isWordCell(end)) end++;
-      }
-      return { start: start, end: end };
-    }
-
-    // term.select also works while a program tracks the mouse, when xterm
-    // keeps its own mouse selection switched off.
-    function selectTo(offset) {
-      var start = Math.min(word.start, offset);
-      var end = Math.max(word.end, offset + 1);
-      term.select(start % term.cols, Math.floor(start / term.cols), end - start);
-    }
+    var taps = 0;
+    var lastTap = 0;
 
     // A program that tracks the mouse or runs on the alternate screen keeps
     // its own history, which scrollLines cannot reach. It gets one wheel step
@@ -349,7 +410,7 @@ var TERMINAL_THEME = {
         return;
       }
       for (var i = 0; i < Math.abs(lines); i++) {
-        screenElement().dispatchEvent(new WheelEvent('wheel', {
+        screen.dispatchEvent(new WheelEvent('wheel', {
           deltaY: lines < 0 ? -1 : 1,
           deltaMode: WheelEvent.DOM_DELTA_LINE,
           clientX: touch.clientX,
@@ -360,81 +421,107 @@ var TERMINAL_THEME = {
       }
     }
 
-    function endGesture() {
-      clearTimeout(longPress);
-      gesture = null;
+    function selectLineAt(y) {
+      var rows = layer.children;
+      var rect = screen.getBoundingClientRect();
+      var first = Math.min(Math.max(Math.floor((y - rect.top) / rect.height * term.rows), 0), term.rows - 1);
+      var last = first;
+      while (first > 0 && rows[first].wrapped) first--;
+      while (last < term.rows - 1 && rows[last + 1].wrapped) last++;
+      document.getSelection().setBaseAndExtent(rows[first], 0, rows[last], rows[last].childNodes.length);
+      // The handles only show while the web view has the focus.
+      post('terminalFocus', { keyboard: false });
     }
 
-    container.addEventListener('touchstart', function (e) {
-      endGesture();
-      if (e.touches.length !== 1) {
+    function tap(touch) {
+      if (term.modes.mouseTrackingMode !== 'none') {
+        ['mousedown', 'mouseup'].forEach(function (type) {
+          screen.dispatchEvent(new MouseEvent(type, {
+            clientX: touch.clientX,
+            clientY: touch.clientY,
+            bubbles: true,
+            cancelable: true,
+          }));
+        });
+      }
+      taps++;
+      if (taps === 3) {
+        taps = 0;
+        selectLineAt(touch.clientY);
         return;
       }
-      gesture = 'pending';
+      // The keyboard moves the rows, so it waits until no further tap follows.
+      lastTap = setTimeout(function () {
+        taps = 0;
+        if (!selecting()) post('terminalFocus', { keyboard: true });
+      }, MULTI_TAP_MS);
+    }
+
+    function endTouch(e) {
+      gesture = null;
+      touching = e.touches.length > 0;
+      if (fitWaits && !touching && !selecting()) applyFit();
+    }
+
+    screen.addEventListener('touchstart', function (e) {
+      clearTimeout(lastTap);
+      touching = true;
+      gesture = e.touches.length === 1 && !selecting() ? 'pending' : null;
       startX = e.touches[0].clientX;
       startY = lastY = e.touches[0].clientY;
       carry = 0;
-      longPress = setTimeout(function () {
-        gesture = 'selecting';
-        var offset = offsetAt(startX, startY);
-        word = wordAt(offset);
-        selectTo(offset);
-      }, LONG_PRESS_MS);
     }, { passive: true });
 
-    container.addEventListener('touchmove', function (e) {
-      if (!gesture || e.touches.length !== 1) {
-        return;
-      }
+    screen.addEventListener('touchmove', function (e) {
+      if (selecting()) gesture = null;
+      if (!gesture) return;
       var touch = e.touches[0];
       if (gesture === 'pending') {
         if (Math.max(Math.abs(touch.clientX - startX), Math.abs(touch.clientY - startY)) < SCROLL_SLOP_PX) {
           return;
         }
-        clearTimeout(longPress);
         gesture = 'scrolling';
         lastY = touch.clientY;
       }
-      if (gesture === 'selecting') {
-        selectTo(offsetAt(touch.clientX, touch.clientY));
-      } else {
-        // The remainder carries over between events so slow drags still add up
-        // to whole lines instead of being floored away one event at a time.
-        carry += lastY - touch.clientY;
-        lastY = touch.clientY;
-        var cell = cellHeight();
-        var lines = Math.trunc(carry / cell);
-        if (lines !== 0) {
-          carry -= lines * cell;
-          scroll(lines, touch);
-        }
+      // The remainder carries over between events so slow drags still add up
+      // to whole lines instead of being floored away one event at a time.
+      carry += lastY - touch.clientY;
+      lastY = touch.clientY;
+      var cell = screen.getBoundingClientRect().height / term.rows;
+      var lines = Math.trunc(carry / cell);
+      if (lines !== 0) {
+        carry -= lines * cell;
+        scroll(lines, touch);
       }
       e.preventDefault();
     }, { passive: false });
 
-    container.addEventListener('touchend', function (e) {
-      if (gesture === 'selecting') {
+    screen.addEventListener('touchend', function (e) {
+      if (gesture === 'pending' && !selecting()) {
+        // The browser would answer the tap by taking the focus.
         e.preventDefault();
+        tap(e.changedTouches[0]);
+      } else {
+        taps = 0;
       }
-      endGesture();
+      endTouch(e);
     }, { passive: false });
-    container.addEventListener('touchcancel', endGesture);
+    screen.addEventListener('touchcancel', endTouch);
 
-    // A long press can open a context menu, for which xterm moves its textarea
-    // under the finger.
-    container.addEventListener('contextmenu', function (e) {
-      if (gesture) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
-    }, true);
+    // The layer selects with a mouse, too. Only a program that tracks it hears
+    // of a click, and not of the one that ends a selection.
+    layer.addEventListener('mousedown', function (e) {
+      if (selecting() || term.modes.mouseTrackingMode === 'none') e.stopPropagation();
+    });
+    layer.addEventListener('click', function () {
+      if (!selecting()) post('terminalFocus', { keyboard: true });
+    });
   })();
 
   // Initial fit and signal ready (which triggers the SSH connect natively).
   setTimeout(function () {
     applyFit();
     post('terminalReady', { cols: term.cols, rows: term.rows });
-    term.focus();
   }, 50);
 })();
 </script>

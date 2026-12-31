@@ -257,6 +257,9 @@
 		F2DCB2437ECA42C3AEC3C895 /* FirstLaunchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BFDF94163AF4C32A44DB3CD /* FirstLaunchView.swift */; };
 		F6491406222BABA2C255A582 /* SSHTerminalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0787606E78348571292F3BED /* SSHTerminalView.swift */; };
 		FF1349B3FD24FBF5354397BF /* SSHSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B530BFC3D5396F11FD397A74 /* SSHSessionManager.swift */; };
+		AA0024022F22002400000001 /* SSHTerminalScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0024012F22002400000001 /* SSHTerminalScreen.swift */; };
+		AA0024032F22002400000001 /* SSHTerminalScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0024012F22002400000001 /* SSHTerminalScreen.swift */; };
+		AA0024042F22002400000001 /* Terminal in Resources */ = {isa = PBXBuildFile; fileRef = 2C7C32B75979A07D28C5193D /* Terminal */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -287,6 +290,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = 55D865822F70982000A2EFF8;
 			remoteInfo = NetBirdWidgetExtensionExtension;
+		};
+		AA0024122F22002400000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 50A8910F2A792A15007C48FC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA0024092F22002400000001;
+			remoteInfo = SSHTerminalHost;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -485,6 +495,9 @@
 		F1B292062EE0AC25001D91B8 /* EnvVarPackager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnvVarPackager.swift; sourceTree = "<group>"; };
 		F1B292092EE0BC40001D91B8 /* GlobalConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalConstants.swift; sourceTree = "<group>"; };
 		F8BCB110545747678AA5A9C2 /* TVServerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVServerView.swift; sourceTree = "<group>"; };
+		AA0024012F22002400000001 /* SSHTerminalScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHTerminalScreen.swift; sourceTree = "<group>"; };
+		AA0024052F22002400000001 /* SSHTerminalHost.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SSHTerminalHost.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0024062F22002400000001 /* NetBirdUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NetBirdUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -515,6 +528,8 @@
 		441C5AEF2EDF0DAE0055EEFC /* NetBird TV */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = "NetBird TV"; sourceTree = "<group>"; };
 		441C5AFF2EDF0DD20055EEFC /* NetBirdTVNetworkExtension */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (441C5B072EDF0DD20055EEFC /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = NetBirdTVNetworkExtension; sourceTree = "<group>"; };
 		55D865882F70982000A2EFF8 /* NetBirdWidgetExtension */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (55D865992F70982100A2EFF8 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, AA0018032F22001800000001 /* Exceptions for "NetBirdWidgetExtension" folder in "NetBirdTests" target */, ); explicitFileTypes = {}; explicitFolders = (); path = NetBirdWidgetExtension; sourceTree = "<group>"; };
+		AA0024072F22002400000001 /* SSHTerminalHost */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = SSHTerminalHost; sourceTree = "<group>"; };
+		AA0024082F22002400000001 /* NetBirdUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = NetBirdUITests; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -584,6 +599,20 @@
 			files = (
 				1C4E6A81CD33FF6D2DEFF8D5 /* Foundation.framework in Frameworks */,
 				AA000C012F22000C00000001 /* NetBirdSDK.xcframework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA00240C2F22002400000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA00240F2F22002400000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -692,6 +721,8 @@
 				50A891182A792A15007C48FC /* Products */,
 				50245A182A7BCE830034792B /* Frameworks */,
 				651C942641826A7AA94ED369 /* NetBirdTests */,
+				AA0024082F22002400000001 /* NetBirdUITests */,
+				AA0024072F22002400000001 /* SSHTerminalHost */,
 			);
 			sourceTree = "<group>";
 		};
@@ -703,6 +734,8 @@
 				441C5AEE2EDF0DAE0055EEFC /* NetBird TV.app */,
 				441C5AFD2EDF0DD20055EEFC /* NetBirdTVNetworkExtension.appex */,
 				50733EE9CE10FEDDA61600B8 /* NetBirdTests.xctest */,
+				AA0024062F22002400000001 /* NetBirdUITests.xctest */,
+				AA0024052F22002400000001 /* SSHTerminalHost.app */,
 				55D865832F70982000A2EFF8 /* NetBirdWidgetExtensionExtension.appex */,
 			);
 			name = Products;
@@ -883,6 +916,7 @@
 		C62AD9493B38833DCF8DF092 /* SSH */ = {
 			isa = PBXGroup;
 			children = (
+				AA0024012F22002400000001 /* SSHTerminalScreen.swift */,
 				0787606E78348571292F3BED /* SSHTerminalView.swift */,
 				C00ADEFCC1B21B0A9724EB89 /* SSHConnectSheet.swift */,
 				1F48DE55DC12388C90EAB6BD /* SSHKeyboardAccessoryView.swift */,
@@ -1042,6 +1076,47 @@
 			productReference = 50733EE9CE10FEDDA61600B8 /* NetBirdTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		AA0024092F22002400000001 /* SSHTerminalHost */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA0024132F22002400000001 /* Build configuration list for PBXNativeTarget "SSHTerminalHost" */;
+			buildPhases = (
+				AA00240B2F22002400000001 /* Sources */,
+				AA00240C2F22002400000001 /* Frameworks */,
+				AA00240D2F22002400000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				AA0024072F22002400000001 /* SSHTerminalHost */,
+			);
+			name = SSHTerminalHost;
+			productName = SSHTerminalHost;
+			productReference = AA0024052F22002400000001 /* SSHTerminalHost.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AA00240A2F22002400000001 /* NetBirdUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA0024142F22002400000001 /* Build configuration list for PBXNativeTarget "NetBirdUITests" */;
+			buildPhases = (
+				AA00240E2F22002400000001 /* Sources */,
+				AA00240F2F22002400000001 /* Frameworks */,
+				AA0024102F22002400000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AA0024112F22002400000001 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				AA0024082F22002400000001 /* NetBirdUITests */,
+			);
+			name = NetBirdUITests;
+			productName = NetBirdUITests;
+			productReference = AA0024062F22002400000001 /* NetBirdUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -1068,6 +1143,10 @@
 					};
 					55D865822F70982000A2EFF8 = {
 						CreatedOnToolsVersion = 26.1.1;
+					};
+					AA00240A2F22002400000001 = {
+						CreatedOnToolsVersion = 26.1.1;
+						TestTargetID = AA0024092F22002400000001;
 					};
 				};
 			};
@@ -1103,6 +1182,8 @@
 				441C5AED2EDF0DAE0055EEFC /* NetBird TV */,
 				441C5AFC2EDF0DD20055EEFC /* NetBirdTVNetworkExtension */,
 				C4BEBDBD1DC2C4D7764C202C /* NetBirdTests */,
+				AA00240A2F22002400000001 /* NetBirdUITests */,
+				AA0024092F22002400000001 /* SSHTerminalHost */,
 				55D865822F70982000A2EFF8 /* NetBirdWidgetExtensionExtension */,
 			);
 		};
@@ -1177,6 +1258,21 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		867D87D69DACEF5CF82E9A1B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA00240D2F22002400000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0024042F22002400000001 /* Terminal in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0024102F22002400000001 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -1420,6 +1516,7 @@
 				F2DCB2437ECA42C3AEC3C895 /* FirstLaunchView.swift in Sources */,
 				BB001A012F99000000000001 /* TroubleshootView.swift in Sources */,
 				B4C6A34FE3D10212F7CF8008 /* SSHIPC.swift in Sources */,
+				AA0024022F22002400000001 /* SSHTerminalScreen.swift in Sources */,
 				F6491406222BABA2C255A582 /* SSHTerminalView.swift in Sources */,
 				6322AE9CFD7A43C9F3845712 /* SSHSessionStore.swift in Sources */,
 				C87263E8CAE2316576801195 /* SSHConnectSheet.swift in Sources */,
@@ -1461,6 +1558,21 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AA00240B2F22002400000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0024032F22002400000001 /* SSHTerminalScreen.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA00240E2F22002400000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -1484,6 +1596,12 @@
 			isa = PBXTargetDependency;
 			target = 55D865822F70982000A2EFF8 /* NetBirdWidgetExtensionExtension */;
 			targetProxy = 55D865962F70982100A2EFF8 /* PBXContainerItemProxy */;
+		};
+		AA0024112F22002400000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = SSHTerminalHost;
+			target = AA0024092F22002400000001 /* SSHTerminalHost */;
+			targetProxy = AA0024122F22002400000001 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -2047,6 +2165,72 @@
 			};
 			name = Release;
 		};
+		AA0024162F22002400000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = TA739QLA7A;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.netbird.app.sshterminalhost;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		AA0024152F22002400000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = TA739QLA7A;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.netbird.app.sshterminalhost;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		AA0024182F22002400000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = TA739QLA7A;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.netbird.app.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = SSHTerminalHost;
+			};
+			name = Debug;
+		};
+		AA0024172F22002400000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = TA739QLA7A;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.netbird.app.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = SSHTerminalHost;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -2109,6 +2293,24 @@
 			buildConfigurations = (
 				55D8659B2F70982100A2EFF8 /* Debug */,
 				55D8659C2F70982100A2EFF8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA0024132F22002400000001 /* Build configuration list for PBXNativeTarget "SSHTerminalHost" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0024152F22002400000001 /* Release */,
+				AA0024162F22002400000001 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA0024142F22002400000001 /* Build configuration list for PBXNativeTarget "NetBirdUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0024172F22002400000001 /* Release */,
+				AA0024182F22002400000001 /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

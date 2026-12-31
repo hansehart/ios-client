@@ -2,7 +2,7 @@
 //  SSHTerminalView.swift
 //  NetBird
 //
-//  The SSH terminal: xterm.js in a WKWebView, the key bar below it, and the
+//  The SSH terminal: the terminal screen, the key bar below it, and the
 //  prompts a session can pause on. Mirrors the Android client's terminal
 //  screen, including when the screen clears, when it does not, and what each
 //  state prints.
@@ -12,7 +12,6 @@
 //
 
 import SwiftUI
-import WebKit
 
 #if os(iOS)
 
@@ -27,7 +26,7 @@ struct SSHTerminalView: View {
     var body: some View {
         NavigationView {
             VStack(spacing: 0) {
-                SSHTerminalWebView(controller: terminal)
+                SSHTerminalScreenView(controller: terminal)
                     .background(Color.black)
 
                 if terminal.showsReconnectBar {
@@ -37,12 +36,14 @@ struct SSHTerminalView: View {
                 SSHKeyboardAccessoryView(
                     ctrlArmed: terminal.ctrlArmed,
                     altArmed: terminal.altArmed,
-                    onKey: { terminal.send($0) },
+                    keyboardActive: terminal.keyboardActive,
+                    onKey: { terminal.press($0) },
                     onCursor: { terminal.sendCursorKey($0) },
                     onToggleCtrl: { terminal.toggleCtrl() },
                     onToggleAlt: { terminal.toggleAlt() },
                     onCopy: { terminal.copySelection() },
-                    onPaste: { terminal.pasteClipboard() }
+                    onPaste: { terminal.pasteClipboard() },
+                    onHideKeyboard: { terminal.hideKeyboard() }
                 )
             }
             .background(Color.black.ignoresSafeArea())
@@ -119,12 +120,13 @@ final class SSHTerminalController: ObservableObject, SSHSessionListener {
     @Published var hostKeyFingerprint = ""
     @Published var ctrlArmed = false
     @Published var altArmed = false
+    @Published var keyboardActive = false
     @Published var toast: String?
 
     private(set) var title = "SSH"
     private(set) var target = ""
 
-    fileprivate weak var webView: WKWebView?
+    fileprivate weak var screen: SSHTerminalScreen?
     private weak var registry: SSHSessionRegistry?
     private var sessionID: String?
     private var handle: SSHSessionHandle? {
@@ -212,12 +214,18 @@ final class SSHTerminalController: ObservableObject, SSHSessionListener {
                 payload = Data([b - UInt8(ascii: "A") + 1])
             }
             ctrlArmed = false
-            syncModifierArmed()
         }
         send(payload)
     }
 
     // MARK: Keys
+
+    /// Sends a key of the key bar. Output waits while text is selected, so the
+    /// key ends the selection for its effect to show.
+    func press(_ data: Data) {
+        evaluate("window.clearTerminalSelection();")
+        send(data)
+    }
 
     /// Sends bytes, applying an armed Alt as the ESC prefix a terminal expects.
     func send(_ data: Data) {
@@ -226,7 +234,6 @@ final class SSHTerminalController: ObservableObject, SSHSessionListener {
         if altArmed {
             payload = Data([0x1b]) + payload
             altArmed = false
-            syncModifierArmed()
         }
         handle?.write(payload)
     }
@@ -242,23 +249,18 @@ final class SSHTerminalController: ObservableObject, SSHSessionListener {
 
     func toggleCtrl() {
         ctrlArmed.toggle()
-        syncModifierArmed()
     }
 
     func toggleAlt() {
         altArmed.toggle()
-        syncModifierArmed()
     }
 
-    /// Mirrors the armed state into the page, which needs it to know when a
-    /// letter must be pulled out of a keyboard's pending word composition
-    /// instead of waiting for a commit that may never come.
-    private func syncModifierArmed() {
-        evaluate("window.setModifierArmed(\(ctrlArmed || altArmed));")
+    func hideKeyboard() {
+        screen?.endEditing(true)
     }
 
     func copySelection() {
-        webView?.evaluateJavaScript("window.getTerminalSelection ? window.getTerminalSelection() : ''") { [weak self] value, _ in
+        screen?.webView.evaluateJavaScript("window.getTerminalSelection ? window.getTerminalSelection() : ''") { [weak self] value, _ in
             Task { @MainActor in
                 guard let self else { return }
                 guard let text = value as? String, !text.isEmpty else {
@@ -407,7 +409,7 @@ final class SSHTerminalController: ObservableObject, SSHSessionListener {
             pendingScripts.append(script)
             return
         }
-        webView?.evaluateJavaScript(script)
+        screen?.webView.evaluateJavaScript(script)
     }
 
     /// Replays what arrived before the page was ready, in order.
@@ -415,7 +417,7 @@ final class SSHTerminalController: ObservableObject, SSHSessionListener {
         let queued = pendingScripts
         pendingScripts.removeAll()
         for script in queued {
-            webView?.evaluateJavaScript(script)
+            screen?.webView.evaluateJavaScript(script)
         }
     }
 
@@ -428,82 +430,26 @@ final class SSHTerminalController: ObservableObject, SSHSessionListener {
     }
 }
 
-// MARK: - Web view
+// MARK: - Screen
 
-/// Hosts xterm.js in a WKWebView and bridges it to the controller.
-/// JS -> Swift: WKScriptMessageHandler ("terminalReady", "terminalInput", "terminalResize").
-/// Swift -> JS: evaluateJavaScript against the `window.*` functions terminal.html defines.
-private struct SSHTerminalWebView: UIViewRepresentable {
+/// Hosts the terminal screen and bridges it to the controller.
+private struct SSHTerminalScreenView: UIViewRepresentable {
     let controller: SSHTerminalController
 
-    func makeUIView(context: Context) -> WKWebView {
-        let contentController = WKUserContentController()
-        for name in ["terminalReady", "terminalInput", "terminalResize"] {
-            contentController.add(context.coordinator, name: name)
-        }
-
-        let config = WKWebViewConfiguration()
-        config.userContentController = contentController
-
-        let webView = WKWebView(frame: .zero, configuration: config)
-        webView.scrollView.bounces = false
-        webView.scrollView.contentInsetAdjustmentBehavior = .never
-        webView.isOpaque = false
-        webView.backgroundColor = .black
-        // The page handles the keyboard inset itself by refitting xterm to the
-        // shrunken view; letting the web view scroll instead would slide the
-        // grid out from under the cursor.
-        webView.scrollView.isScrollEnabled = false
-
-        if let url = Bundle.main.url(forResource: "terminal", withExtension: "html", subdirectory: "Terminal") {
-            webView.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
-        }
-
-        controller.webView = webView
-        return webView
+    func makeUIView(context: Context) -> SSHTerminalScreen {
+        let screen = SSHTerminalScreen()
+        screen.onReady = { controller.terminalDidBecomeReady(cols: $0, rows: $1) }
+        screen.onInput = { controller.terminalDidInput($0) }
+        screen.onResize = { controller.terminalDidResize(cols: $0, rows: $1) }
+        screen.onKeyboard = { controller.keyboardActive = $0 }
+        controller.screen = screen
+        return screen
     }
 
-    func updateUIView(_ uiView: WKWebView, context: Context) {}
+    func updateUIView(_ screen: SSHTerminalScreen, context: Context) {}
 
-    static func dismantleUIView(_ uiView: WKWebView, coordinator: Coordinator) {
-        // Script handlers retain the coordinator, which retains the controller;
-        // without this the whole terminal leaks on every dismissal.
-        for name in ["terminalReady", "terminalInput", "terminalResize"] {
-            uiView.configuration.userContentController.removeScriptMessageHandler(forName: name)
-        }
-    }
-
-    func makeCoordinator() -> Coordinator {
-        Coordinator(controller: controller)
-    }
-
-    final class Coordinator: NSObject, WKScriptMessageHandler {
-        private let controller: SSHTerminalController
-
-        init(controller: SSHTerminalController) {
-            self.controller = controller
-        }
-
-        func userContentController(_ userContentController: WKUserContentController,
-                                   didReceive message: WKScriptMessage) {
-            guard let body = message.body as? [String: Any] else { return }
-            switch message.name {
-            case "terminalReady":
-                guard let cols = body["cols"] as? Int, let rows = body["rows"] as? Int else { return }
-                Task { @MainActor in controller.terminalDidBecomeReady(cols: cols, rows: rows) }
-
-            case "terminalInput":
-                guard let text = body["data"] as? String else { return }
-                Task { @MainActor in controller.terminalDidInput(text) }
-
-            case "terminalResize":
-                guard let cols = body["cols"] as? Int, let rows = body["rows"] as? Int else { return }
-                Task { @MainActor in controller.terminalDidResize(cols: cols, rows: rows) }
-
-            default:
-                break
-            }
-        }
+    static func dismantleUIView(_ screen: SSHTerminalScreen, coordinator: ()) {
+        screen.close()
     }
 }
 

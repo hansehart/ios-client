@@ -1,0 +1,177 @@
+//
+//  SSHTerminalUITests.swift
+//  NetBirdUITests
+//
+//  Real fingers on the terminal screen: what the system selects and copies,
+//  what scrolls, and what the keyboard types.
+//
+
+import XCTest
+
+final class SSHTerminalUITests: XCTestCase {
+    private let app = XCUIApplication()
+    /// Asks for the mouse like Claude Code and tmux do.
+    private let mouseMode = "\u{1b}[?1049h\u{1b}[H\u{1b}[?1000h\u{1b}[?1006h"
+
+    override func setUp() {
+        continueAfterFailure = false
+    }
+
+    // MARK: - Selection
+
+    func testHoldingSelectsAWordForTheSystemsCopyMenu() {
+        launch(showing: rows(80))
+
+        word(in: "row 70").press(forDuration: 1)
+        copyFromTheMenu()
+
+        XCTAssertTrue(label("copied", is: "alpha70"))
+    }
+
+    func testDraggingOnSelectsSeveralLines() {
+        launch(showing: rows(80))
+
+        word(in: "row 70").press(forDuration: 1, thenDragTo: word(in: "row 72"), withVelocity: .slow, thenHoldForDuration: 1)
+        app.buttons["Copy key"].tap()
+
+        XCTAssertTrue(label("copied", is: "alpha70 end\nrow 71 alpha71 end\nrow 72 alpha72"))
+    }
+
+    func testHoldingSelectsWhileAProgramTracksTheMouse() {
+        launch(showing: mouseMode + rows(20))
+
+        word(in: "row 10").press(forDuration: 1)
+        copyFromTheMenu()
+
+        XCTAssertTrue(label("copied", is: "alpha10"))
+        XCTAssertEqual(app.staticTexts["input"].label, "")
+    }
+
+    func testThreeTapsSelectTheLine() {
+        launch(showing: rows(80))
+
+        row("row 70").tap(withNumberOfTaps: 3, numberOfTouches: 1)
+        // The menu of the selection only opens where there is one.
+        word(in: "row 70").tap()
+        copyFromTheMenu()
+
+        XCTAssertTrue(label("copied", is: "row 70 alpha70 end"))
+    }
+
+    func testAWrappedLineIsCopiedAsOne() {
+        let url = "https://example.com/" + String(repeating: "a", count: 80)
+        launch(showing: rows(80) + "\r\nrow 80 \(url)")
+
+        row("row 80").tap(withNumberOfTaps: 3, numberOfTouches: 1)
+        app.buttons["Copy key"].tap()
+
+        XCTAssertTrue(label("copied", is: "row 80 \(url)"))
+    }
+
+    func testOutputWaitsWhileTextIsSelected() {
+        launch(showing: rows(80))
+
+        word(in: "row 70").press(forDuration: 1)
+        app.buttons["More output"].tap()
+        copyFromTheMenu()
+        XCTAssertTrue(label("copied", is: "alpha70"))
+        XCTAssertFalse(app.webViews.staticTexts["row more"].exists)
+
+        word(in: "row 77").tap()
+        XCTAssertTrue(app.webViews.staticTexts["row more"].waitForExistence(timeout: 30))
+    }
+
+    // MARK: - Scrolling
+
+    func testASwipeScrollsTheShell() {
+        launch(showing: rows(200))
+        XCTAssertFalse(row("row 100").exists)
+
+        for _ in 0..<5 where !row("row 100").exists {
+            app.webViews.firstMatch.swipeDown()
+        }
+
+        XCTAssertTrue(row("row 100").waitForExistence(timeout: 30))
+        XCTAssertEqual(app.staticTexts["input"].label, "")
+    }
+
+    func testASwipeScrollsAProgramThatTracksTheMouse() {
+        launch(showing: mouseMode + rows(20))
+
+        app.webViews.firstMatch.swipeDown()
+
+        XCTAssertTrue(label("input", contains: "[<64;"))
+    }
+
+    // MARK: - Keyboard
+
+    func testTypingReachesTheSessionUnchanged() {
+        launch(showing: rows(80))
+        row("row 75").tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 30))
+
+        app.typeText("teh  \"ls\" --all\n" + XCUIKeyboardKey.delete.rawValue)
+
+        XCTAssertTrue(label("input", contains: "\\u{7F}"))
+        let typed = app.staticTexts["input"].label.replacingOccurrences(of: "\"\"", with: "")
+        XCTAssertEqual(typed, #""teh  \"ls\" --all\r\u{7F}""#)
+    }
+
+    /// The system closes the keyboard to select. Nothing may move until it is back.
+    func testTheKeyboardReturnsAfterASelection() {
+        launch(showing: rows(80))
+        row("row 75").tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 30))
+        XCTAssertTrue(row("row 40").waitForNonExistence(timeout: 30))
+        let position = row("row 70").frame
+
+        word(in: "row 70").press(forDuration: 1)
+        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 30))
+        XCTAssertEqual(row("row 70").frame, position)
+
+        word(in: "row 77").tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 30))
+        XCTAssertEqual(row("row 70").frame, position)
+    }
+
+    // MARK: - Helpers
+
+    private func rows(_ count: Int) -> String {
+        (0..<count).map { "row \($0) alpha\($0) end" }.joined(separator: "\r\n")
+    }
+
+    /// Opens the terminal with its last row in sight.
+    private func launch(showing output: String) {
+        app.launchEnvironment["OUTPUT"] = output
+        app.launch()
+        let ready = app.webViews.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'row '")).firstMatch
+        XCTAssertTrue(ready.waitForExistence(timeout: 120))
+    }
+
+    private func row(_ start: String) -> XCUIElement {
+        app.webViews.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", start + " ")).firstMatch
+    }
+
+    /// The middle of the second word: "row 70 alpha70 end" on a grid of 7-point cells.
+    private func word(in start: String) -> XCUICoordinate {
+        row(start).coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0.5)).withOffset(CGVector(dx: 75, dy: 0))
+    }
+
+    private func copyFromTheMenu() {
+        let copy = app.menuItems["Copy"]
+        XCTAssertTrue(copy.waitForExistence(timeout: 30))
+        copy.tap()
+    }
+
+    private func label(_ name: String, is text: String) -> Bool {
+        waitForLabel(name, NSPredicate(format: "label == %@", text))
+    }
+
+    private func label(_ name: String, contains text: String) -> Bool {
+        waitForLabel(name, NSPredicate(format: "label CONTAINS %@", text))
+    }
+
+    private func waitForLabel(_ name: String, _ predicate: NSPredicate) -> Bool {
+        app.staticTexts.matching(identifier: name).matching(predicate).firstMatch.waitForExistence(timeout: 30)
+    }
+}

@@ -40,6 +40,17 @@
                ReferencedContainer = "container:NetBird.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "AA00240A2F22002400000001"
+               BuildableName = "NetBirdUITests.xctest"
+               BlueprintName = "NetBirdUITests"
+               ReferencedContainer = "container:NetBird.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction
