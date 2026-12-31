@@ -18,7 +18,7 @@ jobs:
   probe:
     name: Press, drag and copy
     runs-on: macos-15-intel
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -50,6 +50,11 @@ jobs:
           set -o pipefail
           xcodebuild build-for-testing -project SelectionProbe/SelectionProbe.xcodeproj -scheme ProbeHost \
             -destination "id=$DEVICE" -derivedDataPath /tmp/derived CODE_SIGNING_ALLOWED=NO > /tmp/probe/build.log 2>&1
+          # The first boot keeps the Mac busy for minutes; UI testing cannot start until it settles.
+          for _ in $(seq 60); do
+            sysctl -n vm.loadavg | tee -a /tmp/probe/load.txt | awk '{ exit !($2 < 4) }' && break
+            sleep 10
+          done
           (while true; do if [ ! -e /tmp/probe/capture ]; then sleep 0.2; continue; fi; xcrun simctl io "$DEVICE" screenshot --type=jpeg "/tmp/probe/frames/$(python3 -c 'import time; print(int(time.time() * 1000))').jpg" > /dev/null 2>&1; done) &
           CAPTURE=$!
           xcodebuild test-without-building -project SelectionProbe/SelectionProbe.xcodeproj -scheme ProbeHost \
