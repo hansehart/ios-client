@@ -1,0 +1,18 @@
+Test Case '-[ProbeUITests.SelectionTests test1PressShowsTheMenuAndCopies]' started.
+Test Case '-[ProbeUITests.SelectionTests test1PressShowsTheMenuAndCopies]' passed (76.076 seconds).
+Test Case '-[ProbeUITests.SelectionTests test2DragShowsTheMenuAndCopies]' started.
+Test Case '-[ProbeUITests.SelectionTests test2DragShowsTheMenuAndCopies]' passed (62.538 seconds).
+Test Case '-[ProbeUITests.SelectionTests test3PressWithKeyboard]' started.
+Test Case '-[ProbeUITests.SelectionTests test3PressWithKeyboard]' passed (37.306 seconds).
+Test Case '-[ProbeUITests.SelectionTests test4TripleTapBySystem]' started.
+Test Case '-[ProbeUITests.SelectionTests test4TripleTapBySystem]' passed (53.225 seconds).
+Test Case '-[ProbeUITests.SelectionTests test5TripleTapByPage]' started.
+Test Case '-[ProbeUITests.SelectionTests test5TripleTapByPage]' passed (61.148 seconds).
+Test Case '-[ProbeUITests.SelectionTests test6MagnifierInScreenshots]' started.
+Test Case '-[ProbeUITests.SelectionTests test6MagnifierInScreenshots]' passed (33.567 seconds).
+Test Case '-[ProbeUITests.SelectionTests test7MagnifierInVideo]' started.
+Test Case '-[ProbeUITests.SelectionTests test7MagnifierInVideo]' passed (44.293 seconds).
+	 Executed 7 tests, with 0 failures (0 unexpected) in 368.153 (368.170) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 368.153 (368.174) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 368.153 (368.190) seconds
+** TEST EXECUTE SUCCEEDED **

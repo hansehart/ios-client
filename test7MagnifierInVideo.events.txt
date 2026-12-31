@@ -1,0 +1,82 @@
+1798737435.188 selection "" keyboard view first responder false
+1798737435.210 resize ["rows": 48, "cols": 51]
+1798737435.764 resize ["rows": 48, "cols": 51]
+1798737435.771 resize ["rows": 48, "cols": 51]
+1798737437.821 ready 51x48 Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 active 
+1798737441.970 touchstart 68,163 on DIV
+1798737443.379 selection "native:alpha42" keyboard view first responder false
+1798737443.615 keyboard hidden
+1798737444.144 touchmove 71,165 on DIV
+1798737444.147 touchmove 72,166 on DIV
+1798737444.289 touchmove 73,166 on DIV
+1798737444.290 touchmove 73,167 on DIV
+1798737444.291 touchmove 74,167 on DIV
+1798737444.326 touchmove 78,170 on DIV
+1798737444.326 touchmove 79,171 on DIV
+1798737444.346 touchmove 80,171 on DIV
+1798737444.390 touchmove 80,172 on DIV
+1798737444.391 touchmove 81,172 on DIV
+1798737444.562 touchmove 82,172 on DIV
+1798737444.584 touchmove 87,176 on DIV
+1798737444.606 touchmove 88,177 on DIV
+1798737444.628 touchmove 90,178 on DIV
+1798737444.643 touchmove 90,178 on DIV
+1798737444.665 touchmove 91,179 on DIV
+1798737444.695 touchmove 91,179 on DIV
+1798737444.725 touchmove 93,180 on DIV
+1798737444.917 touchmove 93,181 on DIV
+1798737444.924 touchmove 101,186 on DIV
+1798737444.950 touchmove 101,186 on DIV
+1798737444.955 touchmove 102,186 on DIV
+1798737444.971 touchmove 103,187 on DIV
+1798737444.991 touchmove 103,187 on DIV
+1798737445.007 touchmove 104,188 on DIV
+1798737445.023 touchmove 104,188 on DIV
+1798737445.182 touchmove 105,189 on DIV
+1798737445.185 touchmove 110,192 on DIV
+1798737445.197 selection "native:alpha42 bravo42" keyboard view first responder false
+1798737445.215 touchmove 111,192 on DIV
+1798737445.234 touchmove 111,193 on DIV
+1798737445.247 touchmove 113,194 on DIV
+1798737445.408 touchmove 113,194 on DIV
+1798737445.409 touchmove 114,195 on DIV
+1798737445.420 touchmove 120,198 on DIV
+1798737445.508 touchmove 121,199 on DIV
+1798737445.531 touchmove 123,201 on DIV
+1798737445.669 touchmove 128,204 on DIV
+1798737445.701 touchmove 129,205 on DIV
+1798737445.716 touchmove 129,205 on DIV
+1798737445.741 touchmove 131,206 on DIV
+1798737445.778 touchmove 131,206 on DIV
+1798737445.847 touchmove 133,208 on DIV
+1798737445.864 touchmove 135,209 on DIV
+1798737445.878 touchmove 136,210 on DIV
+1798737445.909 touchmove 137,210 on DIV
+1798737445.910 selection "native:alpha42 bravo42 charlie42\nrow43 alpha43 bravo43" keyboard view first responder false
+1798737445.933 touchmove 138,211 on DIV
+1798737445.998 touchmove 138,211 on DIV
+1798737446.172 touchmove 141,213 on DIV
+1798737446.177 touchmove 146,216 on DIV
+1798737446.193 touchmove 146,217 on DIV
+1798737446.204 touchmove 147,217 on DIV
+1798737446.226 touchmove 147,217 on DIV
+1798737446.239 touchmove 148,218 on DIV
+1798737446.256 touchmove 148,218 on DIV
+1798737446.278 touchmove 149,218 on DIV
+1798737446.304 touchmove 149,219 on DIV
+1798737446.312 touchmove 150,219 on DIV
+1798737446.330 touchmove 150,219 on DIV
+1798737446.342 touchmove 151,220 on DIV
+1798737446.373 touchmove 151,220 on DIV
+1798737446.389 touchmove 152,220 on DIV
+1798737446.407 touchmove 152,221 on DIV
+1798737446.426 touchmove 152,221 on DIV
+1798737446.440 touchmove 153,221 on DIV
+1798737446.466 touchmove 154,222 on DIV
+1798737446.489 touchmove 154,222 on DIV
+1798737446.505 touchmove 155,222 on DIV
+1798737446.521 touchmove 155,223 on DIV
+1798737446.557 touchmove 156,223 on DIV
+1798737446.573 touchmove 156,223 on DIV
+1798737446.605 touchmove 156,224 on DIV
+1798737451.745 touchend 156,224 on DIV

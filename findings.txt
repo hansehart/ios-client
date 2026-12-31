@@ -1,0 +1,32 @@
+test1PressShowsTheMenuAndCopies | start | 1798737099.5206099
+test1PressShowsTheMenuAndCopies | press selected | true
+test1PressShowsTheMenuAndCopies | selected | native:alpha42
+test1PressShowsTheMenuAndCopies | copy menu | true
+test1PressShowsTheMenuAndCopies | pasteboard | alpha42
+test2DragShowsTheMenuAndCopies | start | 1798737174.719219
+test2DragShowsTheMenuAndCopies | drag selected | true
+test2DragShowsTheMenuAndCopies | selected | native:alpha42 bravo42 charlie42\nrow43 alpha43 bravo43 charlie43\nrow44 alpha44 bravo44 charlie44\nrow45 alpha45 bravo45 charlie45\nrow46 alpha46
+test2DragShowsTheMenuAndCopies | copy menu | false
+test2DragShowsTheMenuAndCopies | copy menu after a tap on the selection | true
+test2DragShowsTheMenuAndCopies | pasteboard | alpha42 bravo42 charlie42\nrow43 alpha43 bravo43 charlie43\nrow44 alpha44 bravo44 charlie44\nrow45 alpha45 bravo45 charlie45\nrow46 alpha46
+test3PressWithKeyboard | start | 1798737237.249659
+test3PressWithKeyboard | keyboard | true
+test3PressWithKeyboard | press selected | true
+test3PressWithKeyboard | keyboard while selected | false
+test3PressWithKeyboard | selected | native:alpha55
+test3PressWithKeyboard | copy menu | true
+test3PressWithKeyboard | pasteboard | alpha55
+test3PressWithKeyboard | selection gone after a tap | true
+test3PressWithKeyboard | keyboard back | true
+test4TripleTapBySystem | start | 1798737274.5566049
+test4TripleTapBySystem | whole line | false
+test4TripleTapBySystem | selected | 
+test5TripleTapByPage | start | 1798737327.82062
+test5TripleTapByPage | whole line | true
+test5TripleTapByPage | selected | native:row55 alpha55 bravo55 charlie55
+test5TripleTapByPage | selected | native:row55 alpha55 bravo55 charlie55
+test5TripleTapByPage | copy menu | false
+test5TripleTapByPage | copy menu after a tap on the selection | true
+test5TripleTapByPage | pasteboard | row55 alpha55 bravo55 charlie55
+test6MagnifierInScreenshots | start | 1798737388.9348822
+test7MagnifierInVideo | start | 1798737422.500733

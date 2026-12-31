@@ -1,0 +1,10 @@
+1798737144.577 resize ["rows": 48, "cols": 51]
+1798737145.211 resize ["cols": 51, "rows": 48]
+1798737145.499 resize ["rows": 48, "cols": 51]
+1798737145.500 focusout on xterm-helper-textarea
+1798737146.164 ready 51x48 Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 active 
+1798737148.190 touchstart 68,163 on DIV
+1798737156.159 selection "native:alpha42" keyboard view first responder false
+1798737156.204 keyboard hidden
+1798737156.744 touchend 68,163 on DIV
+1798737166.597 copy on DIV

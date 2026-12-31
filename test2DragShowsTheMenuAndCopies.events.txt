@@ -1,0 +1,15 @@
+1798737189.123 selection "" keyboard view first responder false
+1798737189.157 resize ["rows": 48, "cols": 51]
+1798737189.193 resize ["cols": 51, "rows": 48]
+1798737189.237 resize ["cols": 51, "rows": 48]
+1798737189.382 ready 51x48 Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 active 
+1798737193.945 touchstart 68,163 on DIV
+1798737195.525 selection "native:alpha42" keyboard view first responder false
+1798737195.595 keyboard hidden
+1798737197.004 touchmove 156,224 on DIV
+1798737197.006 selection "native:alpha42 bravo42 charlie42\nrow43 alpha43 bravo43 charlie43\nrow44 alpha44 bravo44 charlie44\nrow45 alpha45 bravo45 charlie45\nrow46 alpha46 bravo46" keyboard view first responder false
+1798737197.010 touchend 156,224 on DIV
+1798737197.061 selection "native:alpha42 bravo42 charlie42\nrow43 alpha43 bravo43 charlie43\nrow44 alpha44 bravo44 charlie44\nrow45 alpha45 bravo45 charlie45\nrow46 alpha46" keyboard view first responder false
+1798737232.186 touchstart 90,223 on DIV
+1798737232.243 touchend 90,223 on DIV
+1798737234.740 copy on DIV
