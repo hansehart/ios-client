@@ -1,0 +1,17 @@
+1798731868.779 resize ["rows": 48, "cols": 51]
+1798731871.908 resize ["cols": 51, "rows": 48]
+1798731872.193 resize ["cols": 51, "rows": 48]
+1798731929.695 touchstart 197,365 on DIV
+1798731929.723 touchend 197,365 on DIV
+1798731929.725 touchstart 197,365 on DIV
+1798731929.731 touchend 197,365 on DIV
+1798731929.736 mousedown on DIV
+1798731932.559 mouseup on DIV
+1798731932.570 selection "xterm:charlie55"
+1798731932.571 click on DIV
+1798731932.572 dblclick on DIV
+1798731933.595 selection ""
+1798731933.622 resize ["rows": 25, "cols": 51]
+1798731933.624 resize ["rows": 25, "cols": 51]
+1798731933.639 keyboard shown
+1798731934.472 resize ["cols": 51, "rows": 25]

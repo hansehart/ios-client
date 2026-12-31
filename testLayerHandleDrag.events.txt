@@ -1,0 +1,16 @@
+1798731980.245 selection ""
+1798731980.266 resize ["rows": 48, "cols": 51]
+1798731980.443 resize ["rows": 48, "cols": 51]
+1798731980.447 focusin on xterm-helper-textarea
+1798731980.956 resize ["rows": 48, "cols": 51]
+1798731981.927 ready 51x48 Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 active xterm-helper-textarea
+1798731987.417 touchstart 68,163 on DIV
+1798731988.585 touchend 68,163 on DIV
+1798731990.427 mousedown on DIV
+1798731990.428 mouseup on DIV
+1798731990.428 click on DIV
+1798731991.148 selection ""
+1798731991.155 resize ["cols": 51, "rows": 25]
+1798731991.156 resize ["cols": 51, "rows": 25]
+1798731991.157 resize ["rows": 25, "cols": 51]
+1798731991.923 keyboard shown

@@ -1,0 +1,24 @@
+testLayerDoubleTap | start | 1798731814.778152
+testLayerHandleDrag | start | 1798731948.3582191
+testLayerPressAndDrag | start | 1798732008.647328
+testLayerPressAndDrag | selection found | false
+testLayerPressAndDrag | selected | 
+testLayerPressAndDrag | copy menu | false
+testLayerPressShowsTheMenuAndCopies | start | 1798732090.201894
+testLayerPressShowsTheMenuAndCopies | selection found | false
+testLayerPressShowsTheMenuAndCopies | selected | 
+testLayerPressShowsTheMenuAndCopies | copy menu | false
+testLayerPressWithKeyboard | start | 1798732132.0989819
+testLayerPressWithKeyboard | keyboard | true
+testLayerPressWithKeyboard | selection found | false
+testLayerPressWithKeyboard | selected | 
+testLayerPressWithKeyboard | copy menu | false
+testLayerPressWithMouseModeAndOutput | start | 1798732191.757082
+testLayerPressWithMouseModeAndOutput | input | ESC[<64;18;14M ESC[<64;18;14M ESC[<64;20;15M 
+testLayerPressWithMouseModeAndOutput | selection found | false
+testLayerPressWithMouseModeAndOutput | selected | 
+testLayerPressWithMouseModeAndOutput | copy menu | false
+testLayerSwipeScrolls | start | 1798732255.584276
+testLayerSwipeScrolls | viewport | 32 to 19
+testLayerSwipeScrolls | selected | 
+testLayerTripleTap | start | 1798732318.283109

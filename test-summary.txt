@@ -1,0 +1,29 @@
+Test Case '-[ProbeUITests.SelectionTests testLayerDoubleTap]' started.
+/Users/runner/work/ios-client/ios-client/SelectionProbe/UITests/SelectionTests.swift:93: error: -[ProbeUITests.SelectionTests testLayerDoubleTap] : XCTAssertTrue failed
+/Users/runner/work/ios-client/ios-client/SelectionProbe/UITests/SelectionTests.swift:121: error: -[ProbeUITests.SelectionTests testLayerDoubleTap] : Failed to get matching snapshot: Failed to resolve remote element AX element pid: 26739, elementOrHash.elementID: 3125693346570949543.9999. (Underlying Error: Interrupted by waiter.)
+Test Case '-[ProbeUITests.SelectionTests testLayerDoubleTap]' failed (152.838 seconds).
+Test Case '-[ProbeUITests.SelectionTests testLayerHandleDrag]' started.
+/Users/runner/work/ios-client/ios-client/SelectionProbe/UITests/SelectionTests.swift:121: error: -[ProbeUITests.SelectionTests testLayerHandleDrag] : Failed to get matching snapshot: Failed to resolve remote element AX element pid: 30129, elementOrHash.elementID: 3573937972298633215.9999. (Underlying Error: Interrupted by waiter.)
+Test Case '-[ProbeUITests.SelectionTests testLayerHandleDrag]' failed (60.279 seconds).
+Test Case '-[ProbeUITests.SelectionTests testLayerPressAndDrag]' started.
+/Users/runner/work/ios-client/ios-client/SelectionProbe/UITests/SelectionTests.swift:114: error: -[ProbeUITests.SelectionTests testLayerPressAndDrag] : failed - no Copy in a menu
+Test Case '-[ProbeUITests.SelectionTests testLayerPressAndDrag]' failed (81.559 seconds).
+Test Case '-[ProbeUITests.SelectionTests testLayerPressShowsTheMenuAndCopies]' started.
+/Users/runner/work/ios-client/ios-client/SelectionProbe/UITests/SelectionTests.swift:114: error: -[ProbeUITests.SelectionTests testLayerPressShowsTheMenuAndCopies] : failed - no Copy in a menu
+Test Case '-[ProbeUITests.SelectionTests testLayerPressShowsTheMenuAndCopies]' failed (41.902 seconds).
+Test Case '-[ProbeUITests.SelectionTests testLayerPressWithKeyboard]' started.
+/Users/runner/work/ios-client/ios-client/SelectionProbe/UITests/SelectionTests.swift:114: error: -[ProbeUITests.SelectionTests testLayerPressWithKeyboard] : failed - no Copy in a menu
+Test Case '-[ProbeUITests.SelectionTests testLayerPressWithKeyboard]' failed (59.639 seconds).
+Test Case '-[ProbeUITests.SelectionTests testLayerPressWithMouseModeAndOutput]' started.
+/Users/runner/work/ios-client/ios-client/SelectionProbe/UITests/SelectionTests.swift:114: error: -[ProbeUITests.SelectionTests testLayerPressWithMouseModeAndOutput] : failed - no Copy in a menu
+Test Case '-[ProbeUITests.SelectionTests testLayerPressWithMouseModeAndOutput]' failed (63.839 seconds).
+Test Case '-[ProbeUITests.SelectionTests testLayerSwipeScrolls]' started.
+/Users/runner/work/ios-client/ios-client/SelectionProbe/UITests/SelectionTests.swift:121: error: -[ProbeUITests.SelectionTests testLayerSwipeScrolls] : Failed to get matching snapshot: Failed to resolve remote element AX element pid: 39471, elementOrHash.elementID: 8327865649904009043.9999. (Underlying Error: Interrupted by waiter.)
+Test Case '-[ProbeUITests.SelectionTests testLayerSwipeScrolls]' failed (62.701 seconds).
+Test Case '-[ProbeUITests.SelectionTests testLayerTripleTap]' started.
+/Users/runner/work/ios-client/ios-client/SelectionProbe/UITests/SelectionTests.swift:121: error: -[ProbeUITests.SelectionTests testLayerTripleTap] : Failed to get matching snapshot: Failed to resolve remote element AX element pid: 40406, elementOrHash.elementID: 302617918540475255.9999. (Underlying Error: Interrupted by waiter.)
+Test Case '-[ProbeUITests.SelectionTests testLayerTripleTap]' failed (31.532 seconds).
+	 Executed 8 tests, with 9 failures (0 unexpected) in 554.289 (554.301) seconds
+	 Executed 8 tests, with 9 failures (0 unexpected) in 554.289 (554.302) seconds
+	 Executed 8 tests, with 9 failures (0 unexpected) in 554.289 (554.305) seconds
+** TEST EXECUTE FAILED **

@@ -1,0 +1,60 @@
+    t =    59.81s Find the "selection" StaticText
+    t =    60.79s Find the "selection" StaticText
+    t =    61.05s     Find the "selection" StaticText (retry 1)
+    t =    61.06s     Find the "selection" StaticText (retry 2)
+    t =    61.07s     Collecting debug information to assist test failure triage
+    t =    61.07s         Requesting snapshot of accessibility hierarchy for app with pid 38689
+    t =    61.09s     Requesting snapshot of accessibility hierarchy for app with pid 38689
+/Users/runner/work/ios-client/ios-client/SelectionProbe/UITests/SelectionTests.swift:121: error: -[ProbeUITests.SelectionTests testLayerSwipeScrolls] : Failed to get matching snapshot: Failed to resolve remote element AX element pid: 39471, elementOrHash.elementID: 8327865649904009043.9999. (Underlying Error: Interrupted by waiter.)
+    t =    61.19s Tear Down
+Test Case '-[ProbeUITests.SelectionTests testLayerSwipeScrolls]' failed (62.701 seconds).
+Test Case '-[ProbeUITests.SelectionTests testLayerTripleTap]' started.
+    t =     0.00s Start Test at 2026-12-31 15:51:58.255
+    t =     0.03s Set Up
+    t =     0.03s Open probe.selection.ProbeHost
+    t =     0.03s     Launch probe.selection.ProbeHost
+    t =     0.03s         Terminate probe.selection.ProbeHost:38689
+    t =     2.89s         Setting up automation session
+    t =     9.15s         Wait for probe.selection.ProbeHost to idle
+    t =    12.65s Find the "ready" StaticText
+    t =    15.68s Find the "ready" StaticText
+    t =    16.14s Tap WebView (First Match) with 3 taps and 1 touch
+    t =    16.14s     Wait for probe.selection.ProbeHost to idle
+    t =    16.16s     Find the WebView (First Match)
+    t =    16.31s     Check for interrupting elements affecting WebView
+    t =    16.63s     Synthesize event
+    t =    17.14s     Wait for probe.selection.ProbeHost to idle
+    t =    20.43s Find the "selection" StaticText
+    t =    21.44s Find the "selection" StaticText
+    t =    22.42s Find the "selection" StaticText
+    t =    23.37s Find the "selection" StaticText
+    t =    24.37s Find the "selection" StaticText
+    t =    25.44s Find the "selection" StaticText
+    t =    26.42s Find the "selection" StaticText
+    t =    27.42s Find the "selection" StaticText
+    t =    28.42s Find the "selection" StaticText
+    t =    29.37s Find the "selection" StaticText
+    t =    29.63s     Find the "selection" StaticText (retry 1)
+    t =    29.63s     Find the "selection" StaticText (retry 2)
+    t =    29.64s     Collecting debug information to assist test failure triage
+    t =    29.64s         Requesting snapshot of accessibility hierarchy for app with pid 40251
+    t =    29.66s     Requesting snapshot of accessibility hierarchy for app with pid 40251
+/Users/runner/work/ios-client/ios-client/SelectionProbe/UITests/SelectionTests.swift:121: error: -[ProbeUITests.SelectionTests testLayerTripleTap] : Failed to get matching snapshot: Failed to resolve remote element AX element pid: 40406, elementOrHash.elementID: 302617918540475255.9999. (Underlying Error: Interrupted by waiter.)
+    t =    29.70s Tear Down
+Test Case '-[ProbeUITests.SelectionTests testLayerTripleTap]' failed (31.532 seconds).
+Test Suite 'SelectionTests' failed at 2026-12-31 15:52:29.787.
+	 Executed 8 tests, with 9 failures (0 unexpected) in 554.289 (554.301) seconds
+Test Suite 'ProbeUITests.xctest' failed at 2026-12-31 15:52:29.789.
+	 Executed 8 tests, with 9 failures (0 unexpected) in 554.289 (554.302) seconds
+Test Suite 'All tests' failed at 2026-12-31 15:52:29.790.
+	 Executed 8 tests, with 9 failures (0 unexpected) in 554.289 (554.305) seconds
+2026-12-31 15:54:19.378 xcodebuild[18917:53510] [MT] IDETestOperationsObserverDebug: 818.455 elapsed -- Testing started completed.
+2026-12-31 15:54:19.379 xcodebuild[18917:53510] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 15:54:19.379 xcodebuild[18917:53510] [MT] IDETestOperationsObserverDebug: 818.455 sec, +818.455 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/derived/Logs/Test/Test-ProbeHost-2026.12.31_15-40-14-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started
