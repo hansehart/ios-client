@@ -26,9 +26,25 @@
   // A native view owns the keyboard, so nothing on the page may take the focus.
   if (window.probeNativeInput) {
     term.textarea.disabled = true;
-    layer.addEventListener('click', function () {
-      if (!selecting()) window.webkit.messageHandlers.probe.postMessage({ tap: true });
+    var taps = 0;
+    layer.addEventListener('click', function (e) {
+      if (window.probeTapOpensKeyboard && !selecting()) window.webkit.messageHandlers.probe.postMessage({ tap: true });
+      if (window.probeTripleTapSelectsLine && ++taps === 3) document.getSelection().selectAllChildren(e.target);
     });
+  }
+
+  // The system closes the keyboard to select. The grid keeps its size while a
+  // finger is down or text is selected, so the rows stay under the selection.
+  var touching = false;
+  var unfitted = false;
+  var fit = FitAddon.FitAddon.prototype.fit;
+  FitAddon.FitAddon.prototype.fit = function () {
+    if (touching || selecting()) { unfitted = true; return; }
+    unfitted = false;
+    fit.call(this);
+  };
+  function refit() {
+    if (unfitted && !touching && !selecting()) window.dispatchEvent(new Event('resize'));
   }
 
   var stale = false;
@@ -59,6 +75,9 @@
     if (selecting()) return;
     held.splice(0).forEach(write);
     if (stale) refresh();
+    // Where the keyboard was open it comes back, and the grid fits as before.
+    if (unfitted && window.probeTapOpensKeyboard) window.webkit.messageHandlers.probe.postMessage({ tap: true });
+    else refit();
   });
 
   // One finger scrolls until the system starts to select. Replaces the page's handler.
@@ -66,6 +85,7 @@
   var startX = 0, startY = 0, lastY = 0, carry = 0;
   screen.addEventListener('touchstart', function (e) {
     e.stopPropagation();
+    touching = true;
     gesture = e.touches.length === 1 && !selecting() ? 'pending' : null;
     startX = e.touches[0].clientX;
     startY = lastY = e.touches[0].clientY;
@@ -92,7 +112,13 @@
     }
     e.preventDefault();
   }, { passive: false });
-  screen.addEventListener('touchend', function (e) { e.stopPropagation(); gesture = null; });
-  screen.addEventListener('touchcancel', function (e) { e.stopPropagation(); gesture = null; });
+  ['touchend', 'touchcancel'].forEach(function (type) {
+    screen.addEventListener(type, function (e) {
+      e.stopPropagation();
+      gesture = null;
+      touching = e.touches.length > 0;
+      refit();
+    });
+  });
   refresh();
 })();

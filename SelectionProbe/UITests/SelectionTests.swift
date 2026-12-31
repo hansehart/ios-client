@@ -5,6 +5,8 @@
 
 import XCTest
 
+struct NeverMet: Error { let condition: String }
+
 final class SelectionTests: XCTestCase {
     private let output = "/tmp/probe"
     private let app = XCUIApplication()
@@ -14,91 +16,85 @@ final class SelectionTests: XCTestCase {
         continueAfterFailure = true
     }
 
-    // MARK: - A native view owns the keyboard
+    // MARK: - The Copy menu
 
-    func test1PressShowsTheMenuAndCopies() {
-        launch()
+    func test1PressShowsTheMenuAndCopies() throws {
+        try launch()
         press(8, 10)
         copyFromMenu()
     }
 
-    func test2PressWithKeyboard() {
-        launch()
+    func test2DragShowsTheMenuAndCopies() throws {
+        try launch()
+        drag(fromRow: 10, toRow: 14)
+        copyFromMenu()
+    }
+
+    // MARK: - The keyboard is open
+
+    func test3PressWithKeyboard() throws {
+        try launch(["KEYBOARD": "1"])
         openKeyboard()
+        snap("open")
         press(8, 5)
         record("keyboard while selected", app.keyboards.firstMatch.exists)
         copyFromMenu()
-        record("keyboard after the copy", app.keyboards.firstMatch.exists)
+        cell(40, 20).tap()
+        record("selection gone after a tap", wait("selection", "label == ''"))
+        record("keyboard back", app.keyboards.firstMatch.waitForExistence(timeout: 30))
+        snap("back")
     }
 
-    func test3PressAndDrag() {
-        launch()
-        capture { drag(fromRow: 10, toRow: 14) }
+    // MARK: - A whole line
+
+    func test4TripleTapBySystem() throws {
+        try launch()
+        tripleTap()
+    }
+
+    func test5TripleTapByPage() throws {
+        try launch(["LINE": "1"])
+        tripleTap()
         copyFromMenu()
     }
 
-    func test4HandleDrag() {
-        launch()
-        press(8, 10)
-        let before = value("selection")
-        let end = value("geometry").components(separatedBy: ";").last!.components(separatedBy: ",").compactMap(Double.init)
-        guard end.count == 2 else { return XCTFail("no selection end") }
-        capture { point(end[0], end[1] + 4).press(forDuration: 0.1, thenDragTo: cell(20, 14), withVelocity: .slow, thenHoldForDuration: 0.5) }
-        record("handle moved the end", wait("selection", "label != %@", before))
-        record("selected", value("selection"))
-        snap("after")
+    // MARK: - The magnifier
+
+    func test6MagnifierInScreenshots() throws {
+        try launch()
+        try capture("screenshots") { slowDrag() }
     }
 
-    func test5PressWithMouseModeAndOutput() {
-        launch(["MOUSE": "1", "STREAM": "1"])
-        drag(fromRow: 10, toRow: 14)
-        record("input", value("input"))
-        copyFromMenu()
+    func test7MagnifierInVideo() throws {
+        try launch()
+        try capture("video") { slowDrag() }
     }
 
-    func test6DoubleTap() {
-        launch()
-        cell(8, 10).doubleTap()
-        record("found", wait("selection", "label != ''"))
-        record("selected", value("selection"))
-        snap("after")
+    // MARK: - Helpers
+
+    private func launch(_ environment: [String: String] = [:]) throws {
+        app.launchEnvironment = ["NATIVE": "1", "EVENTS": "\(output)/\(id).events.txt"].merging(environment) { $1 }
+        record("start", Date().timeIntervalSince1970)
+        app.launch()
+        let ready = app.staticTexts.matching(NSPredicate(format: "identifier == 'ready' AND label == 'yes'")).firstMatch
+        try fulfil(NSPredicate(format: "exists == true"), on: ready)
     }
 
-    func test7TripleTap() {
-        launch()
+    /// Waits for the condition; the limit only ends a run that hangs.
+    private func fulfil(_ condition: NSPredicate, on object: Any?) throws {
+        let result = XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: condition, object: object)], timeout: 300)
+        guard result == .completed else { throw NeverMet(condition: condition.predicateFormat) }
+    }
+
+    private func tripleTap() {
         app.webViews.firstMatch.tap(withNumberOfTaps: 3, numberOfTouches: 1)
         record("whole line", wait("selection", "label CONTAINS 'row' AND label CONTAINS 'charlie'"))
         record("selected", value("selection"))
         snap("after")
     }
 
-    func test8SwipeScrollsAndPressSelects() {
-        launch()
-        let before = value("viewport")
-        cell(8, 10).press(forDuration: 0, thenDragTo: cell(8, 25), withVelocity: .default, thenHoldForDuration: 0)
-        XCTAssertTrue(wait("viewport", "label != %@", before))
-        record("viewport", before + " to " + value("viewport"))
-        record("selected by the swipe", value("selection"))
-        press(8, 10)
-        record("selected by the press", value("selection"))
-    }
-
-    // MARK: - The page's textarea owns the keyboard
-
-    func test9PressWithTheTextareaFocused() {
-        launch(["NATIVE": "0"])
-        press(8, 10)
-        record("selected", value("selection"))
-        snap("after")
-    }
-
-    // MARK: - Helpers
-
-    private func launch(_ environment: [String: String] = [:]) {
-        app.launchEnvironment = ["NATIVE": "1", "EVENTS": "\(output)/\(id).events.txt"].merging(environment) { $1 }
-        record("start", Date().timeIntervalSince1970)
-        app.launch()
-        XCTAssertTrue(wait("ready", "label == 'yes'", timeout: 120))
+    private func slowDrag() {
+        cell(8, 10).press(forDuration: 2, thenDragTo: cell(20, 14), withVelocity: XCUIGestureVelocity(40), thenHoldForDuration: 5)
     }
 
     private func openKeyboard() {
@@ -123,8 +119,16 @@ final class SelectionTests: XCTestCase {
     private func copyFromMenu() {
         record("selected", value("selection"))
         let copy = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Copy'")).firstMatch
-        let found = copy.waitForExistence(timeout: 30)
+        var found = copy.waitForExistence(timeout: 30)
         record("copy menu", found)
+        if !found {
+            snap("nomenu")
+            let end = value("geometry").components(separatedBy: ";").last!.components(separatedBy: ",").compactMap(Double.init)
+            guard end.count == 2 else { return XCTFail("no selection end") }
+            point(end[0] - 12, end[1] - 8).tap()
+            found = copy.waitForExistence(timeout: 30)
+            record("copy menu after a tap on the selection", found)
+        }
         snap("menu")
         guard found else { return XCTFail("no Copy in a menu") }
         copy.tap()
@@ -132,12 +136,14 @@ final class SelectionTests: XCTestCase {
         record("pasteboard", value("pasteboard"))
     }
 
-    /// The workflow takes screenshots while this file exists.
-    private func capture(_ gesture: () -> Void) {
-        let marker = "\(output)/capture"
-        FileManager.default.createFile(atPath: marker, contents: nil)
+    /// capture.py on the Mac records while this file exists and says when it has begun.
+    private func capture(_ kind: String, _ gesture: () -> Void) throws {
+        let files = FileManager.default
+        files.createFile(atPath: "\(output)/\(kind).wanted", contents: nil)
+        try fulfil(NSPredicate { _, _ in files.fileExists(atPath: "\(self.output)/\(kind).running") }, on: nil)
         gesture()
-        try? FileManager.default.removeItem(atPath: marker)
+        try files.removeItem(atPath: "\(output)/\(kind).wanted")
+        try fulfil(NSPredicate { _, _ in !files.fileExists(atPath: "\(self.output)/\(kind).running") }, on: nil)
     }
 
     private func value(_ name: String) -> String {

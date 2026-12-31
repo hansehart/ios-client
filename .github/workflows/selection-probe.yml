@@ -55,11 +55,12 @@ jobs:
             sysctl -n vm.loadavg | tee -a /tmp/probe/load.txt | awk '{ exit !($2 < 4) }' && break
             sleep 10
           done
-          (while true; do if [ ! -e /tmp/probe/capture ]; then sleep 0.2; continue; fi; xcrun simctl io "$DEVICE" screenshot --type=jpeg "/tmp/probe/frames/$(python3 -c 'import time; print(int(time.time() * 1000))').jpg" > /dev/null 2>&1; done) &
+          python3 SelectionProbe/capture.py "$DEVICE" /tmp/probe > /tmp/probe/capture.txt 2>&1 &
           CAPTURE=$!
           xcodebuild test-without-building -project SelectionProbe/SelectionProbe.xcodeproj -scheme ProbeHost \
             -destination "id=$DEVICE" -derivedDataPath /tmp/derived > /tmp/probe/test.log 2>&1 || true
-          kill $CAPTURE
+          kill $CAPTURE || true
+          if [ -s /tmp/probe/drag.mp4 ]; then swift SelectionProbe/frames.swift /tmp/probe/drag.mp4 /tmp/probe/frames || true; fi
 
       - name: Leave the findings on a branch
         if: always()
@@ -68,8 +69,8 @@ jobs:
           grep -E "error:|warning: unre|\*\* " build.log > build-errors.txt || true
           grep -E "Test Case|error:|\*\* |Executed" test.log > test-summary.txt || true
           tail -60 build.log > build-tail.txt; tail -60 test.log > test-tail.txt || true
-          rm -f build.log test.log capture
-          sips -Z 700 frames/*.jpg > /dev/null 2>&1 || true
+          rm -f build.log test.log *.wanted *.running
+          sips -Z 1400 frames/*.jpg > /dev/null 2>&1 || true
           git init -q -b results
           git add .
           git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Findings of run $GITHUB_RUN_ID"

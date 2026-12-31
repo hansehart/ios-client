@@ -1,7 +1,8 @@
 //
 //  Hosts the terminal page in a web view set up like the app's, for UI tests.
-//  Launch environment: NATIVE (a native view owns the keyboard), MOUSE, STREAM
-//  (1 to turn on), EVENTS (log file).
+//  Launch environment, 1 to turn on: NATIVE (a native view owns the keyboard),
+//  KEYBOARD (a tap opens it), LINE (the page selects a line on a triple tap),
+//  MOUSE, STREAM. EVENTS names the log file.
 //
 
 import UIKit
@@ -45,9 +46,10 @@ final class ProbeController: UIViewController, WKScriptMessageHandler {
         for name in ["terminalReady", "terminalInput", "terminalResize", "probe"] {
             configuration.userContentController.add(self, name: name)
         }
-        if environment["NATIVE"] == "1" {
+        for (key, flag) in [("NATIVE", "probeNativeInput"), ("KEYBOARD", "probeTapOpensKeyboard"), ("LINE", "probeTripleTapSelectsLine")]
+        where environment[key] == "1" {
             configuration.userContentController.addUserScript(
-                WKUserScript(source: "window.probeNativeInput = true", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+                WKUserScript(source: "window.\(flag) = true", injectionTime: .atDocumentStart, forMainFrameOnly: true))
         }
         for name in ["events", "layer"] {
             let source = try! String(contentsOf: Bundle.main.url(forResource: name, withExtension: "js")!)
