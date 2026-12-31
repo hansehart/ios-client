@@ -224,25 +224,37 @@ var TERMINAL_THEME = {
   });
 
   // Output waits while text is selected, or it would move away underneath.
-  // Too much of it ends the selection.
-  var MAX_HELD_UPDATES = 5000;
+  // The selection ends once as much waits as the app keeps of a session.
+  var MAX_HELD_BYTES = 256 * 1024;
   var held = [];
-  function whenUnselected(update) {
+  var heldBytes = 0;
+  function whenUnselected(bytes, update) {
     if (!held.length && !selecting()) {
       update();
       return;
     }
     held.push(update);
-    if (held.length === MAX_HELD_UPDATES) window.clearTerminalSelection();
+    heldBytes += bytes;
+    if (heldBytes > MAX_HELD_BYTES) window.clearTerminalSelection();
   }
+
+  // The keyboard closes for a selection, and comes back only where it was open.
+  var keyboardActive = false;
+  var keyboardReturns = false;
   var selected = false;
   document.addEventListener('selectionchange', function () {
     var wasSelected = selected;
     selected = selecting();
     if (selected || !wasSelected) return;
+    heldBytes = 0;
     held.splice(0).forEach(function (update) { update(); });
     layOut(0, term.rows - 1);
-    post('terminalFocus', { keyboard: true });
+    // The keyboard takes the space it left, so the rows fit again with it.
+    if (keyboardReturns) {
+      post('terminalFocus', { keyboard: true });
+    } else if (fitWaits) {
+      applyFit();
+    }
   });
 
   // The system closes the keyboard to select, before the page hears of a
@@ -296,7 +308,7 @@ var TERMINAL_THEME = {
   // Called from Swift to clear the terminal before replaying the scrollback
   // when the view re-attaches to an existing session.
   window.resetTerminal = function () {
-    whenUnselected(function () { term.reset(); });
+    whenUnselected(0, function () { term.reset(); });
   };
 
   function decodeBase64(b64) {
@@ -308,7 +320,7 @@ var TERMINAL_THEME = {
 
   // Called from Swift with base64-encoded UTF-8 bytes from the SSH session.
   window.writeFromHost = function (b64) {
-    whenUnselected(function () {
+    whenUnselected(b64.length * 3 / 4, function () {
       try {
         term.write(decodeBase64(b64));
       } catch (e) {
@@ -320,7 +332,7 @@ var TERMINAL_THEME = {
   // Called from Swift with the scrollback when the view re-attaches to an
   // existing session. Shows it without sending anything back to the session.
   window.replayFromHost = function (b64) {
-    whenUnselected(function () {
+    whenUnselected(b64.length * 3 / 4, function () {
       try {
         var bytes = decodeBase64(b64);
         // A write's callback runs right after its own output is parsed, so live
@@ -335,7 +347,7 @@ var TERMINAL_THEME = {
 
   // Called from Swift to print a status / error line in the terminal.
   window.printStatus = function (text) {
-    whenUnselected(function () { term.write('\r\n\x1b[33m' + text + '\x1b[0m\r\n'); });
+    whenUnselected(text.length, function () { term.write('\r\n\x1b[33m' + text + '\x1b[0m\r\n'); });
   };
 
   // Called from Swift for the Copy key; returns '' when nothing is selected.
@@ -369,6 +381,7 @@ var TERMINAL_THEME = {
   // Called from Swift when the keyboard comes or goes. xterm reports it to
   // programs that ask, and draws the cursor of a terminal with the focus.
   window.setKeyboardActive = function (active) {
+    keyboardActive = active;
     term.options.cursorInactiveStyle = active ? 'block' : 'outline';
     term.textarea.dispatchEvent(new FocusEvent(active ? 'focus' : 'blur'));
   };
@@ -466,6 +479,14 @@ var TERMINAL_THEME = {
       if (fitWaits && !touching && !selecting()) applyFit();
     }
 
+    // The first event of a touch and of a click. The system changes both the
+    // selection and the keyboard after it.
+    var endsSelection = false;
+    screen.addEventListener('pointerdown', function () {
+      endsSelection = selecting();
+      if (!endsSelection) keyboardReturns = keyboardActive;
+    });
+
     screen.addEventListener('touchstart', function (e) {
       clearTimeout(lastTap);
       touching = true;
@@ -515,10 +536,10 @@ var TERMINAL_THEME = {
     // The layer selects with a mouse, too. Only a program that tracks it hears
     // of a click, and not of the one that ends a selection.
     layer.addEventListener('mousedown', function (e) {
-      if (selecting() || term.modes.mouseTrackingMode === 'none') e.stopPropagation();
+      if (endsSelection || term.modes.mouseTrackingMode === 'none') e.stopPropagation();
     });
     layer.addEventListener('click', function () {
-      if (!selecting()) post('terminalFocus', { keyboard: true });
+      if (!endsSelection && !selecting()) post('terminalFocus', { keyboard: true });
     });
   })();
 
