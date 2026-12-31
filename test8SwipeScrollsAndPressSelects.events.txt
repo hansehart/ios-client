@@ -1,0 +1,30 @@
+1798735384.189 selection "" keyboard view first responder false
+1798735384.241 resize ["cols": 51, "rows": 48]
+1798735384.251 resize ["rows": 48, "cols": 51]
+1798735384.541 resize ["cols": 51, "rows": 48]
+1798735386.104 ready 51x48 Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 active 
+1798735389.145 touchstart 68,163 on DIV
+1798735389.154 touchmove 68,170 on DIV
+1798735389.154 touchmove 68,177 on DIV
+1798735389.186 touchmove 68,184 on DIV
+1798735389.237 touchmove 68,192 on DIV
+1798735389.239 touchmove 68,201 on DIV
+1798735389.248 touchmove 68,219 on DIV
+1798735389.291 touchmove 68,228 on DIV
+1798735389.293 touchmove 68,237 on DIV
+1798735389.312 touchmove 68,247 on DIV
+1798735389.320 touchmove 68,256 on DIV
+1798735389.342 touchmove 68,266 on DIV
+1798735389.354 touchmove 68,275 on DIV
+1798735389.368 touchmove 68,285 on DIV
+1798735389.385 touchmove 68,294 on DIV
+1798735389.423 touchmove 68,304 on DIV
+1798735389.424 touchmove 68,322 on DIV
+1798735389.482 touchmove 68,340 on DIV
+1798735389.570 touchmove 68,348 on DIV
+1798735389.584 touchmove 68,384 on DIV
+1798735389.590 touchend 68,384 on DIV
+1798735392.578 touchstart 68,163 on DIV
+1798735393.693 selection "native:alpha29" keyboard view first responder false
+1798735393.736 keyboard hidden
+1798735394.629 touchend 68,163 on DIV

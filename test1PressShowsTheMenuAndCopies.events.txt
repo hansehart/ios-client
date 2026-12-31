@@ -1,0 +1,4 @@
+1798734959.988 resize ["rows": 48, "cols": 51]
+1798734960.300 resize ["rows": 48, "cols": 51]
+1798734960.556 resize ["cols": 51, "rows": 48]
+1798734960.557 focusout on xterm-helper-textarea

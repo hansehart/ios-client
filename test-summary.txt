@@ -1,0 +1,26 @@
+Test Case '-[ProbeUITests.SelectionTests test1PressShowsTheMenuAndCopies]' started.
+/Users/runner/work/ios-client/ios-client/SelectionProbe/UITests/SelectionTests.swift:101: error: -[ProbeUITests.SelectionTests test1PressShowsTheMenuAndCopies] : XCTAssertTrue failed
+Swift/ContiguousArrayBuffer.swift:691: Fatal error: Index out of range
+2026-12-31 16:37:51.156059+0000 ProbeUITests-Runner[35038:92448] Swift/ContiguousArrayBuffer.swift:691: Fatal error: Index out of range
+Test Case '-[ProbeUITests.SelectionTests test2PressWithKeyboard]' started.
+/Users/runner/work/ios-client/ios-client/SelectionProbe/UITests/SelectionTests.swift:129: error: -[ProbeUITests.SelectionTests test2PressWithKeyboard] : failed - no Copy in a menu
+Test Case '-[ProbeUITests.SelectionTests test2PressWithKeyboard]' failed (66.150 seconds).
+Test Case '-[ProbeUITests.SelectionTests test3PressAndDrag]' started.
+/Users/runner/work/ios-client/ios-client/SelectionProbe/UITests/SelectionTests.swift:129: error: -[ProbeUITests.SelectionTests test3PressAndDrag] : failed - no Copy in a menu
+Test Case '-[ProbeUITests.SelectionTests test3PressAndDrag]' failed (66.594 seconds).
+Test Case '-[ProbeUITests.SelectionTests test4HandleDrag]' started.
+Test Case '-[ProbeUITests.SelectionTests test4HandleDrag]' passed (23.507 seconds).
+Test Case '-[ProbeUITests.SelectionTests test5PressWithMouseModeAndOutput]' started.
+Test Case '-[ProbeUITests.SelectionTests test5PressWithMouseModeAndOutput]' passed (24.527 seconds).
+Test Case '-[ProbeUITests.SelectionTests test6DoubleTap]' started.
+Test Case '-[ProbeUITests.SelectionTests test6DoubleTap]' passed (44.631 seconds).
+Test Case '-[ProbeUITests.SelectionTests test7TripleTap]' started.
+Test Case '-[ProbeUITests.SelectionTests test7TripleTap]' passed (46.669 seconds).
+Test Case '-[ProbeUITests.SelectionTests test8SwipeScrollsAndPressSelects]' started.
+Test Case '-[ProbeUITests.SelectionTests test8SwipeScrollsAndPressSelects]' passed (25.062 seconds).
+Test Case '-[ProbeUITests.SelectionTests test9PressWithTheTextareaFocused]' started.
+Test Case '-[ProbeUITests.SelectionTests test9PressWithTheTextareaFocused]' passed (48.454 seconds).
+	 Executed 8 tests, with 2 failures (0 unexpected) in 345.594 (345.632) seconds
+	 Executed 8 tests, with 2 failures (0 unexpected) in 345.594 (345.644) seconds
+	 Executed 8 tests, with 2 failures (0 unexpected) in 345.594 (345.656) seconds
+** TEST EXECUTE FAILED **

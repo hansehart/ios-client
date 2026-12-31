@@ -1,0 +1,60 @@
+    t =    34.57s         Checking existence of `StaticText (First Match)`
+    t =    34.85s         Capturing element debug description
+    t =    35.57s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    35.57s         Checking existence of `StaticText (First Match)`
+    t =    35.84s         Capturing element debug description
+    t =    36.54s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    36.54s         Checking existence of `StaticText (First Match)`
+    t =    36.89s         Capturing element debug description
+    t =    37.57s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    37.57s         Checking existence of `StaticText (First Match)`
+    t =    37.83s         Capturing element debug description
+    t =    38.55s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    38.55s         Checking existence of `StaticText (First Match)`
+    t =    38.80s         Capturing element debug description
+    t =    39.54s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    39.55s         Checking existence of `StaticText (First Match)`
+    t =    39.81s         Capturing element debug description
+    t =    40.55s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    40.55s         Checking existence of `StaticText (First Match)`
+    t =    40.87s         Capturing element debug description
+    t =    41.57s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    41.57s         Checking existence of `StaticText (First Match)`
+    t =    41.85s         Capturing element debug description
+    t =    42.55s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    42.55s         Checking existence of `StaticText (First Match)`
+    t =    42.94s         Capturing element debug description
+    t =    43.57s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    43.57s         Checking existence of `StaticText (First Match)`
+    t =    43.79s         Capturing element debug description
+    t =    44.57s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    44.57s         Checking existence of `StaticText (First Match)`
+    t =    44.80s         Capturing element debug description
+    t =    45.63s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    45.63s         Checking existence of `StaticText (First Match)`
+    t =    45.88s         Capturing element debug description
+    t =    46.55s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    46.55s         Checking existence of `StaticText (First Match)`
+    t =    46.80s         Capturing element debug description
+    t =    46.80s     Checking existence of `StaticText (First Match)`
+    t =    47.06s Collecting debug information to assist test failure triage
+    t =    47.06s     Requesting snapshot of accessibility hierarchy for app with pid 54312
+    t =    47.39s Find the "selection" StaticText
+    t =    47.97s Tear Down
+Test Case '-[ProbeUITests.SelectionTests test9PressWithTheTextareaFocused]' passed (48.454 seconds).
+Test Suite 'SelectionTests' failed at 2026-12-31 16:44:05.805.
+	 Executed 8 tests, with 2 failures (0 unexpected) in 345.594 (345.632) seconds
+Test Suite 'ProbeUITests.xctest' failed at 2026-12-31 16:44:05.807.
+	 Executed 8 tests, with 2 failures (0 unexpected) in 345.594 (345.644) seconds
+Test Suite 'Selected tests' failed at 2026-12-31 16:44:05.808.
+	 Executed 8 tests, with 2 failures (0 unexpected) in 345.594 (345.656) seconds
+2026-12-31 16:45:40.001 xcodebuild[33055:87634] [MT] IDETestOperationsObserverDebug: 663.269 elapsed -- Testing started completed.
+2026-12-31 16:45:40.001 xcodebuild[33055:87634] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 16:45:40.001 xcodebuild[33055:87634] [MT] IDETestOperationsObserverDebug: 663.269 sec, +663.269 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/derived/Logs/Test/Test-ProbeHost-2026.12.31_16-34-30-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

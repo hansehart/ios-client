@@ -1,0 +1,27 @@
+1798735112.281 selection "" keyboard view first responder false
+1798735112.304 resize ["cols": 51, "rows": 48]
+1798735112.483 resize ["cols": 51, "rows": 48]
+1798735113.258 resize ["cols": 51, "rows": 48]
+1798735113.753 ready 51x48 Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 active 
+1798735116.556 touchstart 68,314 on DIV
+1798735116.557 touchend 68,314 on DIV
+1798735117.218 mousedown on DIV
+1798735117.228 mouseup on DIV
+1798735117.229 click on DIV
+1798735117.619 selection "" keyboard view first responder true
+1798735121.020 keyboard shown
+1798735121.096 selection "" keyboard view first responder true
+1798735121.100 resize ["cols": 51, "rows": 30]
+1798735121.100 resize ["rows": 30, "cols": 51]
+1798735121.750 resize ["rows": 30, "cols": 51]
+1798735126.199 touchstart 68,89 on DIV
+1798735127.392 keyboard hidden
+1798735127.771 keyboard shown
+1798735128.185 keyboard shown
+1798735128.661 selection "native:alpha55" keyboard view first responder false
+1798735128.662 touchend 68,89 on DIV
+1798735128.891 selection "native:alpha55" keyboard view first responder false
+1798735128.893 resize ["rows": 48, "cols": 51]
+1798735128.895 resize ["rows": 48, "cols": 51]
+1798735128.906 resize ["rows": 48, "cols": 51]
+1798735129.320 keyboard hidden

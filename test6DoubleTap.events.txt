@@ -1,0 +1,21 @@
+1798735289.455 selection "" keyboard view first responder false
+1798735289.474 resize ["cols": 51, "rows": 48]
+1798735289.532 resize ["rows": 48, "cols": 51]
+1798735289.560 resize ["rows": 48, "cols": 51]
+1798735289.730 ready 51x48 Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 active 
+1798735291.417 touchstart 68,163 on DIV
+1798735291.460 touchend 68,163 on DIV
+1798735291.461 touchstart 68,163 on DIV
+1798735291.794 mousedown on DIV
+1798735291.842 mouseup on DIV
+1798735291.858 touchend 68,163 on DIV
+1798735291.861 mousedown on DIV
+1798735291.862 mouseup on DIV
+1798735291.862 click on DIV
+1798735292.032 dblclick on DIV
+1798735292.033 selection "" keyboard view first responder true
+1798735293.128 selection "" keyboard view first responder true
+1798735293.131 resize ["rows": 30, "cols": 51]
+1798735293.132 resize ["rows": 30, "cols": 51]
+1798735293.224 keyboard shown
+1798735293.437 resize ["cols": 51, "rows": 30]

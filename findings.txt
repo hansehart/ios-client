@@ -1,0 +1,36 @@
+test1PressShowsTheMenuAndCopies | start | 1798734925.480647
+test2PressWithKeyboard | start | 1798735100.396668
+test2PressWithKeyboard | keyboard | true
+test2PressWithKeyboard | press selected | true
+test2PressWithKeyboard | keyboard while selected | false
+test2PressWithKeyboard | selected | native:alpha55
+test2PressWithKeyboard | copy menu | false
+test2PressWithKeyboard | keyboard after the copy | false
+test3PressAndDrag | start | 1798735166.410386
+test3PressAndDrag | drag selected | true
+test3PressAndDrag | selected | native:alpha42 bravo42 charlie42\nrow43 alpha43 bravo43 charlie43\nrow44 alpha44 bravo44 charlie44\nrow45 alpha45 bravo45 charlie45\nrow46 alpha46
+test3PressAndDrag | copy menu | false
+test4HandleDrag | start | 1798735232.977365
+test4HandleDrag | press selected | true
+test4HandleDrag | handle moved the end | true
+test4HandleDrag | selected | native:alpha42 bravo42 charlie42\nrow43 alpha43 bravo4
+test5PressWithMouseModeAndOutput | start | 1798735256.480492
+test5PressWithMouseModeAndOutput | drag selected | true
+test5PressWithMouseModeAndOutput | input | 
+test5PressWithMouseModeAndOutput | selected | native:alpha42 bravo42 charlie42\nrow43 alpha43 bravo43 charlie43\nrow44 alpha44 bravo44 charlie44\nrow45 alpha45 bravo45
+test5PressWithMouseModeAndOutput | copy menu | true
+test5PressWithMouseModeAndOutput | pasteboard | alpha42 bravo42 charlie42\nrow43 alpha43 bravo43 charlie43\nrow44 alpha44 bravo44 charlie44\nrow45 alpha45 bravo45
+test6DoubleTap | start | 1798735281.007812
+test6DoubleTap | found | false
+test6DoubleTap | selected | 
+test7TripleTap | start | 1798735325.641121
+test7TripleTap | whole line | false
+test7TripleTap | selected | 
+test8SwipeScrollsAndPressSelects | start | 1798735372.3138208
+test8SwipeScrollsAndPressSelects | viewport | 32 to 19
+test8SwipeScrollsAndPressSelects | selected by the swipe | 
+test8SwipeScrollsAndPressSelects | press selected | true
+test8SwipeScrollsAndPressSelects | selected by the press | native:alpha29
+test9PressWithTheTextareaFocused | start | 1798735397.377377
+test9PressWithTheTextareaFocused | press selected | false
+test9PressWithTheTextareaFocused | selected | 
