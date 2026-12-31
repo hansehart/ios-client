@@ -82,11 +82,13 @@ final class SSHTerminalPageTests: XCTestCase {
 
         try await page.type("ls")
         try await page.press(["key": "Backspace", "keyCode": 8])
+        try await page.press(["key": "Delete", "keyCode": 46])
+        try await page.press(["key": "F5", "keyCode": 116, "ctrlKey": true])
         try await page.press(["key": "c", "keyCode": 67, "ctrlKey": true])
         try await page.press(["key": "Tab", "keyCode": 9, "shiftKey": true])
         try await page.waitUntilParsed()
 
-        XCTAssertEqual(page.input, ["ls", "\u{7f}", "\u{03}", "\u{1b}[Z"])
+        XCTAssertEqual(page.input, ["ls", "\u{7f}", "\u{1b}[3~", "\u{1b}[15;5~", "\u{03}", "\u{1b}[Z"])
     }
 
     /// vim and less switch the arrow keys to their application sequences.
