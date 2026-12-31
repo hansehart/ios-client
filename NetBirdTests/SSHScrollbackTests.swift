@@ -60,6 +60,16 @@ final class SSHScrollbackTests: XCTestCase {
         XCTAssertEqual(text(scrollback.modeReset), "\u{1b}[?1049l\u{1b}[?1000l\u{1b}[?1006l\u{1b}[!p")
     }
 
+    /// The soft reset in it shows the cursor and wraps lines again, so neither
+    /// may come back as off once the reset itself is dropped.
+    func testADroppedModeResetLeavesTheDefaultModesOn() {
+        var scrollback = scrollback(limit: 60, "\u{1b}[?7h\u{1b}[?25h\u{1b}[?1000h")
+        scrollback.append(scrollback.modeReset)
+        scrollback.append(Data(String(repeating: "x", count: 60).utf8))
+
+        XCTAssertEqual(text(scrollback.replay), "\u{1b}[?1000l" + String(repeating: "x", count: 60))
+    }
+
     func testModeResetIsEmptyInAPlainShell() {
         XCTAssertTrue(scrollback(limit: 100, "$ ls\r\n\u{1b}[?2004h\u{1b}[?2004l").modeReset.isEmpty)
     }

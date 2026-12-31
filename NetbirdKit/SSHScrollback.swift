@@ -51,6 +51,9 @@ struct SSHScrollback {
 /// The DEC private modes (`CSI ? n h` and `CSI ? n l`) some output leaves behind.
 private struct SSHTerminalModes {
 
+    /// The modes a soft reset (`CSI ! p`) puts back to their defaults in xterm.
+    private static let softResetModes: Set<Int> = [1, 6, 7, 25, 45, 66, 1004, 2004, 2026]
+
     /// The last change of each mode, in the order they came: the mouse
     /// tracking modes replace each other, so the last one has to stay last.
     private var changes: [(mode: Int, isSet: Bool)] = []
@@ -78,6 +81,8 @@ private struct SSHTerminalModes {
             if bytes[index] == UInt8(ascii: "c") {
                 // A full reset, as sent by `reset`.
                 changes.removeAll()
+            } else if bytes[index...].starts(with: Array("[!p".utf8)) {
+                changes.removeAll { Self.softResetModes.contains($0.mode) }
             } else if bytes[index...].starts(with: Array("[?".utf8)) {
                 let parameters = bytes[(index + 2)...].prefix {
                     (UInt8(ascii: "0")...UInt8(ascii: "9")).contains($0) || $0 == UInt8(ascii: ";")
