@@ -1,0 +1,39 @@
+-- F1 ["f704"]
+-- F2 ["f705"]
+press usage 58 chars "UIKeyInputF1" plain "UIKeyInputF1" modifiers 0
+-- F4 ["f707"]
+press usage 60 chars "UIKeyInputF3" plain "UIKeyInputF3" modifiers 0
+-- F5 ["f708"]
+press usage 61 chars "UIKeyInputF4" plain "UIKeyInputF4" modifiers 0
+-- F6 ["f709"]
+press usage 62 chars "UIKeyInputF5" plain "UIKeyInputF5" modifiers 0
+-- F12 ["f70f"]
+press usage 68 chars "UIKeyInputF11" plain "UIKeyInputF11" modifiers 0
+-- delete ["7f"]
+-- forwardDelete ["f728"]
+-- escape ["1b"]
+-- home ["f729"]
+-- end ["f72b"]
+-- pageUp ["f72c"]
+-- up ["2191"]
+press usage 82 chars "UIKeyInputUpArrow" plain "UIKeyInputUpArrow" modifiers 0
+-- return ["d"]
+-- enter ["3"]
+press usage 224 chars "" plain "" modifiers 262144
+press usage 6 chars "\u{03}" plain "c" modifiers 262144
+-- space ["20"]
+press usage 44 chars " " plain " " modifiers 0
+insertText " "
+-- text "\u{08}"
+-- text "\u{7F}"
+-- text ""
+-- text "x"
+press usage 27 chars "x" plain "x" modifiers 0
+insertText "x"
+-- delete with control
+press usage 224 chars "" plain "" modifiers 262144
+-- delete with option
+press usage 226 chars "" plain "" modifiers 524288
+-- typeText delete
+deleteBackward
+-- end "\u{1B}OP""\u{1B}OR""\u{1B}OS""\u{1B}[15~""\u{1B}[23~""\u{1B}[A""\u{03}"" ""x""\u{7F}"
