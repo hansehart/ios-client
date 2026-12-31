@@ -30,7 +30,7 @@ jobs:
           xcrun simctl bootstatus "$DEVICE" -b | tail -1
           for _ in $(seq 60); do sysctl -n vm.loadavg | awk '{ exit !($2 < 12) }' && break; sleep 10; done
           xcodebuild test-without-building -project NetBird.xcodeproj -scheme SSHTerminalHost -destination "id=$DEVICE" \
-            -derivedDataPath /tmp/derived -resultBundlePath /tmp/result.xcresult > /tmp/out/test.log 2>&1 || true
+            -derivedDataPath /tmp/derived -resultBundlePath /tmp/result.xcresult -only-testing:NetBirdUITests/KeyProbe > /tmp/out/test.log 2>&1 || true
           xcrun xcresulttool export attachments --path /tmp/result.xcresult --output-path /tmp/out/attachments || true
           cd /tmp/out/attachments && rm -f *.txt
           for video in *.mp4; do mkdir "${video%.mp4}" && swift "$GITHUB_WORKSPACE/probe/frames.swift" "$video" "${video%.mp4}" || true; done
