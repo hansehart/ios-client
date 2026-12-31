@@ -25,7 +25,7 @@ final class SSHTerminalUITests: XCTestCase {
         word(in: "row 70").press(forDuration: 1)
         copyFromTheMenu()
 
-        XCTAssertTrue(label("copied", is: "alpha70"))
+        XCTAssertEqual(copied(), "alpha70")
     }
 
     func testDraggingOnSelectsSeveralLines() {
@@ -34,7 +34,7 @@ final class SSHTerminalUITests: XCTestCase {
         word(in: "row 70").press(forDuration: 1, thenDragTo: word(in: "row 72"), withVelocity: .slow, thenHoldForDuration: 1)
         app.buttons["Copy key"].tap()
 
-        XCTAssertTrue(label("copied", is: "alpha70 end\nrow 71 alpha71 end\nrow 72 alpha72"))
+        XCTAssertEqual(copied(), "alpha70 end\nrow 71 alpha71 end\nrow 72 alpha72")
     }
 
     func testHoldingSelectsWhileAProgramTracksTheMouse() {
@@ -43,7 +43,7 @@ final class SSHTerminalUITests: XCTestCase {
         word(in: "row 10").press(forDuration: 1)
         copyFromTheMenu()
 
-        XCTAssertTrue(label("copied", is: "alpha10"))
+        XCTAssertEqual(copied(), "alpha10")
         XCTAssertEqual(app.staticTexts["input"].label, "")
     }
 
@@ -55,7 +55,7 @@ final class SSHTerminalUITests: XCTestCase {
         word(in: "row 70").tap()
         copyFromTheMenu()
 
-        XCTAssertTrue(label("copied", is: "row 70 alpha70 end"))
+        XCTAssertEqual(copied(), "row 70 alpha70 end")
     }
 
     func testAWrappedLineIsCopiedAsOne() {
@@ -65,7 +65,7 @@ final class SSHTerminalUITests: XCTestCase {
         row("row 80").tap(withNumberOfTaps: 3, numberOfTouches: 1)
         app.buttons["Copy key"].tap()
 
-        XCTAssertTrue(label("copied", is: "row 80 \(url)"))
+        XCTAssertEqual(copied(), "row 80 \(url)")
     }
 
     func testOutputWaitsWhileTextIsSelected() {
@@ -74,7 +74,7 @@ final class SSHTerminalUITests: XCTestCase {
         word(in: "row 70").press(forDuration: 1)
         app.buttons["More output"].tap()
         copyFromTheMenu()
-        XCTAssertTrue(label("copied", is: "alpha70"))
+        XCTAssertEqual(copied(), "alpha70")
         XCTAssertFalse(app.webViews.staticTexts["row more"].exists)
 
         word(in: "row 77").tap()
@@ -100,7 +100,7 @@ final class SSHTerminalUITests: XCTestCase {
 
         app.webViews.firstMatch.swipeDown()
 
-        XCTAssertTrue(label("input", contains: "[<64;"))
+        XCTAssertTrue(waitForInput(containing: "[<64;"))
     }
 
     // MARK: - Keyboard
@@ -112,7 +112,7 @@ final class SSHTerminalUITests: XCTestCase {
 
         app.typeText("teh  \"ls\" --all\n" + XCUIKeyboardKey.delete.rawValue)
 
-        XCTAssertTrue(label("input", contains: "\\u{7F}"))
+        XCTAssertTrue(waitForInput(containing: "\\u{7F}"))
         let typed = app.staticTexts["input"].label.replacingOccurrences(of: "\"\"", with: "")
         XCTAssertEqual(typed, #""teh  \"ls\" --all\r\u{7F}""#)
     }
@@ -163,12 +163,14 @@ final class SSHTerminalUITests: XCTestCase {
         copy.tap()
     }
 
-    private func label(_ name: String, is text: String) -> Bool {
-        waitForLabel(name, NSPredicate(format: "label == %@", text))
+    /// What was copied, as soon as there is something.
+    private func copied() -> String {
+        XCTAssertTrue(waitForLabel("copied", NSPredicate(format: "label != ''")))
+        return app.staticTexts["copied"].label
     }
 
-    private func label(_ name: String, contains text: String) -> Bool {
-        waitForLabel(name, NSPredicate(format: "label CONTAINS %@", text))
+    private func waitForInput(containing text: String) -> Bool {
+        waitForLabel("input", NSPredicate(format: "label CONTAINS %@", text))
     }
 
     private func waitForLabel(_ name: String, _ predicate: NSPredicate) -> Bool {

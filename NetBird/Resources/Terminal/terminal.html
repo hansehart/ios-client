@@ -390,9 +390,12 @@ var TERMINAL_THEME = {
   (function () {
     var SCROLL_SLOP_PX = 12;
     var MULTI_TAP_MS = 300;
+    // A longer touch is a hold, which belongs to the system.
+    var MAX_TAP_MS = 400;
     // What the current touch does: 'pending' until it moves, then 'scrolling'.
     // null when it is not ours.
     var gesture = null;
+    var startTime = 0;
     var startX = 0;
     var startY = 0;
     var lastY = 0;
@@ -467,6 +470,7 @@ var TERMINAL_THEME = {
       clearTimeout(lastTap);
       touching = true;
       gesture = e.touches.length === 1 && !selecting() ? 'pending' : null;
+      startTime = e.timeStamp;
       startX = e.touches[0].clientX;
       startY = lastY = e.touches[0].clientY;
       carry = 0;
@@ -497,7 +501,7 @@ var TERMINAL_THEME = {
     }, { passive: false });
 
     screen.addEventListener('touchend', function (e) {
-      if (gesture === 'pending' && !selecting()) {
+      if (gesture === 'pending' && !selecting() && e.timeStamp - startTime < MAX_TAP_MS) {
         // The browser would answer the tap by taking the focus.
         e.preventDefault();
         tap(e.changedTouches[0]);
