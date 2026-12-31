@@ -262,67 +262,172 @@ var TERMINAL_THEME = {
 
   // xterm 6 replaced the natively scrollable viewport with a wheel-driven
   // scrollable element, and this build never wires up its touch gesture
-  // support, so on a phone the scrollback is unreachable. Map a vertical drag
-  // to scrollLines instead. The slop keeps a plain tap focusing the terminal,
-  // and preventDefault (only once a drag became a scroll) stops the browser
-  // from replaying the drag as synthetic mouse events, which would select
-  // text instead.
+  // support, so on a phone neither the scrollback nor the selection can be
+  // reached. One finger does both here: a drag scrolls, a long press selects
+  // the word under it and dragging on extends the selection. The slop keeps a
+  // plain tap focusing the terminal, and preventDefault (only once the touch
+  // became a drag or a selection) stops the browser from replaying it as
+  // synthetic mouse events, which would clear the selection.
   (function () {
     var SCROLL_SLOP_PX = 12;
+    var LONG_PRESS_MS = 500;
     var container = document.getElementById('terminal');
-    var tracking = false;
-    var scrolling = false;
+    // What the current touch does: 'pending' until it is told apart, then
+    // 'scrolling' or 'selecting'. null when no single finger is down.
+    var gesture = null;
+    var longPress = 0;
+    var startX = 0;
     var startY = 0;
     var lastY = 0;
     var carry = 0;
+    // The long-pressed word, as buffer offsets (row * cols + col, end excluded).
+    var word = null;
 
-    // The screen element spans exactly term.rows cells with both renderers,
-    // which makes it the one reliable source for the cell height.
+    // The screen element spans exactly the cell grid with both renderers,
+    // which makes it the one reliable source for the cell size.
+    function screenElement() {
+      return container.querySelector('.xterm-screen');
+    }
+
     function cellHeight() {
-      var screen = container.querySelector('.xterm-screen');
-      if (screen && term.rows > 0) {
-        var h = screen.getBoundingClientRect().height / term.rows;
-        if (h > 0) return h;
+      var h = screenElement().getBoundingClientRect().height / term.rows;
+      return h > 0 ? h : 16;
+    }
+
+    // Buffer offset of the cell under a point, clamped to the visible grid.
+    function offsetAt(x, y) {
+      var rect = screenElement().getBoundingClientRect();
+      var col = Math.floor((x - rect.left) / rect.width * term.cols);
+      var row = Math.floor((y - rect.top) / rect.height * term.rows);
+      col = Math.min(Math.max(col, 0), term.cols - 1);
+      row = Math.min(Math.max(row, 0), term.rows - 1);
+      return (term.buffer.active.viewportY + row) * term.cols + col;
+    }
+
+    function isWordCell(offset) {
+      var line = term.buffer.active.getLine(Math.floor(offset / term.cols));
+      var cell = line && line.getCell(offset % term.cols);
+      if (!cell) return false;
+      // The second half of a wide character is a cell of width 0.
+      if (cell.getWidth() === 0) return true;
+      var chars = cell.getChars();
+      return chars !== '' && term.options.wordSeparator.indexOf(chars) === -1;
+    }
+
+    // Whether the cell continues the one before it, across a wrapped line too.
+    function continuesLine(offset) {
+      if (offset % term.cols !== 0) return true;
+      var line = term.buffer.active.getLine(offset / term.cols);
+      return !!line && line.isWrapped;
+    }
+
+    function wordAt(offset) {
+      var start = offset;
+      var end = offset + 1;
+      if (isWordCell(offset)) {
+        while (continuesLine(start) && isWordCell(start - 1)) start--;
+        while (continuesLine(end) && isWordCell(end)) end++;
       }
-      return 16;
+      return { start: start, end: end };
+    }
+
+    // term.select also works while a program tracks the mouse, when xterm
+    // keeps its own mouse selection switched off.
+    function selectTo(offset) {
+      var start = Math.min(word.start, offset);
+      var end = Math.max(word.end, offset + 1);
+      term.select(start % term.cols, Math.floor(start / term.cols), end - start);
+    }
+
+    // A program that tracks the mouse or runs on the alternate screen keeps
+    // its own history, which scrollLines cannot reach. It gets one wheel step
+    // per line instead, and xterm encodes that as the program asked for it: a
+    // mouse report, or a cursor key.
+    function scroll(lines, touch) {
+      if (term.buffer.active.type === 'normal' && term.modes.mouseTrackingMode === 'none') {
+        term.scrollLines(lines);
+        return;
+      }
+      for (var i = 0; i < Math.abs(lines); i++) {
+        screenElement().dispatchEvent(new WheelEvent('wheel', {
+          deltaY: lines < 0 ? -1 : 1,
+          deltaMode: WheelEvent.DOM_DELTA_LINE,
+          clientX: touch.clientX,
+          clientY: touch.clientY,
+          bubbles: true,
+          cancelable: true,
+        }));
+      }
+    }
+
+    function endGesture() {
+      clearTimeout(longPress);
+      gesture = null;
     }
 
     container.addEventListener('touchstart', function (e) {
-      tracking = e.touches.length === 1;
-      if (tracking) {
-        startY = lastY = e.touches[0].clientY;
-        carry = 0;
-        scrolling = false;
+      endGesture();
+      if (e.touches.length !== 1) {
+        return;
       }
+      gesture = 'pending';
+      startX = e.touches[0].clientX;
+      startY = lastY = e.touches[0].clientY;
+      carry = 0;
+      longPress = setTimeout(function () {
+        gesture = 'selecting';
+        var offset = offsetAt(startX, startY);
+        word = wordAt(offset);
+        selectTo(offset);
+      }, LONG_PRESS_MS);
     }, { passive: true });
 
     container.addEventListener('touchmove', function (e) {
-      if (!tracking || e.touches.length !== 1) {
+      if (!gesture || e.touches.length !== 1) {
         return;
       }
-      var y = e.touches[0].clientY;
-      if (!scrolling) {
-        if (Math.abs(y - startY) < SCROLL_SLOP_PX) {
+      var touch = e.touches[0];
+      if (gesture === 'pending') {
+        if (Math.max(Math.abs(touch.clientX - startX), Math.abs(touch.clientY - startY)) < SCROLL_SLOP_PX) {
           return;
         }
-        scrolling = true;
-        lastY = y;
+        clearTimeout(longPress);
+        gesture = 'scrolling';
+        lastY = touch.clientY;
       }
-      // The remainder carries over between events so slow drags still add up
-      // to whole lines instead of being floored away one event at a time.
-      carry += lastY - y;
-      lastY = y;
-      var cell = cellHeight();
-      var lines = carry < 0 ? Math.ceil(carry / cell) : Math.floor(carry / cell);
-      if (lines !== 0) {
-        carry -= lines * cell;
-        term.scrollLines(lines);
+      if (gesture === 'selecting') {
+        selectTo(offsetAt(touch.clientX, touch.clientY));
+      } else {
+        // The remainder carries over between events so slow drags still add up
+        // to whole lines instead of being floored away one event at a time.
+        carry += lastY - touch.clientY;
+        lastY = touch.clientY;
+        var cell = cellHeight();
+        var lines = Math.trunc(carry / cell);
+        if (lines !== 0) {
+          carry -= lines * cell;
+          scroll(lines, touch);
+        }
       }
       e.preventDefault();
     }, { passive: false });
 
-    container.addEventListener('touchend', function () { tracking = false; });
-    container.addEventListener('touchcancel', function () { tracking = false; });
+    container.addEventListener('touchend', function (e) {
+      if (gesture === 'selecting') {
+        e.preventDefault();
+      }
+      endGesture();
+    }, { passive: false });
+    container.addEventListener('touchcancel', endGesture);
+
+    // A long press can open a context menu, for which xterm moves its textarea
+    // under the finger.
+    container.addEventListener('contextmenu', function (e) {
+      if (gesture) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
   })();
 
   // Initial fit and signal ready (which triggers the SSH connect natively).
