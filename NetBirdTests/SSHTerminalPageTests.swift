@@ -162,10 +162,9 @@ private final class TerminalPage: NSObject, WKScriptMessageHandler {
         try await touch("touchend", col: 5, row: toRow)
     }
 
-    /// Holds a finger down long enough to select, and drags it on if asked to.
+    /// Holds a finger down until it selects, and drags it on if asked to.
     func press(col: Int, row: Int, dragTo end: (col: Int, row: Int)? = nil) async throws {
-        try await touch("touchstart", col: col, row: row)
-        try await Task.sleep(nanoseconds: 700_000_000)
+        try await touch("touchstart", col: col, row: row, firingTimers: true)
         if let end {
             try await touch("touchmove", col: end.col, row: end.row)
         }
@@ -176,8 +175,9 @@ private final class TerminalPage: NSObject, WKScriptMessageHandler {
         try await webView.evaluateJavaScript("window.getTerminalSelection()") as? String
     }
 
-    /// Sends a touch event at the center of a cell.
-    private func touch(_ type: String, col: Int, row: Int) async throws {
+    /// Sends a touch event at the center of a cell. `firingTimers` runs the
+    /// timers it starts right away, so a long press needs no waiting.
+    private func touch(_ type: String, col: Int, row: Int, firingTimers: Bool = false) async throws {
         _ = try await webView.evaluateJavaScript("""
         (function () {
           var screen = document.querySelector('.xterm-screen');
@@ -187,7 +187,14 @@ private final class TerminalPage: NSObject, WKScriptMessageHandler {
             clientX: rect.left + (\(col) + 0.5) * rect.width / \(cols),
             clientY: rect.top + (\(row) + 0.5) * rect.height / \(rows),
           }];
+          var timers = [];
+          var setTimeout = window.setTimeout;
+          if (\(firingTimers)) {
+            window.setTimeout = function (callback) { timers.push(callback); };
+          }
           screen.dispatchEvent(event);
+          window.setTimeout = setTimeout;
+          timers.forEach(function (callback) { callback(); });
           return true;
         })()
         """)
