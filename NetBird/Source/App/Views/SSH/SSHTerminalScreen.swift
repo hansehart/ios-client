@@ -170,7 +170,6 @@ private final class SSHTerminalKeyboard: UITextView, UITextViewDelegate {
     override var hasText: Bool { true }
 
     override func deleteBackward() {
-        Self.note("deleteBackward")
         if markedTextRange != nil {
             super.deleteBackward()
         } else {
@@ -241,24 +240,7 @@ private final class SSHTerminalKeyboard: UITextView, UITextViewDelegate {
         ]
     }
 
-    static func note(_ text: String) {
-        let path = "/tmp/out/keys.txt"
-        if !FileManager.default.fileExists(atPath: path) { FileManager.default.createFile(atPath: path, contents: nil) }
-        guard let file = FileHandle(forWritingAtPath: path) else { return }
-        file.seekToEndOfFile()
-        file.write(Data((text + "\n").utf8))
-        file.closeFile()
-    }
-
-    override func insertText(_ text: String) {
-        Self.note("insertText \(text.debugDescription)")
-        super.insertText(text)
-    }
-
     override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
-        for press in presses {
-            Self.note("press usage \(press.key?.keyCode.rawValue ?? -1) chars \(press.key?.characters.debugDescription ?? "-") plain \(press.key?.charactersIgnoringModifiers.debugDescription ?? "-") modifiers \(press.key?.modifierFlags.rawValue ?? 0)")
-        }
         // Composing needs these keys itself, to pick a suggestion for example.
         guard markedTextRange == nil else { return super.pressesBegan(presses, with: event) }
         let others = presses.filter { press in
