@@ -1,0 +1,8 @@
+Query chain:
+ →Find: Target Application 'io.netbird.app.sshterminalhost'
+  ↪︎Find: Descendants matching type StaticText
+    ↪︎Find: Elements matching predicate '"copied" IN identifiers'
+      ↪︎Find: Elements matching predicate 'label == "alpha70 end
+row 71 alpha71 end
+row 72 alpha72"'
+        ↪︎Find: First Match

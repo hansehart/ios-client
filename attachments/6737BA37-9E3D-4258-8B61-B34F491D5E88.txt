@@ -1,0 +1,4 @@
+Query chain:
+ →Find: Target Application 'io.netbird.app.sshterminalhost'
+  ↪︎Find: Descendants matching type MenuItem
+    ↪︎Find: Elements matching predicate '"Copy" IN identifiers'

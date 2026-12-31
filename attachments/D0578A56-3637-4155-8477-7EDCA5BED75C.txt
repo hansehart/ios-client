@@ -1,0 +1,134 @@
+Application, 0x10ef606f0, pid: 60147, label: 'SSHTerminalHost' <App element pid: 60147>
+  Window (Main), 0x10ef60810, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 60147, elementOrHash.elementID: 4342250096.3>
+    Other, 0x10ef60bd0, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 60147, elementOrHash.elementID: 4343404288.4>
+      Other, 0x10ef60cf0, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 60147, elementOrHash.elementID: 4343407200.5>
+        Other, 0x10ef60930, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 60147, elementOrHash.elementID: 4343303760.6>
+          Other, 0x10ef60a50, {{0.0, 59.0}, {393.0, 759.0}} <AX element pid: 60147, elementOrHash.elementID: 4342330720.7>
+            Other, 0x10ef60e10, {{0.0, 59.0}, {393.0, 44.0}} <AX element pid: 60147, elementOrHash.elementID: 4342272768.8>
+              Button, 0x10ef60f30, {{0.0, 59.0}, {98.3, 44.0}}, label: 'Copy key' <AX element pid: 60147, elementOrHash.elementID: 4339220800.10>
+                StaticText, 0x10ef61050, {{17.0, 72.0}, {64.0, 18.0}}, label: 'Copy key' <AX element pid: 60147, elementOrHash.elementID: 4343457296.22>
+              Button, 0x10ef61170, {{98.3, 59.0}, {98.3, 44.0}}, label: 'More output' <AX element pid: 60147, elementOrHash.elementID: 4342324528.11>
+                StaticText, 0x10ef61290, {{105.0, 72.0}, {85.0, 18.0}}, label: 'More output' <AX element pid: 60147, elementOrHash.elementID: 4343285680.23>
+              StaticText, 0x10ef613b0, {{196.7, 59.0}, {98.0, 44.0}}, identifier: 'input' <AX element pid: 60147, elementOrHash.elementID: 4339205840.12>
+              StaticText, 0x10ef614d0, {{294.7, 59.0}, {98.3, 44.0}}, identifier: 'copied' <AX element pid: 60147, elementOrHash.elementID: 4339208416.13>
+            Other, 0x10ef615f0, {{0.0, 103.0}, {393.0, 715.0}} <AX element pid: 60147, elementOrHash.elementID: 4342258992.9>
+              WebView, 0x10ef61710, {{0.0, 103.0}, {393.0, 715.0}} <AX element pid: 60147, elementOrHash.elementID: 4370763264.14>
+                WebView, 0x10ef61830, {{0.0, 103.0}, {393.0, 715.0}} <AX element pid: 60147, elementOrHash.elementID: 4353901056.16>
+                  WebView, 0x10ef61950, {{0.0, 103.0}, {393.0, 715.0}} <AX element pid: 60147, elementOrHash.elementID: 4370771456.17>
+                    Other, 0x10ef61a70, {{0.0, 0.0}, {393.0, 715.0}} <AX element pid: 60147, elementOrHash.elementID: 13665131231550342738.9999>
+                      Other, 0x10ef61b90, {{0.0, 0.0}, {393.0, 715.0}} <AX element pid: 60282, elementOrHash.elementID: 105553150905792.3>
+                        Other, 0x10ef61cb0, {{0.0, 103.0}, {393.0, 715.0}} <AX element pid: 60282, elementOrHash.elementID: 105553118667328.4>
+                          Other, 0x10ef61dd0, {{0.0, 103.0}, {393.0, 715.0}}, label: 'NetBird SSH', Focused <AX element pid: 60282, elementOrHash.elementID: 105553118667360.5>
+                            Other, 0x10ef61ef0, {{6.0, 109.0}, {381.0, 703.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118668576.6>
+                            TextView, 0x10ef62010, {{138.0, 799.0}, {8.0, 15.0}}, label: 'Terminal input', Focused, Disabled <AX element pid: 60282, elementOrHash.elementID: 105553118668704.7>
+                            Other, 0x10ef62130, {{6.0, 109.0}, {374.0, 10.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118668736.8>
+                            Other, 0x10ef62250, {{6.0, 109.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118668864.9>
+                              StaticText, 0x10ef62370, {{6.0, 109.0}, {132.0, 15.0}}, label: 'row 33 alpha33 end', value: row 33 alpha33 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118741120.56>
+                            Other, 0x10ef62490, {{6.0, 124.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118668896.10>
+                              StaticText, 0x10ef625b0, {{6.0, 124.0}, {132.0, 15.0}}, label: 'row 34 alpha34 end', value: row 34 alpha34 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118741664.57>
+                            Other, 0x10ef626d0, {{6.0, 139.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118668928.11>
+                              StaticText, 0x10ef627f0, {{6.0, 139.0}, {132.0, 15.0}}, label: 'row 35 alpha35 end', value: row 35 alpha35 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118742048.58>
+                            Other, 0x10ef62910, {{6.0, 154.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118668960.12>
+                              StaticText, 0x10ef62a30, {{6.0, 154.0}, {132.0, 15.0}}, label: 'row 36 alpha36 end', value: row 36 alpha36 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118725440.59>
+                            Other, 0x10ef62b50, {{6.0, 169.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118668992.13>
+                              StaticText, 0x10ef62c70, {{6.0, 169.0}, {132.0, 15.0}}, label: 'row 37 alpha37 end', value: row 37 alpha37 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118725760.60>
+                            Other, 0x10ef62d90, {{6.0, 184.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118669024.14>
+                              StaticText, 0x10ef62eb0, {{6.0, 184.0}, {132.0, 15.0}}, label: 'row 38 alpha38 end', value: row 38 alpha38 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118725344.61>
+                            Other, 0x10ef62fd0, {{6.0, 199.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118669056.15>
+                              StaticText, 0x10ef630f0, {{6.0, 199.0}, {132.0, 15.0}}, label: 'row 39 alpha39 end', value: row 39 alpha39 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118726496.62>
+                            Other, 0x10ef63210, {{6.0, 214.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118669088.16>
+                              StaticText, 0x10ef63330, {{6.0, 214.0}, {132.0, 15.0}}, label: 'row 40 alpha40 end', value: row 40 alpha40 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118726880.63>
+                            Other, 0x10ef63450, {{6.0, 229.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118669120.17>
+                              StaticText, 0x10ef63570, {{6.0, 229.0}, {132.0, 15.0}}, label: 'row 41 alpha41 end', value: row 41 alpha41 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118727264.64>
+                            Other, 0x10ef63690, {{6.0, 244.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118669152.18>
+                              StaticText, 0x10ef29230, {{6.0, 244.0}, {132.0, 15.0}}, label: 'row 42 alpha42 end', value: row 42 alpha42 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118727648.65>
+                            Other, 0x10ef29350, {{6.0, 259.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118669184.19>
+                              StaticText, 0x10ef29470, {{6.0, 259.0}, {132.0, 15.0}}, label: 'row 43 alpha43 end', value: row 43 alpha43 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118728032.66>
+                            Other, 0x10ef29590, {{6.0, 274.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118669216.20>
+                              StaticText, 0x10ef6ec80, {{6.0, 274.0}, {132.0, 15.0}}, label: 'row 44 alpha44 end', value: row 44 alpha44 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118728416.67>
+                            Other, 0x10ef6eda0, {{6.0, 289.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118669248.21>
+                              StaticText, 0x10ef6eec0, {{6.0, 289.0}, {132.0, 15.0}}, label: 'row 45 alpha45 end', value: row 45 alpha45 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118728800.68>
+                            Other, 0x10ef6efe0, {{6.0, 304.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118669280.22>
+                              StaticText, 0x10ef6f100, {{6.0, 304.0}, {132.0, 15.0}}, label: 'row 46 alpha46 end', value: row 46 alpha46 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118729184.69>
+                            Other, 0x10ef6f220, {{6.0, 319.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118669312.23>
+                              StaticText, 0x10ef6f340, {{6.0, 319.0}, {132.0, 15.0}}, label: 'row 47 alpha47 end', value: row 47 alpha47 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118729568.70>
+                            Other, 0x10ef6f460, {{6.0, 334.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118669344.24>
+                              StaticText, 0x10ef6f580, {{6.0, 334.0}, {132.0, 15.0}}, label: 'row 48 alpha48 end', value: row 48 alpha48 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118729952.71>
+                            Other, 0x10ef6f6a0, {{6.0, 349.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118669376.25>
+                              StaticText, 0x10ef6f7c0, {{6.0, 349.0}, {132.0, 15.0}}, label: 'row 49 alpha49 end', value: row 49 alpha49 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118730336.72>
+                            Other, 0x10ef6f8e0, {{6.0, 364.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118669408.26>
+                              StaticText, 0x10ef6fa00, {{6.0, 364.0}, {132.0, 15.0}}, label: 'row 50 alpha50 end', value: row 50 alpha50 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118730720.73>
+                            Other, 0x10ef6fb20, {{6.0, 379.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118669440.27>
+                              StaticText, 0x10ef6fc40, {{6.0, 379.0}, {132.0, 15.0}}, label: 'row 51 alpha51 end', value: row 51 alpha51 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118731104.74>
+                            Other, 0x10ef6fd60, {{6.0, 394.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118669472.28>
+                              StaticText, 0x10ef6fe80, {{6.0, 394.0}, {132.0, 15.0}}, label: 'row 52 alpha52 end', value: row 52 alpha52 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118731488.75>
+                            Other, 0x10ef6ffa0, {{6.0, 409.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118669504.29>
+                              StaticText, 0x10ef700c0, {{6.0, 409.0}, {132.0, 15.0}}, label: 'row 53 alpha53 end', value: row 53 alpha53 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118731872.76>
+                            Other, 0x10ef701e0, {{6.0, 424.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118669536.30>
+                              StaticText, 0x10ef70300, {{6.0, 424.0}, {132.0, 15.0}}, label: 'row 54 alpha54 end', value: row 54 alpha54 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118732256.77>
+                            Other, 0x10ef70420, {{6.0, 439.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118669568.31>
+                              StaticText, 0x10ef70540, {{6.0, 439.0}, {132.0, 15.0}}, label: 'row 55 alpha55 end', value: row 55 alpha55 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118732640.78>
+                            Other, 0x10ef70660, {{6.0, 454.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118669600.32>
+                              StaticText, 0x10ef70780, {{6.0, 454.0}, {132.0, 15.0}}, label: 'row 56 alpha56 end', value: row 56 alpha56 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118733024.79>
+                            Other, 0x10ef709f0, {{6.0, 469.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118669632.33>
+                              StaticText, 0x10ef70b10, {{6.0, 469.0}, {132.0, 15.0}}, label: 'row 57 alpha57 end', value: row 57 alpha57 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118733408.80>
+                            Other, 0x10ef70c30, {{6.0, 484.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118669664.34>
+                              StaticText, 0x10ef70d50, {{6.0, 484.0}, {132.0, 15.0}}, label: 'row 58 alpha58 end', value: row 58 alpha58 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118733792.81>
+                            Other, 0x10ef70e70, {{6.0, 499.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118669696.35>
+                              StaticText, 0x10ef70f90, {{6.0, 499.0}, {132.0, 15.0}}, label: 'row 59 alpha59 end', value: row 59 alpha59 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118734176.82>
+                            Other, 0x10ef710b0, {{6.0, 514.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118669728.36>
+                              StaticText, 0x10ef711d0, {{6.0, 514.0}, {132.0, 15.0}}, label: 'row 60 alpha60 end', value: row 60 alpha60 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118734560.83>
+                            Other, 0x10ef712f0, {{6.0, 529.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118669760.37>
+                              StaticText, 0x10ef71410, {{6.0, 529.0}, {132.0, 15.0}}, label: 'row 61 alpha61 end', value: row 61 alpha61 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118734944.84>
+                            Other, 0x10ef71530, {{6.0, 544.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118669792.38>
+                              StaticText, 0x10ef71650, {{6.0, 544.0}, {132.0, 15.0}}, label: 'row 62 alpha62 end', value: row 62 alpha62 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118735328.85>
+                            Other, 0x10ef71770, {{6.0, 559.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118669824.39>
+                              StaticText, 0x10ef71890, {{6.0, 559.0}, {132.0, 15.0}}, label: 'row 63 alpha63 end', value: row 63 alpha63 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118735712.86>
+                            Other, 0x10ef719b0, {{6.0, 574.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118669856.40>
+                              StaticText, 0x10ef71ad0, {{6.0, 574.0}, {132.0, 15.0}}, label: 'row 64 alpha64 end', value: row 64 alpha64 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118736096.87>
+                            Other, 0x10ef71bf0, {{6.0, 589.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118669888.41>
+                              StaticText, 0x10ef71d10, {{6.0, 589.0}, {132.0, 15.0}}, label: 'row 65 alpha65 end', value: row 65 alpha65 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118736480.88>
+                            Other, 0x10ef71e30, {{6.0, 604.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118669920.42>
+                              StaticText, 0x10ef71f50, {{6.0, 604.0}, {132.0, 15.0}}, label: 'row 66 alpha66 end', value: row 66 alpha66 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118736864.89>
+                            Other, 0x10ef72070, {{6.0, 619.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118669952.43>
+                              StaticText, 0x10ef72190, {{6.0, 619.0}, {132.0, 15.0}}, label: 'row 67 alpha67 end', value: row 67 alpha67 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118737248.90>
+                            Other, 0x10ef722b0, {{6.0, 634.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118669984.44>
+                              StaticText, 0x10ef723d0, {{6.0, 634.0}, {132.0, 15.0}}, label: 'row 68 alpha68 end', value: row 68 alpha68 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118714336.91>
+                            Other, 0x10ef724f0, {{6.0, 649.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118670016.45>
+                              StaticText, 0x10ef72610, {{6.0, 649.0}, {132.0, 15.0}}, label: 'row 69 alpha69 end', value: row 69 alpha69 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118714688.92>
+                            Other, 0x10ef72730, {{6.0, 664.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118670048.46>
+                              StaticText, 0x10ef72850, {{6.0, 664.0}, {132.0, 15.0}}, label: 'row 70 alpha70 end', value: row 70 alpha70 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118715072.93>
+                            Other, 0x10ef72970, {{6.0, 679.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118670080.47>
+                              StaticText, 0x10ef72a90, {{6.0, 679.0}, {132.0, 15.0}}, label: 'row 71 alpha71 end', value: row 71 alpha71 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118737792.94>
+                            Other, 0x10ef72bb0, {{6.0, 694.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118670112.48>
+                              StaticText, 0x10ef72cd0, {{6.0, 694.0}, {132.0, 15.0}}, label: 'row 72 alpha72 end', value: row 72 alpha72 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118738272.95>
+                            Other, 0x10ef708a0, {{6.0, 709.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118670144.49>
+                              StaticText, 0x10ef73010, {{6.0, 709.0}, {132.0, 15.0}}, label: 'row 73 alpha73 end', value: row 73 alpha73 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118738656.96>
+                            Other, 0x10ef73130, {{6.0, 724.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118670176.50>
+                              StaticText, 0x10ef73250, {{6.0, 724.0}, {132.0, 15.0}}, label: 'row 74 alpha74 end', value: row 74 alpha74 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118739040.97>
+                            Other, 0x10ef73370, {{6.0, 739.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118670208.51>
+                              StaticText, 0x10ef73490, {{6.0, 739.0}, {132.0, 15.0}}, label: 'row 75 alpha75 end', value: row 75 alpha75 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118739424.98>
+                            Other, 0x10ef735b0, {{6.0, 754.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118670240.52>
+                              StaticText, 0x10ef736d0, {{6.0, 754.0}, {132.0, 15.0}}, label: 'row 76 alpha76 end', value: row 76 alpha76 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118739808.99>
+                            Other, 0x10ef737f0, {{6.0, 769.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118670272.53>
+                              StaticText, 0x10ef73910, {{6.0, 769.0}, {132.0, 15.0}}, label: 'row 77 alpha77 end', value: row 77 alpha77 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118739744.100>
+                            Other, 0x10ef73a30, {{6.0, 784.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118670304.54>
+                              StaticText, 0x10ef73b50, {{6.0, 784.0}, {132.0, 15.0}}, label: 'row 78 alpha78 end', value: row 78 alpha78 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118756992.101>
+                            Other, 0x10ef73c70, {{6.0, 799.0}, {374.0, 15.0}}, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118670336.55>
+                              StaticText, 0x10ef73d90, {{6.0, 799.0}, {132.0, 15.0}}, label: 'row 79 alpha79 end', value: row 79 alpha79 end, Focused <AX element pid: 60282, elementOrHash.elementID: 105553118757440.102>
+                  Other, 0x10ef73eb0, {{360.0, 103.0}, {30.0, 694.0}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 60147, elementOrHash.elementID: 4343458208.18>
+                    Other, 0x10ef73fd0, {{387.0, 64.0}, {3.0, 36.0}} <AX element pid: 60147, elementOrHash.elementID: 4343458976.20>
+                  Other, 0x10ef740f0, {{21.0, 785.0}, {351.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0% <AX element pid: 60147, elementOrHash.elementID: 4343456112.19>
+                    Other, 0x10ef74210, {{-39.0, 812.0}, {36.0, 3.0}} <AX element pid: 60147, elementOrHash.elementID: 4343456880.21>
+                  Other, 0x10ef74330, {{360.0, 103.0}, {30.0, 694.0}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 60147, elementOrHash.elementID: 4343458208.18>
+                    Other, 0x10ef74450, {{387.0, 64.0}, {3.0, 36.0}} <AX element pid: 60147, elementOrHash.elementID: 4343458976.20>
+                  Other, 0x10ef74570, {{21.0, 785.0}, {351.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0% <AX element pid: 60147, elementOrHash.elementID: 4343456112.19>
+                    Other, 0x10ef74690, {{-39.0, 812.0}, {36.0, 3.0}} <AX element pid: 60147, elementOrHash.elementID: 4343456880.21>
+              TextView, 0x10ef747b0, {{0.0, 787.7}, {393.0, 30.3}} <AX element pid: 60147, elementOrHash.elementID: 4362261504.15>
+                Other, 0x10ef748d0, {{360.0, 787.7}, {30.0, 15.2}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 60147, elementOrHash.elementID: 4339229104.24>
+                  Other, 0x10ef749f0, {{387.0, 748.7}, {3.0, 36.0}} <AX element pid: 60147, elementOrHash.elementID: 4339229872.26>
+                Other, 0x10ef74b10, {{15.2, 799.8}, {362.7, 15.2}}, label: 'Horizontal scroll bar, 1 page', value: 0% <AX element pid: 60147, elementOrHash.elementID: 4339227008.25>
+                  Other, 0x10ef74c30, {{-39.0, 812.0}, {36.0, 3.0}} <AX element pid: 60147, elementOrHash.elementID: 4339227776.27>
+  Window, 0x10ef74d50, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 60147, elementOrHash.elementID: 4353933824.29>
+    Other, 0x10ef74e70, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 60147, elementOrHash.elementID: 4340165568.30>
+      Other, 0x10ef74f90, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 60147, elementOrHash.elementID: 4343551680.31>
