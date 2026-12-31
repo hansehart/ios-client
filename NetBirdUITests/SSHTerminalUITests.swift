@@ -132,6 +132,37 @@ final class SSHTerminalUITests: XCTestCase {
         XCTAssertEqual(row("row 70").frame, position)
     }
 
+    func testTheKeyboardStaysClosedAfterASelectionWithoutIt() {
+        launch(showing: rows(80))
+        let position = row("row 70").frame
+
+        word(in: "row 70").press(forDuration: 1)
+        app.buttons["More output"].tap()
+        word(in: "row 77").tap()
+
+        // Output waits for the end of the selection, so the row marks it.
+        XCTAssertTrue(app.webViews.staticTexts["row more"].waitForExistence(timeout: 30))
+        XCTAssertFalse(app.keyboards.firstMatch.waitForExistence(timeout: 3))
+        XCTAssertEqual(row("row 71").frame, position)
+    }
+
+    func testHardwareKeysKeepTheirModifiers() {
+        launch(showing: rows(80))
+        row("row 75").tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 30))
+
+        app.typeKey(.rightArrow, modifierFlags: [.control, .shift])
+        app.typeKey(.F5, modifierFlags: .control)
+        app.typeKey(.tab, modifierFlags: .shift)
+        app.typeKey(.delete, modifierFlags: [])
+        app.typeKey(.forwardDelete, modifierFlags: [])
+        app.typeKey("c", modifierFlags: .control)
+
+        XCTAssertTrue(waitForInput(containing: "\\u{03}"))
+        XCTAssertEqual(app.staticTexts["input"].label.replacingOccurrences(of: "\"\"", with: ""),
+                       #""\u{1B}[1;6C\u{1B}[15;5~\u{1B}[Z\u{7F}\u{1B}[3~\u{03}""#)
+    }
+
     // MARK: - Helpers
 
     private func rows(_ count: Int) -> String {

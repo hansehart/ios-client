@@ -153,7 +153,10 @@ private final class SSHTerminalKeyboard: UITextView, UITextViewDelegate {
 
     func textViewDidBeginEditing(_ textView: UITextView) { onActive(true) }
 
-    func textViewDidEndEditing(_ textView: UITextView) { onActive(false) }
+    func textViewDidEndEditing(_ textView: UITextView) {
+        keyRepeat?.invalidate()
+        onActive(false)
+    }
 
     func textViewDidChange(_ textView: UITextView) {
         onComposing(markedTextRange != nil)
@@ -181,63 +184,85 @@ private final class SSHTerminalKeyboard: UITextView, UITextViewDelegate {
     // MARK: Hardware keyboard
 
     /// The keys that type no text, with the names and codes a page knows them by.
-    private static let keys: [String: (name: String, code: Int)] = {
-        var keys: [String: (name: String, code: Int)] = [
-            "\t": ("Tab", 9),
-            UIKeyCommand.inputEscape: ("Escape", 27),
-            UIKeyCommand.inputPageUp: ("PageUp", 33),
-            UIKeyCommand.inputPageDown: ("PageDown", 34),
-            UIKeyCommand.inputEnd: ("End", 35),
-            UIKeyCommand.inputHome: ("Home", 36),
-            UIKeyCommand.inputLeftArrow: ("ArrowLeft", 37),
-            UIKeyCommand.inputUpArrow: ("ArrowUp", 38),
-            UIKeyCommand.inputRightArrow: ("ArrowRight", 39),
-            UIKeyCommand.inputDownArrow: ("ArrowDown", 40),
-            // Forward delete. UIKeyCommand.inputDelete is the backspace key.
-            "\u{7F}": ("Delete", 46),
-        ]
-        let functionKeys = [UIKeyCommand.f1, UIKeyCommand.f2, UIKeyCommand.f3, UIKeyCommand.f4,
-                            UIKeyCommand.f5, UIKeyCommand.f6, UIKeyCommand.f7, UIKeyCommand.f8,
-                            UIKeyCommand.f9, UIKeyCommand.f10, UIKeyCommand.f11, UIKeyCommand.f12]
-        for (index, input) in functionKeys.enumerated() {
-            keys[input] = ("F\(index + 1)", 112 + index)
+    private static let keys: [UIKeyboardHIDUsage: (name: String, code: Int)] = [
+        .keyboardDeleteOrBackspace: ("Backspace", 8),
+        .keyboardTab: ("Tab", 9),
+        .keyboardReturnOrEnter: ("Enter", 13),
+        .keypadEnter: ("Enter", 13),
+        .keyboardEscape: ("Escape", 27),
+        .keyboardPageUp: ("PageUp", 33),
+        .keyboardPageDown: ("PageDown", 34),
+        .keyboardEnd: ("End", 35),
+        .keyboardHome: ("Home", 36),
+        .keyboardLeftArrow: ("ArrowLeft", 37),
+        .keyboardUpArrow: ("ArrowUp", 38),
+        .keyboardRightArrow: ("ArrowRight", 39),
+        .keyboardDownArrow: ("ArrowDown", 40),
+        .keyboardInsert: ("Insert", 45),
+        .keyboardDeleteForward: ("Delete", 46),
+        .keyboardF1: ("F1", 112),
+        .keyboardF2: ("F2", 113),
+        .keyboardF3: ("F3", 114),
+        .keyboardF4: ("F4", 115),
+        .keyboardF5: ("F5", 116),
+        .keyboardF6: ("F6", 117),
+        .keyboardF7: ("F7", 118),
+        .keyboardF8: ("F8", 119),
+        .keyboardF9: ("F9", 120),
+        .keyboardF10: ("F10", 121),
+        .keyboardF11: ("F11", 122),
+        .keyboardF12: ("F12", 123),
+    ]
+
+    /// The codes of the characters whose code is not the character itself.
+    private static let symbolCodes = ["[": 219, "\\": 220, "]": 221]
+
+    /// Repeats a held key, which the system does for text only.
+    private var keyRepeat: Timer?
+
+    /// The key for the page, or nil where it types text or belongs to the system.
+    private static func pageKey(for key: UIKey) -> [String: Any]? {
+        guard !key.modifierFlags.contains(.command) else { return nil }
+        let control = key.modifierFlags.contains(.control)
+        var pageKey = keys[key.keyCode]
+        // Ctrl makes a control code of the character, wherever the layout has it.
+        if pageKey == nil, control, let character = key.charactersIgnoringModifiers.first {
+            let code = character.uppercased().unicodeScalars.first.map { Int($0.value) } ?? 0
+            pageKey = (String(character), symbolCodes[String(character)] ?? code)
         }
-        return keys
-    }()
-
-    /// What Ctrl turns into a control code.
-    private static let controlKeys: [String: (name: String, code: Int)] = {
-        var keys: [String: (name: String, code: Int)] = [
-            " ": (" ", 32), "[": ("[", 219), "\\": ("\\", 220), "]": ("]", 221),
+        guard let pageKey else { return nil }
+        return [
+            "key": pageKey.name,
+            "keyCode": pageKey.code,
+            "shiftKey": key.modifierFlags.contains(.shift),
+            "ctrlKey": control,
+            "altKey": key.modifierFlags.contains(.alternate),
         ]
-        for code in UInt8(ascii: "a")...UInt8(ascii: "z") {
-            let letter = String(UnicodeScalar(code))
-            keys[letter] = (letter, Int(code) - 32)
+    }
+
+    override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
+        // Composing needs these keys itself, to pick a suggestion for example.
+        guard markedTextRange == nil else { return super.pressesBegan(presses, with: event) }
+        let others = presses.filter { press in
+            guard let key = press.key.flatMap(Self.pageKey) else { return true }
+            onKey(key)
+            keyRepeat?.invalidate()
+            let timer = Timer(fire: Date() + 0.4, interval: 0.05, repeats: true) { [weak self] _ in self?.onKey(key) }
+            RunLoop.main.add(timer, forMode: .common)
+            keyRepeat = timer
+            return false
         }
-        return keys
-    }()
+        if !others.isEmpty { super.pressesBegan(others, with: event) }
+    }
 
-    private static let commands: [UIKeyCommand] = {
-        let modifiers: [UIKeyModifierFlags] = [[], .shift, .control, .alternate]
-        let commands = keys.keys.flatMap { input in
-            modifiers.map { UIKeyCommand(input: input, modifierFlags: $0, action: #selector(press)) }
-        } + controlKeys.keys.map { UIKeyCommand(input: $0, modifierFlags: .control, action: #selector(press)) }
-        commands.forEach { $0.wantsPriorityOverSystemBehavior = true }
-        return commands
-    }()
+    override func pressesEnded(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
+        keyRepeat?.invalidate()
+        super.pressesEnded(presses, with: event)
+    }
 
-    /// Composing needs these keys itself, to pick a suggestion for example.
-    override var keyCommands: [UIKeyCommand]? { markedTextRange == nil ? Self.commands : nil }
-
-    @objc private func press(_ command: UIKeyCommand) {
-        guard let input = command.input, let key = Self.keys[input] ?? Self.controlKeys[input] else { return }
-        onKey([
-            "key": key.name,
-            "keyCode": key.code,
-            "shiftKey": command.modifierFlags.contains(.shift),
-            "ctrlKey": command.modifierFlags.contains(.control),
-            "altKey": command.modifierFlags.contains(.alternate),
-        ])
+    override func pressesCancelled(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
+        keyRepeat?.invalidate()
+        super.pressesCancelled(presses, with: event)
     }
 }
 
