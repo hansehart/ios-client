@@ -23,7 +23,7 @@ final class SSHTerminalUITests: XCTestCase {
         launch(showing: rows(80))
 
         word(in: "row 70").press(forDuration: 1)
-        copyFromTheMenu()
+        copyFromTheMenu(of: word(in: "row 70"))
 
         XCTAssertEqual(copied(), "alpha70")
     }
@@ -41,7 +41,7 @@ final class SSHTerminalUITests: XCTestCase {
         launch(showing: mouseMode + rows(20))
 
         word(in: "row 10").press(forDuration: 1)
-        copyFromTheMenu()
+        copyFromTheMenu(of: word(in: "row 10"))
 
         XCTAssertEqual(copied(), "alpha10")
         XCTAssertEqual(app.staticTexts["input"].label, "")
@@ -51,9 +51,7 @@ final class SSHTerminalUITests: XCTestCase {
         launch(showing: rows(80))
 
         row("row 70").tap(withNumberOfTaps: 3, numberOfTouches: 1)
-        // The menu of the selection only opens where there is one.
-        word(in: "row 70").tap()
-        copyFromTheMenu()
+        copyFromTheMenu(of: word(in: "row 70"))
 
         XCTAssertEqual(copied(), "row 70 alpha70 end")
     }
@@ -73,7 +71,7 @@ final class SSHTerminalUITests: XCTestCase {
 
         word(in: "row 70").press(forDuration: 1)
         app.buttons["More output"].tap()
-        copyFromTheMenu()
+        app.buttons["Copy key"].tap()
         XCTAssertEqual(copied(), "alpha70")
         XCTAssertFalse(app.webViews.staticTexts["row more"].exists)
 
@@ -157,8 +155,13 @@ final class SSHTerminalUITests: XCTestCase {
         row(start).coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0.5)).withOffset(CGVector(dx: 75, dy: 0))
     }
 
-    private func copyFromTheMenu() {
+    /// The system does not always open the menu with the selection, but it does
+    /// for a tap on it.
+    private func copyFromTheMenu(of selection: XCUICoordinate) {
         let copy = app.menuItems["Copy"]
+        if !copy.waitForExistence(timeout: 5) {
+            selection.tap()
+        }
         XCTAssertTrue(copy.waitForExistence(timeout: 30))
         copy.tap()
     }
