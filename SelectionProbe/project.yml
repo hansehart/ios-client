@@ -1,0 +1,37 @@
+name: SelectionProbe
+options:
+  bundleIdPrefix: probe.selection
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  ProbeHost:
+    type: application
+    platform: iOS
+    sources:
+      - Host
+      - path: ../NetBird/Resources/Terminal
+        type: folder
+        buildPhase: resources
+    settings:
+      GENERATE_INFOPLIST_FILE: YES
+      INFOPLIST_KEY_UILaunchScreen_Generation: YES
+      SWIFT_VERSION: "5.0"
+      CODE_SIGNING_ALLOWED: NO
+  ProbeUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: ProbeHost
+    settings:
+      GENERATE_INFOPLIST_FILE: YES
+      SWIFT_VERSION: "5.0"
+      CODE_SIGNING_ALLOWED: NO
+schemes:
+  ProbeHost:
+    build:
+      targets:
+        ProbeHost: all
+        ProbeUITests: [test]
+    test:
+      targets: [ProbeUITests]

@@ -1,0 +1,71 @@
+name: Selection probe
+
+# Tries the system's text selection on the terminal page in a simulator and
+# leaves what it found on the branch probe/ssh-selection-results.
+
+on:
+  push:
+    branches: [probe/ssh-selection]
+
+concurrency:
+  group: selection-probe
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    name: Press, drag and copy
+    runs-on: macos-15-intel
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate the project
+        run: |
+          brew install xcodegen
+          cd SelectionProbe && xcodegen generate
+
+      - name: Pick a simulator
+        run: |
+          sudo xcode-select -s /Applications/Xcode_26.1.1.app || xcode-select -p
+          xcrun simctl list runtimes
+          DEVICE=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          found = [(r, d) for r, ds in json.load(sys.stdin)['devices'].items() if 'iOS' in r for d in ds if d['name'].startswith('iPhone')]
+          runtime, device = sorted(found, key=lambda f: ([int(n) for n in f[0].split('iOS-')[1].split('-')], f[1]['name'] == 'iPhone 16'))[-1]
+          print(device['udid'], device['name'], runtime, file=sys.stderr)
+          print(device['udid'])")
+          echo "DEVICE=$DEVICE" >> "$GITHUB_ENV"
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
+          xcrun simctl boot "$DEVICE"
+          xcrun simctl bootstatus "$DEVICE" -b | tail -1
+
+      - name: Run the probe
+        run: |
+          mkdir -p /tmp/probe/frames
+          xcrun simctl list runtimes > /tmp/probe/runtimes.txt
+          set -o pipefail
+          xcodebuild build-for-testing -project SelectionProbe/SelectionProbe.xcodeproj -scheme ProbeHost \
+            -destination "id=$DEVICE" -derivedDataPath /tmp/derived CODE_SIGNING_ALLOWED=NO > /tmp/probe/build.log 2>&1
+          (while true; do xcrun simctl io "$DEVICE" screenshot --type=jpeg "/tmp/probe/frames/$(python3 -c 'import time; print(int(time.time() * 1000))').jpg" > /dev/null 2>&1; done) &
+          CAPTURE=$!
+          xcodebuild test-without-building -project SelectionProbe/SelectionProbe.xcodeproj -scheme ProbeHost \
+            -destination "id=$DEVICE" -derivedDataPath /tmp/derived > /tmp/probe/test.log 2>&1 || true
+          kill $CAPTURE
+
+      - name: Leave the findings on a branch
+        if: always()
+        run: |
+          cd /tmp/probe
+          grep -E "error:|warning: unre|\*\* " build.log > build-errors.txt || true
+          grep -E "Test Case|error:|\*\* |Executed" test.log > test-summary.txt || true
+          tail -60 build.log > build-tail.txt; tail -60 test.log > test-tail.txt || true
+          rm -f build.log test.log
+          sips -Z 700 frames/*.jpg > /dev/null 2>&1 || true
+          git init -q -b results
+          git add .
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Findings of run $GITHUB_RUN_ID"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "${{ github.token }}" | base64)" \
+            push -q "https://github.com/$GITHUB_REPOSITORY" "results:probe/ssh-selection-results-$GITHUB_RUN_NUMBER"
