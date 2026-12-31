@@ -80,6 +80,8 @@ final class SSHSession: NSObject, NetBirdSDKSSHTerminalListenerProtocol {
     private let lock = NSLock()
     private let dataAvailable = DispatchSemaphore(value: 0)
     private let connectQueue: DispatchQueue
+    /// Runs the session's keystrokes and resizes in the order they were sent.
+    let inputQueue = DispatchQueue(label: "io.netbird.ssh.session.input")
 
     let host: String
     let port: Int
@@ -366,6 +368,19 @@ final class SSHSession: NSObject, NetBirdSDKSSHTerminalListenerProtocol {
 final class SSHSessionManager {
     private let lock = NSLock()
     private var sessions: [String: SSHSession] = [:]
+    private let queue = DispatchQueue(label: "io.netbird.app.ssh", attributes: .concurrent)
+
+    /// Runs a command's work off the caller's thread. Commands run concurrently,
+    /// as a poll parks its thread until output arrives, except for a session's
+    /// input, which has to reach the shell in the order it was sent.
+    func dispatch(_ command: SSHCommand, work: @escaping () -> Void) {
+        switch command.kind {
+        case .write, .resize:
+            (session(for: command.sessionID)?.inputQueue ?? queue).async(execute: work)
+        default:
+            queue.async(execute: work)
+        }
+    }
 
     /// Creates the session and starts dialling. Returns immediately: progress
     /// is reported through `poll`, exactly as on Android, so the app can show a

@@ -316,7 +316,7 @@ final class SSHTerminalController: ObservableObject, SSHSessionListener {
     nonisolated func sshSessionDidReplayScrollback(_ data: Data) {
         Task { @MainActor in
             self.clearTerminal()
-            self.write(data)
+            self.replay(data)
         }
     }
 
@@ -380,6 +380,10 @@ final class SSHTerminalController: ObservableObject, SSHSessionListener {
 
     private func write(_ data: Data) {
         evaluate("window.writeFromHost('\(data.base64EncodedString())');")
+    }
+
+    private func replay(_ data: Data) {
+        evaluate("window.replayFromHost('\(data.base64EncodedString())');")
     }
 
     private func clearTerminal() {
