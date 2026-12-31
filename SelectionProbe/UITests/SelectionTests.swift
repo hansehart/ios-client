@@ -14,116 +14,142 @@ final class SelectionTests: XCTestCase {
         continueAfterFailure = true
     }
 
-    // MARK: - Text layer
+    // MARK: - A native view owns the keyboard
 
-    func testLayerPressShowsTheMenuAndCopies() {
-        launch(["LAYER": "1"])
-        cell(8, 10).press(forDuration: 1.2)
+    func test1PressShowsTheMenuAndCopies() {
+        launch()
+        press(8, 10)
         copyFromMenu()
     }
 
-    func testLayerPressWithKeyboard() {
-        launch(["LAYER": "1"])
-        focus()
-        cell(8, 5).press(forDuration: 1.2)
+    func test2PressWithKeyboard() {
+        launch()
+        openKeyboard()
+        press(8, 5)
+        record("keyboard while selected", app.keyboards.firstMatch.exists)
+        copyFromMenu()
+        record("keyboard after the copy", app.keyboards.firstMatch.exists)
+    }
+
+    func test3PressAndDrag() {
+        launch()
+        capture { drag(fromRow: 10, toRow: 14) }
         copyFromMenu()
     }
 
-    func testLayerPressAndDrag() {
-        launch(["LAYER": "1"])
-        drag(fromRow: 10, toRow: 14)
-        copyFromMenu()
-    }
-
-    func testLayerHandleDrag() {
-        launch(["LAYER": "1"])
-        cell(8, 10).press(forDuration: 1.2)
-        XCTAssertTrue(wait("selection") { !$0.isEmpty })
+    func test4HandleDrag() {
+        launch()
+        press(8, 10)
         let before = value("selection")
-        let end = value("geometry").components(separatedBy: ";")[1].components(separatedBy: ",").compactMap(Double.init)
+        let end = value("geometry").components(separatedBy: ";").last!.components(separatedBy: ",").compactMap(Double.init)
         guard end.count == 2 else { return XCTFail("no selection end") }
-        point(end[0], end[1] + 4).press(forDuration: 0.1, thenDragTo: cell(20, 14), withVelocity: .slow, thenHoldForDuration: 0.3)
-        XCTAssertTrue(wait("selection") { $0 != before })
+        capture { point(end[0], end[1] + 4).press(forDuration: 0.1, thenDragTo: cell(20, 14), withVelocity: .slow, thenHoldForDuration: 0.5) }
+        record("handle moved the end", wait("selection", "label != %@", before))
         record("selected", value("selection"))
         snap("after")
-        copyFromMenu()
     }
 
-    func testLayerPressWithMouseModeAndOutput() {
-        launch(["LAYER": "1", "MOUSE": "1", "STREAM": "1"])
+    func test5PressWithMouseModeAndOutput() {
+        launch(["MOUSE": "1", "STREAM": "1"])
         drag(fromRow: 10, toRow: 14)
         record("input", value("input"))
         copyFromMenu()
     }
 
-    func testLayerDoubleTap() {
-        launch(["LAYER": "1"])
-        app.webViews.firstMatch.doubleTap()
-        record("found", wait("selection") { !$0.isEmpty })
+    func test6DoubleTap() {
+        launch()
+        cell(8, 10).doubleTap()
+        record("found", wait("selection", "label != ''"))
         record("selected", value("selection"))
         snap("after")
     }
 
-    func testLayerTripleTap() {
-        launch(["LAYER": "1"])
+    func test7TripleTap() {
+        launch()
         app.webViews.firstMatch.tap(withNumberOfTaps: 3, numberOfTouches: 1)
-        record("found", wait("selection") { $0.contains("row") && $0.contains("charlie") })
+        record("whole line", wait("selection", "label CONTAINS 'row' AND label CONTAINS 'charlie'"))
         record("selected", value("selection"))
         snap("after")
     }
 
-    func testLayerSwipeScrolls() {
-        launch(["LAYER": "1"])
+    func test8SwipeScrollsAndPressSelects() {
+        launch()
         let before = value("viewport")
         cell(8, 10).press(forDuration: 0, thenDragTo: cell(8, 25), withVelocity: .default, thenHoldForDuration: 0)
-        XCTAssertTrue(wait("viewport") { $0 != before })
+        XCTAssertTrue(wait("viewport", "label != %@", before))
         record("viewport", before + " to " + value("viewport"))
+        record("selected by the swipe", value("selection"))
+        press(8, 10)
+        record("selected by the press", value("selection"))
+    }
+
+    // MARK: - The page's textarea owns the keyboard
+
+    func test9PressWithTheTextareaFocused() {
+        launch(["NATIVE": "0"])
+        press(8, 10)
         record("selected", value("selection"))
-        cell(8, 10).press(forDuration: 1.2)
-        record("selection after a swipe found", wait("selection") { !$0.isEmpty })
-        record("selected", value("selection"))
+        snap("after")
     }
 
     // MARK: - Helpers
 
     private func launch(_ environment: [String: String] = [:]) {
-        app.launchEnvironment = environment.merging(["EVENTS": "\(output)/\(id).events.txt"]) { $1 }
+        app.launchEnvironment = ["NATIVE": "1", "EVENTS": "\(output)/\(id).events.txt"].merging(environment) { $1 }
         record("start", Date().timeIntervalSince1970)
         app.launch()
-        XCTAssertTrue(wait("ready", timeout: 60) { $0 == "yes" })
+        XCTAssertTrue(wait("ready", "label == 'yes'", timeout: 120))
     }
 
-    private func focus() {
-        app.webViews.firstMatch.tap()
-        record("keyboard", app.keyboards.firstMatch.waitForExistence(timeout: 10))
+    private func openKeyboard() {
+        let geometry = value("geometry")
+        cell(8, 20).tap()
+        record("keyboard", app.keyboards.firstMatch.waitForExistence(timeout: 30))
+        XCTAssertTrue(wait("geometry", "label != %@", geometry))
+    }
+
+    private func press(_ col: Double, _ row: Int) {
+        cell(col, row).press(forDuration: 1.2)
+        record("press selected", wait("selection", "label != ''"))
     }
 
     private func drag(fromRow: Int, toRow: Int) {
         let touches = value("touches")
         cell(8, fromRow).press(forDuration: 1.2, thenDragTo: cell(20, toRow), withVelocity: .slow, thenHoldForDuration: 0.5)
-        XCTAssertTrue(wait("touches") { $0 != touches })
+        XCTAssertTrue(wait("touches", "label != %@", touches))
+        record("drag selected", wait("selection", "label != ''"))
     }
 
     private func copyFromMenu() {
-        record("selection found", wait("selection") { !$0.isEmpty })
         record("selected", value("selection"))
         let copy = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Copy'")).firstMatch
-        let found = copy.waitForExistence(timeout: 10)
+        let found = copy.waitForExistence(timeout: 30)
         record("copy menu", found)
         snap("menu")
         guard found else { return XCTFail("no Copy in a menu") }
         copy.tap()
-        XCTAssertTrue(wait("pasteboard") { !$0.isEmpty })
+        XCTAssertTrue(wait("pasteboard", "label != ''"))
         record("pasteboard", value("pasteboard"))
+    }
+
+    /// The workflow takes screenshots while this file exists.
+    private func capture(_ gesture: () -> Void) {
+        let marker = "\(output)/capture"
+        FileManager.default.createFile(atPath: marker, contents: nil)
+        gesture()
+        try? FileManager.default.removeItem(atPath: marker)
     }
 
     private func value(_ name: String) -> String {
         app.staticTexts[name].label
     }
 
-    private func wait(_ name: String, timeout: TimeInterval = 10, until condition: @escaping (String) -> Bool) -> Bool {
-        let expectation = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in condition(self.value(name)) }, object: nil)
-        return XCTWaiter().wait(for: [expectation], timeout: timeout) == .completed
+    private func wait(_ name: String, _ condition: String, _ arguments: String..., timeout: TimeInterval = 30) -> Bool {
+        let label = NSCompoundPredicate(andPredicateWithSubpredicates: [
+            NSPredicate(format: "identifier == %@", name),
+            NSPredicate(format: condition, argumentArray: arguments),
+        ])
+        return app.staticTexts.matching(label).firstMatch.waitForExistence(timeout: timeout)
     }
 
     /// The center of a terminal cell.

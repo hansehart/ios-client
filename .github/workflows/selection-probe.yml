@@ -24,8 +24,9 @@ jobs:
 
       - name: Generate the project
         run: |
-          brew install xcodegen
-          cd SelectionProbe && xcodegen generate
+          curl -fsSL -o "$RUNNER_TEMP/xcodegen.zip" https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"
+          cd SelectionProbe && "$RUNNER_TEMP/xcodegen/bin/xcodegen" generate
 
       - name: Pick a simulator
         run: |
@@ -49,7 +50,7 @@ jobs:
           set -o pipefail
           xcodebuild build-for-testing -project SelectionProbe/SelectionProbe.xcodeproj -scheme ProbeHost \
             -destination "id=$DEVICE" -derivedDataPath /tmp/derived CODE_SIGNING_ALLOWED=NO > /tmp/probe/build.log 2>&1
-          (while true; do xcrun simctl io "$DEVICE" screenshot --type=jpeg "/tmp/probe/frames/$(python3 -c 'import time; print(int(time.time() * 1000))').jpg" > /dev/null 2>&1; done) &
+          (while true; do if [ ! -e /tmp/probe/capture ]; then sleep 0.2; continue; fi; xcrun simctl io "$DEVICE" screenshot --type=jpeg "/tmp/probe/frames/$(python3 -c 'import time; print(int(time.time() * 1000))').jpg" > /dev/null 2>&1; done) &
           CAPTURE=$!
           xcodebuild test-without-building -project SelectionProbe/SelectionProbe.xcodeproj -scheme ProbeHost \
             -destination "id=$DEVICE" -derivedDataPath /tmp/derived > /tmp/probe/test.log 2>&1 || true
@@ -62,7 +63,7 @@ jobs:
           grep -E "error:|warning: unre|\*\* " build.log > build-errors.txt || true
           grep -E "Test Case|error:|\*\* |Executed" test.log > test-summary.txt || true
           tail -60 build.log > build-tail.txt; tail -60 test.log > test-tail.txt || true
-          rm -f build.log test.log
+          rm -f build.log test.log capture
           sips -Z 700 frames/*.jpg > /dev/null 2>&1 || true
           git init -q -b results
           git add .

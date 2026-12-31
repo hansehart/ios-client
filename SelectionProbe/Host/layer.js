@@ -19,6 +19,18 @@
     return selection.rangeCount > 0 && !selection.isCollapsed && layer.contains(selection.anchorNode);
   }
 
+  // The layer keeps the mouse events of a tap: xterm would focus its textarea.
+  ['mousedown', 'mouseup', 'click', 'dblclick'].forEach(function (type) {
+    layer.addEventListener(type, function (e) { e.stopPropagation(); });
+  });
+  // A native view owns the keyboard, so nothing on the page may take the focus.
+  if (window.probeNativeInput) {
+    term.textarea.disabled = true;
+    layer.addEventListener('click', function () {
+      if (!selecting()) window.webkit.messageHandlers.probe.postMessage({ tap: true });
+    });
+  }
+
   var stale = false;
   function refresh() {
     if (selecting()) { stale = true; return; }

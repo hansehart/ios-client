@@ -1,6 +1,7 @@
 //
 //  Hosts the terminal page in a web view set up like the app's, for UI tests.
-//  Launch environment: LAYER, MOUSE, STREAM (1 to turn on), EVENTS (log file).
+//  Launch environment: NATIVE (a native view owns the keyboard), MOUSE, STREAM
+//  (1 to turn on), EVENTS (log file).
 //
 
 import UIKit
@@ -19,9 +20,19 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 }
 
+/// Owns the keyboard in place of the page's textarea.
+final class KeyboardView: UIView, UIKeyInput {
+    var onText: (String) -> Void = { _ in }
+    override var canBecomeFirstResponder: Bool { true }
+    var hasText: Bool { true }
+    func insertText(_ text: String) { onText(text) }
+    func deleteBackward() { onText("\u{7f}") }
+}
+
 final class ProbeController: UIViewController, WKScriptMessageHandler {
     private let environment = ProcessInfo.processInfo.environment
     private var webView: WKWebView!
+    private let keyboardView = KeyboardView()
     private var labels: [String: UILabel] = [:]
     private var input = ""
 
@@ -34,7 +45,11 @@ final class ProbeController: UIViewController, WKScriptMessageHandler {
         for name in ["terminalReady", "terminalInput", "terminalResize", "probe"] {
             configuration.userContentController.add(self, name: name)
         }
-        for name in ["events"] + (environment["LAYER"] == "1" ? ["layer"] : []) {
+        if environment["NATIVE"] == "1" {
+            configuration.userContentController.addUserScript(
+                WKUserScript(source: "window.probeNativeInput = true", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
+        for name in ["events", "layer"] {
             let source = try! String(contentsOf: Bundle.main.url(forResource: name, withExtension: "js")!)
             configuration.userContentController.addUserScript(
                 WKUserScript(source: source, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
@@ -69,6 +84,8 @@ final class ProbeController: UIViewController, WKScriptMessageHandler {
         stack.axis = .vertical
         stack.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(stack)
+        view.addSubview(keyboardView)
+        keyboardView.onText = { [weak self] in self?.typed($0) }
         NSLayoutConstraint.activate([
             bar.heightAnchor.constraint(equalToConstant: 30),
             stack.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
@@ -122,6 +139,13 @@ final class ProbeController: UIViewController, WKScriptMessageHandler {
         }
     }
 
+    private func typed(_ data: String) {
+        let text = data.replacingOccurrences(of: "\u{1b}", with: "ESC")
+        input += text + " "
+        show("input", input)
+        log("input " + text)
+    }
+
     private func fill() {
         var text = environment["MOUSE"] == "1" ? "\u{1b}[?1049h\u{1b}[H\u{1b}[?1000h\u{1b}[?1003h\u{1b}[?1006h" : ""
         text += (0..<80).map { String(format: "row%02d alpha%02d bravo%02d charlie%02d", $0, $0, $0, $0) }.joined(separator: "\r\n")
@@ -144,13 +168,12 @@ final class ProbeController: UIViewController, WKScriptMessageHandler {
         case "terminalReady":
             fill()
         case "terminalInput":
-            input += (body["data"] as? String ?? "").replacingOccurrences(of: "\u{1b}", with: "ESC") + " "
-            show("input", input)
-            log("input " + (body["data"] as? String ?? "").replacingOccurrences(of: "\u{1b}", with: "ESC"))
+            typed(body["data"] as? String ?? "")
         case "terminalResize":
             log("resize \(body)")
         default:
-            if let text = body["log"] as? String { log(text) }
+            if let text = body["log"] as? String { log(text + (text.hasPrefix("selection") ? " keyboard view first responder \(keyboardView.isFirstResponder)" : "")) }
+            if body["tap"] != nil { keyboardView.becomeFirstResponder() }
             for name in ["ready", "geometry", "selection", "viewport", "touches"] {
                 if let text = body[name] as? String { show(name, text) }
             }
