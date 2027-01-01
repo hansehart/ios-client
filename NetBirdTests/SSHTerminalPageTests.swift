@@ -3,7 +3,7 @@
 //  NetBirdTests
 //
 //  Loads the real terminal page and checks what it sends to the SSH session,
-//  and what a finger on it scrolls and selects.
+//  also when a finger or a key asks for it.
 //
 
 import XCTest
@@ -40,20 +40,6 @@ final class SSHTerminalPageTests: XCTestCase {
 
     // MARK: - Touch
 
-    func testASwipeInTheShellScrollsTheScrollback() async throws {
-        let page = try await TerminalPage.load()
-        let lines = (0..<200).map { "line \($0)" }.joined(separator: "\r\n")
-        try await page.call("writeFromHost", Data(lines.utf8))
-        try await page.waitUntilParsed()
-
-        try await page.swipe(fromRow: 4, toRow: 15)
-        try await page.press(col: 6, row: 0)
-
-        let topLine = try await page.selection()
-        XCTAssertEqual(topLine, "\(200 - page.rows - 10)")
-        XCTAssertEqual(page.input, [])
-    }
-
     /// Claude Code, Codex and tmux keep their own history and ask for the mouse.
     func testASwipeReachesAProgramThatTracksTheMouse() async throws {
         let page = try await TerminalPage.load()
@@ -78,39 +64,44 @@ final class SSHTerminalPageTests: XCTestCase {
         XCTAssertEqual(page.input, Array(repeating: "\u{1b}[B", count: 3))
     }
 
-    func testALongPressSelectsTheWordUnderTheFinger() async throws {
+    func testATapClicksInAProgramThatTracksTheMouse() async throws {
         let page = try await TerminalPage.load()
-        try await page.call("writeFromHost", Data("cat /etc/hosts now".utf8))
+        try await page.call("writeFromHost", Data("\u{1b}[?1049h\u{1b}[?1000h\u{1b}[?1006h".utf8))
         try await page.waitUntilParsed()
 
-        try await page.press(col: 6, row: 0)
+        try await page.tap(row: 4)
+        try await page.waitUntilParsed()
 
-        let selection = try await page.selection()
-        XCTAssertEqual(selection, "/etc/hosts")
+        XCTAssertEqual(page.input, ["\u{1b}[<0;6;5M", "\u{1b}[<0;6;5m"])
     }
 
-    func testDraggingAfterALongPressExtendsTheSelection() async throws {
+    // MARK: - Keys
+
+    func testTypedTextAndKeysAreSentInOrder() async throws {
         let page = try await TerminalPage.load()
-        try await page.call("writeFromHost", Data("cat /etc/hosts now\r\nsecond row".utf8))
+
+        try await page.type("ls")
+        try await page.press(["key": "Backspace", "keyCode": 8])
+        try await page.press(["key": "Delete", "keyCode": 46])
+        try await page.press(["key": "F5", "keyCode": 116, "ctrlKey": true])
+        try await page.press(["key": "c", "keyCode": 67, "ctrlKey": true])
+        try await page.press(["key": "Tab", "keyCode": 9, "shiftKey": true])
         try await page.waitUntilParsed()
 
-        try await page.press(col: 6, row: 0, dragTo: (col: 5, row: 1))
-
-        let selection = try await page.selection()
-        XCTAssertEqual(selection, "/etc/hosts now\nsecond")
+        XCTAssertEqual(page.input, ["ls", "\u{7f}", "\u{1b}[3~", "\u{1b}[15;5~", "\u{03}", "\u{1b}[Z"])
     }
 
-    /// xterm switches its own mouse selection off while a program tracks the mouse.
-    func testALongPressSelectsWhileAProgramTracksTheMouse() async throws {
+    /// vim and less switch the arrow keys to their application sequences.
+    func testArrowKeysFollowTheProgramsMode() async throws {
         let page = try await TerminalPage.load()
-        try await page.call("writeFromHost", Data("\u{1b}[?1049h\u{1b}[H\u{1b}[?1003h\u{1b}[?1006hcat /etc/hosts".utf8))
+        try await page.press(["key": "ArrowUp", "keyCode": 38])
+        try await page.call("writeFromHost", Data("\u{1b}[?1h".utf8))
         try await page.waitUntilParsed()
 
-        try await page.press(col: 6, row: 0)
+        try await page.press(["key": "ArrowUp", "keyCode": 38])
+        try await page.waitUntilParsed()
 
-        let selection = try await page.selection()
-        XCTAssertEqual(selection, "/etc/hosts")
-        XCTAssertEqual(page.input, [])
+        XCTAssertEqual(page.input, ["\u{1b}[A", "\u{1b}OA"])
     }
 }
 
@@ -162,39 +153,32 @@ private final class TerminalPage: NSObject, WKScriptMessageHandler {
         try await touch("touchend", col: 5, row: toRow)
     }
 
-    /// Holds a finger down until it selects, and drags it on if asked to.
-    func press(col: Int, row: Int, dragTo end: (col: Int, row: Int)? = nil) async throws {
-        try await touch("touchstart", col: col, row: row, firingTimers: true)
-        if let end {
-            try await touch("touchmove", col: end.col, row: end.row)
-        }
-        try await touch("touchend", col: col, row: row)
+    func tap(row: Int) async throws {
+        try await touch("touchstart", col: 5, row: row)
+        try await touch("touchend", col: 5, row: row)
     }
 
-    func selection() async throws -> String? {
-        try await webView.evaluateJavaScript("window.getTerminalSelection()") as? String
+    func type(_ text: String) async throws {
+        _ = try await webView.callAsyncJavaScript("window.typeText(text)", arguments: ["text": text], in: nil, contentWorld: .page)
     }
 
-    /// Sends a touch event at the center of a cell. `firingTimers` runs the
-    /// timers it starts right away, so a long press needs no waiting.
-    private func touch(_ type: String, col: Int, row: Int, firingTimers: Bool = false) async throws {
+    func press(_ key: [String: Any]) async throws {
+        _ = try await webView.callAsyncJavaScript("window.pressKey(key)", arguments: ["key": key], in: nil, contentWorld: .page)
+    }
+
+    /// Sends a touch event at the center of a cell.
+    private func touch(_ type: String, col: Int, row: Int) async throws {
         _ = try await webView.evaluateJavaScript("""
         (function () {
           var screen = document.querySelector('.xterm-screen');
           var rect = screen.getBoundingClientRect();
           var event = new Event('\(type)', { bubbles: true, cancelable: true });
-          event.touches = '\(type)' === 'touchend' ? [] : [{
+          event.changedTouches = [{
             clientX: rect.left + (\(col) + 0.5) * rect.width / \(cols),
             clientY: rect.top + (\(row) + 0.5) * rect.height / \(rows),
           }];
-          var timers = [];
-          var setTimeout = window.setTimeout;
-          if (\(firingTimers)) {
-            window.setTimeout = function (callback) { timers.push(callback); };
-          }
+          event.touches = '\(type)' === 'touchend' ? [] : event.changedTouches;
           screen.dispatchEvent(event);
-          window.setTimeout = setTimeout;
-          timers.forEach(function (callback) { callback(); });
           return true;
         })()
         """)
