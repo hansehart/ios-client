@@ -278,7 +278,7 @@ var TERMINAL_THEME = {
   // xterm 6 replaced the natively scrollable viewport with a wheel-driven
   // scrollable element, and this build never wires up its touch gesture
   // support, so on a phone the scrollback is unreachable. Map a vertical drag
-  // to scrollLines instead. The slop keeps a plain tap focusing the terminal,
+  // to scroll() instead. The slop keeps a plain tap focusing the terminal,
   // and preventDefault (only once a drag became a scroll) stops the browser
   // from replaying the drag as synthetic mouse events, which would select
   // text instead.
@@ -300,6 +300,27 @@ var TERMINAL_THEME = {
         if (h > 0) return h;
       }
       return 16;
+    }
+
+    // A program that tracks the mouse or runs on the alternate screen keeps
+    // its own history, which scrollLines cannot reach. It gets one wheel step
+    // per line instead, and xterm encodes that as the program asked for it: a
+    // mouse report, or a cursor key.
+    function scroll(lines, touch) {
+      if (term.buffer.active.type === 'normal' && term.modes.mouseTrackingMode === 'none') {
+        term.scrollLines(lines);
+        return;
+      }
+      for (var i = 0; i < Math.abs(lines); i++) {
+        container.querySelector('.xterm-screen').dispatchEvent(new WheelEvent('wheel', {
+          deltaY: lines < 0 ? -1 : 1,
+          deltaMode: WheelEvent.DOM_DELTA_LINE,
+          clientX: touch.clientX,
+          clientY: touch.clientY,
+          bubbles: true,
+          cancelable: true,
+        }));
+      }
     }
 
     // xterm builds its selection from mouse events only, and on a touchscreen
@@ -597,7 +618,7 @@ var TERMINAL_THEME = {
       var lines = carry < 0 ? Math.ceil(carry / cell) : Math.floor(carry / cell);
       if (lines !== 0) {
         carry -= lines * cell;
-        term.scrollLines(lines);
+        scroll(lines, touch);
       }
       e.preventDefault();
     }, { passive: false });
