@@ -181,6 +181,47 @@ private final class SSHTerminalKeyboard: UITextView, UITextViewDelegate {
         if let text = UIPasteboard.general.string { onPaste(text) }
     }
 
+    // MARK: Cursor
+
+    /// Where the held space bar last moved the cursor to.
+    private var cursorPoint = CGPoint.zero
+
+    override func beginFloatingCursor(at point: CGPoint) { cursorPoint = point; probe("begin \(point) bounds \(bounds)") }
+
+    private var probed = ""
+    private func probe(_ line: String) { probed += line + "\n"; UIPasteboard.general.string = probed }
+    override func caretRect(for position: UITextPosition) -> CGRect {
+        switch ProcessInfo.processInfo.environment["CARET"] {
+        case "middle": return CGRect(x: bounds.midX, y: 0, width: 2, height: bounds.height)
+        case "tall": return CGRect(x: bounds.midX, y: -500, width: 2, height: 1000)
+        case "bounds": return bounds
+        default: return super.caretRect(for: position)
+        }
+    }
+
+    /// Sends an arrow key for each cell. A step drops what the finger drifted
+    /// on the other axis, or moving along a command would recall an older one.
+    override func updateFloatingCursor(at point: CGPoint) {
+        probe("\(point.x),\(point.y)")
+        let cell = " ".size(withAttributes: [.font: font as Any])
+        let cols = Int((point.x - cursorPoint.x) / cell.width)
+        let rows = Int((point.y - cursorPoint.y) / cell.height)
+        if cols != 0, abs(cols) >= abs(rows) {
+            cursorPoint = CGPoint(x: cursorPoint.x + CGFloat(cols) * cell.width, y: point.y)
+            press(cols < 0 ? .keyboardLeftArrow : .keyboardRightArrow, times: abs(cols))
+        } else if rows != 0 {
+            cursorPoint = CGPoint(x: point.x, y: cursorPoint.y + CGFloat(rows) * cell.height)
+            press(rows < 0 ? .keyboardUpArrow : .keyboardDownArrow, times: abs(rows))
+        }
+    }
+
+    override func endFloatingCursor() { probe("end") }
+
+    private func press(_ usage: UIKeyboardHIDUsage, times: Int) {
+        guard let key = Self.keys[usage] else { return }
+        for _ in 0..<times { onKey(["key": key.name, "keyCode": key.code]) }
+    }
+
     // MARK: Hardware keyboard
 
     /// The keys that type no text, with the names and codes a page knows them by.

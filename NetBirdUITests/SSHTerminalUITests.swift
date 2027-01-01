@@ -165,6 +165,26 @@ final class SSHTerminalUITests: XCTestCase {
                        #""\u{1B}[1;6C\u{1B}[Z\u{03}""#)
     }
 
+    func testProbeNone() { probe("") }
+    func testProbeMiddle() { probe("middle") }
+    func testProbeTall() { probe("tall") }
+    func testProbeBounds() { probe("bounds") }
+
+    private func probe(_ caret: String) {
+        app.launchEnvironment["CARET"] = caret
+        launch(showing: rows(80))
+        row("row 75").tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 30))
+        print("PROBE keys", app.keyboards.keys.allElementsBoundByIndex.map(\.identifier))
+        let space = app.keyboards.keys["space"].coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        for (name, x, y) in [("left", -80.0, 0.0), ("right", 80, 0), ("up", 0, -80), ("down", 0, 40)] {
+            space.press(forDuration: 1.5, thenDragTo: space.withOffset(CGVector(dx: x, dy: y)), withVelocity: 60, thenHoldForDuration: 0.5)
+            print("PROBE", caret, name, app.staticTexts["input"].label)
+            print("PROBE", caret, name, app.staticTexts["copied"].label.replacingOccurrences(of: "\n", with: " | "))
+        }
+        add(XCTAttachment(screenshot: app.screenshot()))
+    }
+
     // MARK: - Helpers
 
     private func rows(_ count: Int) -> String {
