@@ -1,0 +1,515 @@
+    t =      nans Interface orientation changed to Portrait
+Test Case '-[NetBirdUITests.SSHTerminalUITests testProbeBounds]' started.
+    t =     0.00s Start Test at 2027-01-01 10:35:03.614
+    t =     2.48s Set Up
+    t =     2.48s Open io.netbird.app.sshterminalhost
+    t =     2.48s     Launch io.netbird.app.sshterminalhost
+    t =    43.20s         Setting up automation session
+    t =    53.48s         Wait for io.netbird.app.sshterminalhost to idle
+    t =    62.06s Waiting 120.0s for StaticText (First Match) to exist
+    t =    63.11s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    63.12s         Checking existence of `StaticText (First Match)`
+    t =    63.74s         Capturing element debug description
+    t =    64.13s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    64.22s         Checking existence of `StaticText (First Match)`
+    t =    65.87s         Capturing element debug description
+    t =    66.07s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    66.07s         Checking existence of `StaticText (First Match)`
+    t =    66.79s         Capturing element debug description
+    t =    67.09s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    67.09s         Checking existence of `StaticText (First Match)`
+    t =    67.72s         Capturing element debug description
+    t =    68.09s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    68.09s         Checking existence of `StaticText (First Match)`
+    t =    68.64s         Capturing element debug description
+    t =    69.12s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    69.15s         Checking existence of `StaticText (First Match)`
+    t =    72.93s         Capturing element debug description
+    t =    74.18s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    74.22s         Checking existence of `StaticText (First Match)`
+    t =    76.20s         Capturing element debug description
+    t =    77.11s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    77.11s         Checking existence of `StaticText (First Match)`
+    t =    86.52s         Capturing element debug description
+    t =    87.11s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    87.11s         Checking existence of `StaticText (First Match)`
+    t =    88.22s Tap StaticText (First Match)
+    t =    88.22s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    88.23s     Find the StaticText (First Match)
+    t =    88.77s     Check for interrupting elements affecting "row 75 alpha75 end" StaticText
+    t =    89.05s     Synthesize event
+    t =    89.56s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    89.57s Waiting 30.0s for Keyboard (First Match) to exist
+    t =    90.60s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =    90.60s         Checking existence of `Keyboard (First Match)`
+    t =    92.08s Get all elements bound by index for: Descendants matching type Key
+    t =    96.20s Find the Key (Element at index 0)
+    t =    97.59s Find the Key (Element at index 1)
+    t =    98.02s Find the Key (Element at index 2)
+    t =    98.35s Find the Key (Element at index 3)
+    t =    98.73s Find the Key (Element at index 4)
+    t =    99.43s Find the Key (Element at index 5)
+    t =    99.68s Find the Key (Element at index 6)
+    t =   100.02s Find the Key (Element at index 7)
+    t =   100.29s Find the Key (Element at index 8)
+    t =   100.53s Find the Key (Element at index 9)
+    t =   100.97s Find the Key (Element at index 10)
+    t =   101.54s Find the Key (Element at index 11)
+    t =   102.12s Find the Key (Element at index 12)
+    t =   102.50s Find the Key (Element at index 13)
+    t =   102.74s Find the Key (Element at index 14)
+    t =   103.74s Find the Key (Element at index 15)
+    t =   104.06s Find the Key (Element at index 16)
+    t =   104.39s Find the Key (Element at index 17)
+    t =   104.61s Find the Key (Element at index 18)
+    t =   104.98s Find the Key (Element at index 19)
+    t =   106.07s Find the Key (Element at index 20)
+    t =   106.93s Find the Key (Element at index 21)
+    t =   107.65s Find the Key (Element at index 22)
+    t =   108.17s Find the Key (Element at index 23)
+    t =   108.80s Find the Key (Element at index 24)
+    t =   109.17s Find the Key (Element at index 25)
+    t =   109.63s Find the Key (Element at index 26)
+    t =   109.94s Find the Key (Element at index 27)
+    t =   110.31s Find the Key (Element at index 28)
+    t =   110.72s Find the Key (Element at index 29)
+    t =   111.28s Find the Key (Element at index 30)
+    t =   111.59s Find the Key (Element at index 31)
+    t =   111.90s Find the Key (Element at index 32)
+    t =   112.30s Find the Key (Element at index 33)
+    t =   112.66s Find the Key (Element at index 34)
+PROBE keys ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "delete", "more", "space"]
+    t =   113.02s Press "space" Key[0.50, 0.50] for 1.5 seconds, then drag to "space" Key[0.50, 0.50] -> (-80.0, 0.0) with velocity of 60.00 pixels per second, and then hold for 0.5 seconds 
+    t =   113.02s     Wait for io.netbird.app.sshterminalhost to idle
+    t =   113.03s     Find the "space" Key
+    t =   113.55s     Check for interrupting elements affecting "space" Key
+    t =   113.78s     Synthesize event
+    t =   113.78s         Find the "space" Key
+    t =   114.23s         Find the "space" Key
+    t =   114.64s         Find the "space" Key
+    t =   115.01s         Find the "space" Key
+    t =   115.43s         Find the "space" Key
+    t =   119.36s     Wait for io.netbird.app.sshterminalhost to idle
+    t =   119.37s Find the "input" StaticText
+PROBE bounds left 
+    t =   119.64s Find the "copied" StaticText
+PROBE bounds left 
+    t =   119.96s Press "space" Key[0.50, 0.50] for 1.5 seconds, then drag to "space" Key[0.50, 0.50] -> (80.0, 0.0) with velocity of 60.00 pixels per second, and then hold for 0.5 seconds 
+    t =   119.96s     Wait for io.netbird.app.sshterminalhost to idle
+    t =   119.99s     Find the "space" Key
+    t =   120.33s     Check for interrupting elements affecting "space" Key
+    t =   120.52s     Synthesize event
+    t =   120.52s         Find the "space" Key
+    t =   120.89s         Find the "space" Key
+    t =   121.26s         Find the "space" Key
+    t =   121.51s         Find the "space" Key
+    t =   121.77s         Find the "space" Key
+    t =   125.87s     Wait for io.netbird.app.sshterminalhost to idle
+    t =   125.88s Find the "input" StaticText
+PROBE bounds right 
+    t =   126.11s Find the "copied" StaticText
+PROBE bounds right 
+    t =   126.37s Press "space" Key[0.50, 0.50] for 1.5 seconds, then drag to "space" Key[0.50, 0.50] -> (0.0, -80.0) with velocity of 60.00 pixels per second, and then hold for 0.5 seconds 
+    t =   126.37s     Wait for io.netbird.app.sshterminalhost to idle
+    t =   126.38s     Find the "space" Key
+    t =   126.59s     Check for interrupting elements affecting "space" Key
+    t =   127.77s     Synthesize event
+    t =   127.77s         Find the "space" Key
+    t =   128.12s         Find the "space" Key
+    t =   128.52s         Find the "space" Key
+    t =   128.92s         Find the "space" Key
+    t =   129.23s         Find the "space" Key
+    t =   133.09s     Wait for io.netbird.app.sshterminalhost to idle
+    t =   133.11s Find the "input" StaticText
+PROBE bounds up 
+    t =   133.69s Find the "copied" StaticText
+PROBE bounds up 
+    t =   134.07s Press "space" Key[0.50, 0.50] for 1.5 seconds, then drag to "space" Key[0.50, 0.50] -> (0.0, 40.0) with velocity of 60.00 pixels per second, and then hold for 0.5 seconds 
+    t =   134.08s     Wait for io.netbird.app.sshterminalhost to idle
+    t =   134.09s     Find the "space" Key
+    t =   134.44s     Check for interrupting elements affecting "space" Key
+    t =   134.63s     Synthesize event
+    t =   134.63s         Find the "space" Key
+    t =   134.99s         Find the "space" Key
+    t =   135.35s         Find the "space" Key
+    t =   135.70s         Find the "space" Key
+    t =   136.13s         Find the "space" Key
+    t =   139.46s     Wait for io.netbird.app.sshterminalhost to idle
+    t =   139.47s Find the "input" StaticText
+PROBE bounds down 
+    t =   139.72s Find the "copied" StaticText
+PROBE bounds down 
+    t =   140.01s Find the Target Application 'io.netbird.app.sshterminalhost'
+    t =   141.84s Added attachment named 'Screenshot of Target Application 'io.netbird.app.sshterminalhost'.png'
+    t =   141.86s Tear Down
+Test Case '-[NetBirdUITests.SSHTerminalUITests testProbeBounds]' passed (143.388 seconds).
+Test Case '-[NetBirdUITests.SSHTerminalUITests testProbeMiddle]' started.
+    t =     0.00s Start Test at 2027-01-01 10:37:27.003
+    t =     0.04s Set Up
+    t =     0.04s Open io.netbird.app.sshterminalhost
+    t =     0.04s     Launch io.netbird.app.sshterminalhost
+    t =     0.04s         Terminate io.netbird.app.sshterminalhost:39746
+    t =     4.89s         Setting up automation session
+    t =     8.48s         Wait for io.netbird.app.sshterminalhost to idle
+    t =    11.94s Waiting 120.0s for StaticText (First Match) to exist
+    t =    12.97s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    12.97s         Checking existence of `StaticText (First Match)`
+    t =    13.99s Tap StaticText (First Match)
+    t =    13.99s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    13.99s     Find the StaticText (First Match)
+    t =    14.38s     Check for interrupting elements affecting "row 75 alpha75 end" StaticText
+    t =    14.55s     Synthesize event
+    t =    15.01s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    15.02s Waiting 30.0s for Keyboard (First Match) to exist
+    t =    16.05s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =    16.05s         Checking existence of `Keyboard (First Match)`
+    t =    16.26s Get all elements bound by index for: Descendants matching type Key
+    t =    19.68s Find the Key (Element at index 0)
+    t =    19.96s Find the Key (Element at index 1)
+    t =    20.14s Find the Key (Element at index 2)
+    t =    20.27s Find the Key (Element at index 3)
+    t =    20.44s Find the Key (Element at index 4)
+    t =    20.61s Find the Key (Element at index 5)
+    t =    20.73s Find the Key (Element at index 6)
+    t =    20.91s Find the Key (Element at index 7)
+    t =    21.12s Find the Key (Element at index 8)
+    t =    21.24s Find the Key (Element at index 9)
+    t =    21.45s Find the Key (Element at index 10)
+    t =    21.57s Find the Key (Element at index 11)
+    t =    21.72s Find the Key (Element at index 12)
+    t =    21.86s Find the Key (Element at index 13)
+    t =    22.01s Find the Key (Element at index 14)
+    t =    22.24s Find the Key (Element at index 15)
+    t =    22.43s Find the Key (Element at index 16)
+    t =    22.57s Find the Key (Element at index 17)
+    t =    22.72s Find the Key (Element at index 18)
+    t =    22.92s Find the Key (Element at index 19)
+    t =    23.15s Find the Key (Element at index 20)
+    t =    23.44s Find the Key (Element at index 21)
+    t =    23.60s Find the Key (Element at index 22)
+    t =    23.82s Find the Key (Element at index 23)
+    t =    24.00s Find the Key (Element at index 24)
+    t =    24.21s Find the Key (Element at index 25)
+    t =    24.40s Find the Key (Element at index 26)
+    t =    24.63s Find the Key (Element at index 27)
+    t =    24.77s Find the Key (Element at index 28)
+    t =    24.96s Find the Key (Element at index 29)
+    t =    25.18s Find the Key (Element at index 30)
+    t =    25.37s Find the Key (Element at index 31)
+    t =    25.56s Find the Key (Element at index 32)
+    t =    25.71s Find the Key (Element at index 33)
+    t =    25.87s Find the Key (Element at index 34)
+PROBE keys ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "delete", "more", "space"]
+    t =    26.07s Press "space" Key[0.50, 0.50] for 1.5 seconds, then drag to "space" Key[0.50, 0.50] -> (-80.0, 0.0) with velocity of 60.00 pixels per second, and then hold for 0.5 seconds 
+    t =    26.07s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    26.08s     Find the "space" Key
+    t =    26.36s     Check for interrupting elements affecting "space" Key
+    t =    26.54s     Synthesize event
+    t =    26.54s         Find the "space" Key
+    t =    26.77s         Find the "space" Key
+    t =    27.09s         Find the "space" Key
+    t =    27.44s         Find the "space" Key
+    t =    27.70s         Find the "space" Key
+    t =    31.69s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    31.75s Find the "input" StaticText
+PROBE middle left "\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D"
+    t =    32.74s Find the "copied" StaticText
+PROBE middle left begin (197.5, 15.166666666666666) bounds (0.0, 0.0, 393.0, 30.333333333333332) | 196.46,15.166666666666666 | 184.01623935670335,15.166666666666666 | 178.09623935670334,15.166666666666666 | 163.85450641237577,15.166666666666666 | 151.41074576907909,15.166666666666666 | 138.96698512578234,15.166666666666666 | 129.11260450659364,15.166666666666666 | 121.7081600621492,15.166666666666666 | 111.8537794429604,15.166666666666666 | 101.99939882377167,15.166666666666666 | 95.35495437932721,15.166666666666666 | 90.77717660154946,15.166666666666666 | 84.85717660154947,15.166666666666666 | 80.89717660154946,15.166666666666666 | 77.51939882377167,15.166666666666666 | 75.19939882377167,15.166666666666666 | 71.23939882377167,15.166666666666666 | 68.40828771266058,15.166666666666666 | 67.36828771266056,15.166666666666666 | 67.03347289784574,15.166666666666666 | 67.03347289784574,15.166666666666666 | end | 
+    t =    32.98s Press "space" Key[0.50, 0.50] for 1.5 seconds, then drag to "space" Key[0.50, 0.50] -> (80.0, 0.0) with velocity of 60.00 pixels per second, and then hold for 0.5 seconds 
+    t =    32.98s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    33.00s     Find the "space" Key
+    t =    33.47s     Check for interrupting elements affecting "space" Key
+    t =    33.65s     Synthesize event
+    t =    33.65s         Find the "space" Key
+    t =    33.94s         Find the "space" Key
+    t =    34.27s         Find the "space" Key
+    t =    34.56s         Find the "space" Key
+    t =    34.80s         Find the "space" Key
+    t =    38.64s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    38.68s Find the "input" StaticText
+PROBE middle right "\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C"
+    t =    39.36s Find the "copied" StaticText
+PROBE middle right begin (197.5, 15.166666666666666) bounds (0.0, 0.0, 393.0, 30.333333333333332) | 196.46,15.166666666666666 | 184.01623935670335,15.166666666666666 | 178.09623935670334,15.166666666666666 | 163.85450641237577,15.166666666666666 | 151.41074576907909,15.166666666666666 | 138.96698512578234,15.166666666666666 | 129.11260450659364,15.166666666666666 | 121.7081600621492,15.166666666666666 | 111.8537794429604,15.166666666666666 | 101.99939882377167,15.166666666666666 | 95.35495437932721,15.166666666666666 | 90.77717660154946,15.166666666666666 | 84.85717660154947,15.166666666666666 | 80.89717660154946,15.166666666666666 | 77.51939882377167,15.166666666666666 | 75.19939882377167,15.166666666666666 | 71.23939882377167,15.166666666666666 | 68.40828771266058,15.166666666666666 | 67.36828771266056,15.166666666666666 | 67.03347289784574,15.166666666666666 | 67.03347289784574,15.166666666666666 | end | begin (197.5, 15.166666666666666) bounds (0.0, 0.0, 393.0, 30.333333333333332) | 198.1785185185185,15.166666666666666 | 201.00962962962964,15.166666666666666 | 202.86148148148146,15.166666666666666 | 208.0925925925926,15.166666666666666 | 212.05259259259262,15.166666666666666 | 217.97259259259263,15.166666666666666 | 226.99274730102016,15.166666666666666 | 234.39719174546465,15.166666666666666 | 238.9749695232424,15.166666666666666 | 241.80608063435352,15.166666666666666 | 244.63719174546463,15.166666666666666 | 251.28163618990905,15.166666666666666 | 256.5127473010202,15.166666666666666 | 259.3438584121313,15.166666666666666 | 263.92163618990907,15.166666666666666 | 268.4994139676869,15.166666666666666 | 273.0771917454646,15.166666666666666 | 277.6549695232424,15.166666666666666 | 284.29941396768686,15.166666666666666 | 288.2594139676869,15.166666666666666 | 292.2194139676869,15.166666666666666 | 296.17941396768686,15.166666666666666 | 299.5571917454646,15.166666666666666 | 300.23571026398315,15.166666666666666 | 304.8134880417609,15.166666666666666 | 306.6653398936128,15.166666666666666 | 308.0934880417609,15.166666666666666 | 308.0934880417609,15.166666666666666 | end | 
+    t =    39.79s Press "space" Key[0.50, 0.50] for 1.5 seconds, then drag to "space" Key[0.50, 0.50] -> (0.0, -80.0) with velocity of 60.00 pixels per second, and then hold for 0.5 seconds 
+    t =    39.79s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    39.80s     Find the "space" Key
+    t =    40.03s     Check for interrupting elements affecting "space" Key
+    t =    40.24s     Synthesize event
+    t =    40.24s         Find the "space" Key
+    t =    40.53s         Find the "space" Key
+    t =    40.78s         Find the "space" Key
+    t =    41.06s         Find the "space" Key
+    t =    41.49s         Find the "space" Key
+    t =    45.27s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    45.30s Find the "input" StaticText
+PROBE middle up "\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[A""\u{1B}[A""\u{1B}[A""\u{1B}[A""\u{1B}[A""\u{1B}[A""\u{1B}[A"
+    t =    46.07s Find the "copied" StaticText
+PROBE middle up begin (197.5, 15.166666666666666) bounds (0.0, 0.0, 393.0, 30.333333333333332) | 196.46,15.166666666666666 | 184.01623935670335,15.166666666666666 | 178.09623935670334,15.166666666666666 | 163.85450641237577,15.166666666666666 | 151.41074576907909,15.166666666666666 | 138.96698512578234,15.166666666666666 | 129.11260450659364,15.166666666666666 | 121.7081600621492,15.166666666666666 | 111.8537794429604,15.166666666666666 | 101.99939882377167,15.166666666666666 | 95.35495437932721,15.166666666666666 | 90.77717660154946,15.166666666666666 | 84.85717660154947,15.166666666666666 | 80.89717660154946,15.166666666666666 | 77.51939882377167,15.166666666666666 | 75.19939882377167,15.166666666666666 | 71.23939882377167,15.166666666666666 | 68.40828771266058,15.166666666666666 | 67.36828771266056,15.166666666666666 | 67.03347289784574,15.166666666666666 | 67.03347289784574,15.166666666666666 | end | begin (197.5, 15.166666666666666) bounds (0.0, 0.0, 393.0, 30.333333333333332) | 198.1785185185185,15.166666666666666 | 201.00962962962964,15.166666666666666 | 202.86148148148146,15.166666666666666 | 208.0925925925926,15.166666666666666 | 212.05259259259262,15.166666666666666 | 217.97259259259263,15.166666666666666 | 226.99274730102016,15.166666666666666 | 234.39719174546465,15.166666666666666 | 238.9749695232424,15.166666666666666 | 241.80608063435352,15.166666666666666 | 244.63719174546463,15.166666666666666 | 251.28163618990905,15.166666666666666 | 256.5127473010202,15.166666666666666 | 259.3438584121313,15.166666666666666 | 263.92163618990907,15.166666666666666 | 268.4994139676869,15.166666666666666 | 273.0771917454646,15.166666666666666 | 277.6549695232424,15.166666666666666 | 284.29941396768686,15.166666666666666 | 288.2594139676869,15.166666666666666 | 292.2194139676869,15.166666666666666 | 296.17941396768686,15.166666666666666 | 299.5571917454646,15.166666666666666 | 300.23571026398315,15.166666666666666 | 304.8134880417609,15.166666666666666 | 306.6653398936128,15.166666666666666 | 308.0934880417609,15.166666666666666 | 308.0934880417609,15.166666666666666 | end | begin (197.5, 15.166666666666666) bounds (0.0, 0.0, 393.0, 30.333333333333332) | 197.5,14.488148148148067 | 197.5,13.809629629629589 | 197.5,10.431851851851874 | 197.5,7.054074074073968 | 197.5,3.6762962962962558 | 197.5,-0.2837037037037451 | 197.5,-3.114814814814915 | 197.5,-7.074814814814916 | 197.5,-11.65259259259255 | 197.5,-14.483703703703723 | 197.5,-16.803703703703725 | 197.5,-19.634814814814895 | 197.5,-24.21259259259253 | 197.5,-25.640740740740725 | 197.5,-30.21851851851857 | 197.5,-34.796296296296205 | 197.5,-42.20074074074083 | 197.5,-45.03185185185182 | 197.5,-49.60962962962967 | 197.5,-52.44074074074084 | 197.5,-57.01851851851847 | 197.5,-61.59629629629632 | 197.5,-63.91629629629633 | 197.5,-66.23629629629632 | 197.5,-70.81407407407417 | 197.5,-73.13407407407418 | 197.5,-74.98592592592597 | 197.5,-78.94592592592598 | 197.5,-83.52370370370382 | 197.5,-84.95185185185188 | 197.5,-86.38000000000007 | 197.5,-87.80814814814826 | 197.5,-88.14296296296301 | 197.5,-88.14296296296301 | end | 
+    t =    46.42s Press "space" Key[0.50, 0.50] for 1.5 seconds, then drag to "space" Key[0.50, 0.50] -> (0.0, 40.0) with velocity of 60.00 pixels per second, and then hold for 0.5 seconds 
+    t =    46.42s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    46.43s     Find the "space" Key
+    t =    46.67s     Check for interrupting elements affecting "space" Key
+    t =    46.96s     Synthesize event
+    t =    46.96s         Find the "space" Key
+    t =    47.28s         Find the "space" Key
+    t =    47.54s         Find the "space" Key
+    t =    47.81s         Find the "space" Key
+    t =    48.19s         Find the "space" Key
+    t =    51.35s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    51.38s Find the "input" StaticText
+PROBE middle down "\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[A""\u{1B}[A""\u{1B}[A""\u{1B}[A""\u{1B}[A""\u{1B}[A""\u{1B}[A""\u{1B}[B""\u{1B}[B""\u{1B}[B"
+    t =    51.83s Find the "copied" StaticText
+PROBE middle down begin (197.5, 15.166666666666666) bounds (0.0, 0.0, 393.0, 30.333333333333332) | 196.46,15.166666666666666 | 184.01623935670335,15.166666666666666 | 178.09623935670334,15.166666666666666 | 163.85450641237577,15.166666666666666 | 151.41074576907909,15.166666666666666 | 138.96698512578234,15.166666666666666 | 129.11260450659364,15.166666666666666 | 121.7081600621492,15.166666666666666 | 111.8537794429604,15.166666666666666 | 101.99939882377167,15.166666666666666 | 95.35495437932721,15.166666666666666 | 90.77717660154946,15.166666666666666 | 84.85717660154947,15.166666666666666 | 80.89717660154946,15.166666666666666 | 77.51939882377167,15.166666666666666 | 75.19939882377167,15.166666666666666 | 71.23939882377167,15.166666666666666 | 68.40828771266058,15.166666666666666 | 67.36828771266056,15.166666666666666 | 67.03347289784574,15.166666666666666 | 67.03347289784574,15.166666666666666 | end | begin (197.5, 15.166666666666666) bounds (0.0, 0.0, 393.0, 30.333333333333332) | 198.1785185185185,15.166666666666666 | 201.00962962962964,15.166666666666666 | 202.86148148148146,15.166666666666666 | 208.0925925925926,15.166666666666666 | 212.05259259259262,15.166666666666666 | 217.97259259259263,15.166666666666666 | 226.99274730102016,15.166666666666666 | 234.39719174546465,15.166666666666666 | 238.9749695232424,15.166666666666666 | 241.80608063435352,15.166666666666666 | 244.63719174546463,15.166666666666666 | 251.28163618990905,15.166666666666666 | 256.5127473010202,15.166666666666666 | 259.3438584121313,15.166666666666666 | 263.92163618990907,15.166666666666666 | 268.4994139676869,15.166666666666666 | 273.0771917454646,15.166666666666666 | 277.6549695232424,15.166666666666666 | 284.29941396768686,15.166666666666666 | 288.2594139676869,15.166666666666666 | 292.2194139676869,15.166666666666666 | 296.17941396768686,15.166666666666666 | 299.5571917454646,15.166666666666666 | 300.23571026398315,15.166666666666666 | 304.8134880417609,15.166666666666666 | 306.6653398936128,15.166666666666666 | 308.0934880417609,15.166666666666666 | 308.0934880417609,15.166666666666666 | end | begin (197.5, 15.166666666666666) bounds (0.0, 0.0, 393.0, 30.333333333333332) | 197.5,14.488148148148067 | 197.5,13.809629629629589 | 197.5,10.431851851851874 | 197.5,7.054074074073968 | 197.5,3.6762962962962558 | 197.5,-0.2837037037037451 | 197.5,-3.114814814814915 | 197.5,-7.074814814814916 | 197.5,-11.65259259259255 | 197.5,-14.483703703703723 | 197.5,-16.803703703703725 | 197.5,-19.634814814814895 | 197.5,-24.21259259259253 | 197.5,-25.640740740740725 | 197.5,-30.21851851851857 | 197.5,-34.796296296296205 | 197.5,-42.20074074074083 | 197.5,-45.03185185185182 | 197.5,-49.60962962962967 | 197.5,-52.44074074074084 | 197.5,-57.01851851851847 | 197.5,-61.59629629629632 | 197.5,-63.91629629629633 | 197.5,-66.23629629629632 | 197.5,-70.81407407407417 | 197.5,-73.13407407407418 | 197.5,-74.98592592592597 | 197.5,-78.94592592592598 | 197.5,-83.52370370370382 | 197.5,-84.95185185185188 | 197.5,-86.38000000000007 | 197.5,-87.80814814814826 | 197.5,-88.14296296296301 | 197.5,-88.14296296296301 | end | begin (197.5, 15.166666666666666) bounds (0.0, 0.0, 393.0, 30.333333333333332) | 197.5,15.845185185185144 | 197.5,17.697037037036946 | 197.5,20.017037037036946 | 197.5,25.937037037036944 | 197.5,30.514814814814798 | 197.5,35.092592592592645 | 197.5,37.92370370370364 | 197.5,40.75481481481481 | 197.5,45.33259259259266 | 197.5,49.910370370370295 | 197.5,54.48814814814814 | 197.5,56.80814814814814 | 197.5,59.12814814814814 | 197.5,63.08814814814814 | 197.5,64.51629629629635 | 197.5,66.83629629629634 | 197.5,66.83629629629634 | end | 
+    t =    52.19s Find the Target Application 'io.netbird.app.sshterminalhost'
+    t =    52.86s Added attachment named 'Screenshot of Target Application 'io.netbird.app.sshterminalhost'.png'
+    t =    52.89s Tear Down
+Test Case '-[NetBirdUITests.SSHTerminalUITests testProbeMiddle]' passed (53.953 seconds).
+Test Case '-[NetBirdUITests.SSHTerminalUITests testProbeNone]' started.
+    t =     0.00s Start Test at 2027-01-01 10:38:20.957
+    t =     0.03s Set Up
+    t =     0.03s Open io.netbird.app.sshterminalhost
+    t =     0.03s     Launch io.netbird.app.sshterminalhost
+    t =     0.03s         Terminate io.netbird.app.sshterminalhost:42995
+    t =     2.52s         Setting up automation session
+    t =     6.43s         Wait for io.netbird.app.sshterminalhost to idle
+    t =     9.79s Waiting 120.0s for StaticText (First Match) to exist
+    t =    10.81s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    10.81s         Checking existence of `StaticText (First Match)`
+    t =    11.40s Tap StaticText (First Match)
+    t =    11.41s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    11.42s     Find the StaticText (First Match)
+    t =    11.78s     Check for interrupting elements affecting "row 75 alpha75 end" StaticText
+    t =    11.95s     Synthesize event
+    t =    12.36s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    12.37s Waiting 30.0s for Keyboard (First Match) to exist
+    t =    13.41s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =    13.41s         Checking existence of `Keyboard (First Match)`
+    t =    14.15s Get all elements bound by index for: Descendants matching type Key
+    t =    14.50s Find the Key (Element at index 0)
+    t =    14.69s Find the Key (Element at index 1)
+    t =    14.86s Find the Key (Element at index 2)
+    t =    15.00s Find the Key (Element at index 3)
+    t =    15.15s Find the Key (Element at index 4)
+    t =    15.29s Find the Key (Element at index 5)
+    t =    15.40s Find the Key (Element at index 6)
+    t =    15.53s Find the Key (Element at index 7)
+    t =    15.72s Find the Key (Element at index 8)
+    t =    15.94s Find the Key (Element at index 9)
+    t =    16.14s Find the Key (Element at index 10)
+    t =    16.28s Find the Key (Element at index 11)
+    t =    16.42s Find the Key (Element at index 12)
+    t =    16.55s Find the Key (Element at index 13)
+    t =    16.74s Find the Key (Element at index 14)
+    t =    16.91s Find the Key (Element at index 15)
+    t =    17.11s Find the Key (Element at index 16)
+    t =    17.32s Find the Key (Element at index 17)
+    t =    17.49s Find the Key (Element at index 18)
+    t =    17.75s Find the Key (Element at index 19)
+    t =    17.97s Find the Key (Element at index 20)
+    t =    18.17s Find the Key (Element at index 21)
+    t =    18.36s Find the Key (Element at index 22)
+    t =    18.54s Find the Key (Element at index 23)
+    t =    18.81s Find the Key (Element at index 24)
+    t =    19.08s Find the Key (Element at index 25)
+    t =    19.23s Find the Key (Element at index 26)
+    t =    19.46s Find the Key (Element at index 27)
+    t =    19.68s Find the Key (Element at index 28)
+    t =    19.84s Find the Key (Element at index 29)
+    t =    20.08s Find the Key (Element at index 30)
+    t =    20.24s Find the Key (Element at index 31)
+    t =    20.40s Find the Key (Element at index 32)
+    t =    20.63s Find the Key (Element at index 33)
+    t =    20.83s Find the Key (Element at index 34)
+PROBE keys ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "delete", "more", "space"]
+    t =    21.05s Press "space" Key[0.50, 0.50] for 1.5 seconds, then drag to "space" Key[0.50, 0.50] -> (-80.0, 0.0) with velocity of 60.00 pixels per second, and then hold for 0.5 seconds 
+    t =    21.05s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    21.06s     Find the "space" Key
+    t =    21.32s     Check for interrupting elements affecting "space" Key
+    t =    21.47s     Synthesize event
+    t =    21.47s         Find the "space" Key
+    t =    21.81s         Find the "space" Key
+    t =    22.18s         Find the "space" Key
+    t =    22.51s         Find the "space" Key
+    t =    23.00s         Find the "space" Key
+    t =    26.94s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    26.99s Find the "input" StaticText
+PROBE  left "\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D"
+    t =    27.90s Find the "copied" StaticText
+PROBE  left begin (5.0, 15.0) bounds (0.0, 0.0, 393.0, 30.333333333333332) | 3.96,15.0 | 3.2814814814814914,15.0 | 0.450370370370365,15.0 | -4.780740740740727,15.0 | -8.740740740740726,15.0 | -12.700740740740727,15.0 | -16.660740740740728,15.0 | -19.491851851851855,15.0 | -26.13629629629632,15.0 | -30.714074074074063,15.0 | -35.29185185185186,15.0 | -40.52296296296295,15.0 | -45.10074074074075,15.0 | -52.50518518518517,15.0 | -57.08296296296297,15.0 | -64.48740740740739,15.0 | -69.06518518518519,15.0 | -73.64296296296298,15.0 | -77.60296296296298,15.0 | -84.2474074074074,15.0 | -88.20740740740739,15.0 | -92.16740740740738,15.0 | -94.01925925925924,15.0 | -100.66370370370367,15.0 | -102.51555555555554,15.0 | -104.3674074074074,15.0 | -105.40740740740739,15.0 | -105.40740740740739,15.0 | end | 
+    t =    28.43s Press "space" Key[0.50, 0.50] for 1.5 seconds, then drag to "space" Key[0.50, 0.50] -> (80.0, 0.0) with velocity of 60.00 pixels per second, and then hold for 0.5 seconds 
+    t =    28.43s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    28.48s     Find the "space" Key
+    t =    28.89s     Check for interrupting elements affecting "space" Key
+    t =    29.03s     Synthesize event
+    t =    29.04s         Find the "space" Key
+    t =    29.31s         Find the "space" Key
+    t =    29.58s         Find the "space" Key
+    t =    29.89s         Find the "space" Key
+    t =    30.18s         Find the "space" Key
+    t =    34.05s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    34.08s Find the "input" StaticText
+PROBE  right "\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C"
+    t =    34.57s Find the "copied" StaticText
+PROBE  right begin (5.0, 15.0) bounds (0.0, 0.0, 393.0, 30.333333333333332) | 3.96,15.0 | 3.2814814814814914,15.0 | 0.450370370370365,15.0 | -4.780740740740727,15.0 | -8.740740740740726,15.0 | -12.700740740740727,15.0 | -16.660740740740728,15.0 | -19.491851851851855,15.0 | -26.13629629629632,15.0 | -30.714074074074063,15.0 | -35.29185185185186,15.0 | -40.52296296296295,15.0 | -45.10074074074075,15.0 | -52.50518518518517,15.0 | -57.08296296296297,15.0 | -64.48740740740739,15.0 | -69.06518518518519,15.0 | -73.64296296296298,15.0 | -77.60296296296298,15.0 | -84.2474074074074,15.0 | -88.20740740740739,15.0 | -92.16740740740738,15.0 | -94.01925925925924,15.0 | -100.66370370370367,15.0 | -102.51555555555554,15.0 | -104.3674074074074,15.0 | -105.40740740740739,15.0 | -105.40740740740739,15.0 | end | begin (5.0, 15.0) bounds (0.0, 0.0, 393.0, 30.333333333333332) | 5.6785185185185085,15.0 | 6.357037037037047,15.0 | 10.93481481481479,15.0 | 16.16592592592594,15.0 | 22.085925925925938,15.0 | 24.40592592592594,15.0 | 28.983703703703682,15.0 | 32.943703703703676,15.0 | 37.52148148148147,15.0 | 40.3525925925926,15.0 | 43.183703703703685,15.0 | 46.01481481481481,15.0 | 47.054814814814804,15.0 | 56.909195434003536,15.0 | 62.14030654511468,15.0 | 66.71808432289242,15.0 | 69.54919543400355,15.0 | 76.19363987844802,15.0 | 79.0247509895591,15.0 | 81.85586210067024,15.0 | 85.81586210067017,15.0 | 88.64697321178134,15.0 | 90.96697321178135,15.0 | 93.28697321178134,15.0 | 99.20697321178135,15.0 | 101.05882506363315,15.0 | 104.43660284141096,15.0 | 107.26771395252204,15.0 | 110.09882506363321,15.0 | 111.95067691548502,15.0 | 111.95067691548502,15.0 | end | 
+    t =    34.99s Press "space" Key[0.50, 0.50] for 1.5 seconds, then drag to "space" Key[0.50, 0.50] -> (0.0, -80.0) with velocity of 60.00 pixels per second, and then hold for 0.5 seconds 
+    t =    34.99s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    35.00s     Find the "space" Key
+    t =    35.33s     Check for interrupting elements affecting "space" Key
+    t =    35.51s     Synthesize event
+    t =    35.51s         Find the "space" Key
+    t =    35.88s         Find the "space" Key
+    t =    36.18s         Find the "space" Key
+    t =    36.49s         Find the "space" Key
+    t =    36.79s         Find the "space" Key
+    t =    40.67s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    40.70s Find the "input" StaticText
+PROBE  up "\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[A""\u{1B}[A""\u{1B}[A""\u{1B}[A""\u{1B}[A""\u{1B}[A""\u{1B}[A"
+    t =    41.26s Find the "copied" StaticText
+PROBE  up begin (5.0, 15.0) bounds (0.0, 0.0, 393.0, 30.333333333333332) | 3.96,15.0 | 3.2814814814814914,15.0 | 0.450370370370365,15.0 | -4.780740740740727,15.0 | -8.740740740740726,15.0 | -12.700740740740727,15.0 | -16.660740740740728,15.0 | -19.491851851851855,15.0 | -26.13629629629632,15.0 | -30.714074074074063,15.0 | -35.29185185185186,15.0 | -40.52296296296295,15.0 | -45.10074074074075,15.0 | -52.50518518518517,15.0 | -57.08296296296297,15.0 | -64.48740740740739,15.0 | -69.06518518518519,15.0 | -73.64296296296298,15.0 | -77.60296296296298,15.0 | -84.2474074074074,15.0 | -88.20740740740739,15.0 | -92.16740740740738,15.0 | -94.01925925925924,15.0 | -100.66370370370367,15.0 | -102.51555555555554,15.0 | -104.3674074074074,15.0 | -105.40740740740739,15.0 | -105.40740740740739,15.0 | end | begin (5.0, 15.0) bounds (0.0, 0.0, 393.0, 30.333333333333332) | 5.6785185185185085,15.0 | 6.357037037037047,15.0 | 10.93481481481479,15.0 | 16.16592592592594,15.0 | 22.085925925925938,15.0 | 24.40592592592594,15.0 | 28.983703703703682,15.0 | 32.943703703703676,15.0 | 37.52148148148147,15.0 | 40.3525925925926,15.0 | 43.183703703703685,15.0 | 46.01481481481481,15.0 | 47.054814814814804,15.0 | 56.909195434003536,15.0 | 62.14030654511468,15.0 | 66.71808432289242,15.0 | 69.54919543400355,15.0 | 76.19363987844802,15.0 | 79.0247509895591,15.0 | 81.85586210067024,15.0 | 85.81586210067017,15.0 | 88.64697321178134,15.0 | 90.96697321178135,15.0 | 93.28697321178134,15.0 | 99.20697321178135,15.0 | 101.05882506363315,15.0 | 104.43660284141096,15.0 | 107.26771395252204,15.0 | 110.09882506363321,15.0 | 111.95067691548502,15.0 | 111.95067691548502,15.0 | end | begin (5.0, 15.0) bounds (0.0, 0.0, 393.0, 30.333333333333332) | 5.0,14.3214814814814 | 5.0,12.469629629629601 | 5.0,9.63851851851843 | 5.0,7.318518518518429 | 5.0,2.087407407407394 | 5.0,-6.932747301020285 | 5.0,-9.252747301020285 | 5.0,-13.830525078797919 | 5.0,-16.66163618990909 | 5.0,-25.681790898336764 | 5.0,-33.08623534278112 | 5.0,-40.490679787225474 | 5.0,-47.895124231670096 | 5.0,-50.2151242316701 | 5.0,-55.44623534278114 | 5.0,-56.48623534278113 | 5.0,-59.3173464538923 | 5.0,-68.3375011623197 | 5.0,-74.98194560676423 | 5.0,-77.30194560676424 | 5.0,-83.94639005120877 | 5.0,-85.79824190306056 | 5.0,-88.11824190306056 | 5.0,-91.49601968083827 | 5.0,-93.34787153269022 | 5.0,-94.77601968083829 | 5.0,-97.09601968083828 | 5.0,-98.13601968083827 | 5.0,-98.13601968083827 | end | 
+    t =    41.61s Press "space" Key[0.50, 0.50] for 1.5 seconds, then drag to "space" Key[0.50, 0.50] -> (0.0, 40.0) with velocity of 60.00 pixels per second, and then hold for 0.5 seconds 
+    t =    41.61s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    41.61s     Find the "space" Key
+    t =    41.85s     Check for interrupting elements affecting "space" Key
+    t =    42.00s     Synthesize event
+    t =    42.00s         Find the "space" Key
+    t =    42.30s         Find the "space" Key
+    t =    42.64s         Find the "space" Key
+    t =    42.92s         Find the "space" Key
+    t =    43.23s         Find the "space" Key
+    t =    46.45s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    46.51s Find the "input" StaticText
+PROBE  down "\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[A""\u{1B}[A""\u{1B}[A""\u{1B}[A""\u{1B}[A""\u{1B}[A""\u{1B}[A""\u{1B}[B""\u{1B}[B""\u{1B}[B"
+    t =    47.07s Find the "copied" StaticText
+PROBE  down begin (5.0, 15.0) bounds (0.0, 0.0, 393.0, 30.333333333333332) | 3.96,15.0 | 3.2814814814814914,15.0 | 0.450370370370365,15.0 | -4.780740740740727,15.0 | -8.740740740740726,15.0 | -12.700740740740727,15.0 | -16.660740740740728,15.0 | -19.491851851851855,15.0 | -26.13629629629632,15.0 | -30.714074074074063,15.0 | -35.29185185185186,15.0 | -40.52296296296295,15.0 | -45.10074074074075,15.0 | -52.50518518518517,15.0 | -57.08296296296297,15.0 | -64.48740740740739,15.0 | -69.06518518518519,15.0 | -73.64296296296298,15.0 | -77.60296296296298,15.0 | -84.2474074074074,15.0 | -88.20740740740739,15.0 | -92.16740740740738,15.0 | -94.01925925925924,15.0 | -100.66370370370367,15.0 | -102.51555555555554,15.0 | -104.3674074074074,15.0 | -105.40740740740739,15.0 | -105.40740740740739,15.0 | end | begin (5.0, 15.0) bounds (0.0, 0.0, 393.0, 30.333333333333332) | 5.6785185185185085,15.0 | 6.357037037037047,15.0 | 10.93481481481479,15.0 | 16.16592592592594,15.0 | 22.085925925925938,15.0 | 24.40592592592594,15.0 | 28.983703703703682,15.0 | 32.943703703703676,15.0 | 37.52148148148147,15.0 | 40.3525925925926,15.0 | 43.183703703703685,15.0 | 46.01481481481481,15.0 | 47.054814814814804,15.0 | 56.909195434003536,15.0 | 62.14030654511468,15.0 | 66.71808432289242,15.0 | 69.54919543400355,15.0 | 76.19363987844802,15.0 | 79.0247509895591,15.0 | 81.85586210067024,15.0 | 85.81586210067017,15.0 | 88.64697321178134,15.0 | 90.96697321178135,15.0 | 93.28697321178134,15.0 | 99.20697321178135,15.0 | 101.05882506363315,15.0 | 104.43660284141096,15.0 | 107.26771395252204,15.0 | 110.09882506363321,15.0 | 111.95067691548502,15.0 | 111.95067691548502,15.0 | end | begin (5.0, 15.0) bounds (0.0, 0.0, 393.0, 30.333333333333332) | 5.0,14.3214814814814 | 5.0,12.469629629629601 | 5.0,9.63851851851843 | 5.0,7.318518518518429 | 5.0,2.087407407407394 | 5.0,-6.932747301020285 | 5.0,-9.252747301020285 | 5.0,-13.830525078797919 | 5.0,-16.66163618990909 | 5.0,-25.681790898336764 | 5.0,-33.08623534278112 | 5.0,-40.490679787225474 | 5.0,-47.895124231670096 | 5.0,-50.2151242316701 | 5.0,-55.44623534278114 | 5.0,-56.48623534278113 | 5.0,-59.3173464538923 | 5.0,-68.3375011623197 | 5.0,-74.98194560676423 | 5.0,-77.30194560676424 | 5.0,-83.94639005120877 | 5.0,-85.79824190306056 | 5.0,-88.11824190306056 | 5.0,-91.49601968083827 | 5.0,-93.34787153269022 | 5.0,-94.77601968083829 | 5.0,-97.09601968083828 | 5.0,-98.13601968083827 | 5.0,-98.13601968083827 | end | begin (5.0, 15.0) bounds (0.0, 0.0, 393.0, 30.333333333333332) | 5.0,15.678518518518478 | 5.0,17.530370370370278 | 5.0,19.85037037037028 | 5.0,25.77037037037028 | 5.0,30.34814814814813 | 5.0,34.92592592592598 | 5.0,39.503703703703614 | 5.0,44.73481481481488 | 5.0,51.37925925925916 | 5.0,55.957037037037004 | 5.0,58.277037037037005 | 5.0,64.197037037037 | 5.0,67.02814814814818 | 5.0,68.45629629629623 | 5.0,69.13481481481483 | 5.0,69.13481481481483 | end | 
+    t =    47.68s Find the Target Application 'io.netbird.app.sshterminalhost'
+    t =    48.58s Added attachment named 'Screenshot of Target Application 'io.netbird.app.sshterminalhost'.png'
+    t =    48.59s Tear Down
+Test Case '-[NetBirdUITests.SSHTerminalUITests testProbeNone]' passed (49.062 seconds).
+Test Case '-[NetBirdUITests.SSHTerminalUITests testProbeTall]' started.
+    t =     0.00s Start Test at 2027-01-01 10:39:10.020
+    t =     0.02s Set Up
+    t =     0.03s Open io.netbird.app.sshterminalhost
+    t =     0.03s     Launch io.netbird.app.sshterminalhost
+    t =     0.03s         Terminate io.netbird.app.sshterminalhost:44471
+    t =     4.68s         Setting up automation session
+    t =     9.23s         Wait for io.netbird.app.sshterminalhost to idle
+    t =    12.18s Waiting 120.0s for StaticText (First Match) to exist
+    t =    13.19s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    13.19s         Checking existence of `StaticText (First Match)`
+    t =    14.08s         Capturing element debug description
+    t =    14.19s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    14.19s         Checking existence of `StaticText (First Match)`
+    t =    14.43s Tap StaticText (First Match)
+    t =    14.43s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    14.44s     Find the StaticText (First Match)
+    t =    14.66s     Check for interrupting elements affecting "row 75 alpha75 end" StaticText
+    t =    14.80s     Synthesize event
+    t =    15.24s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    15.25s Waiting 30.0s for Keyboard (First Match) to exist
+    t =    16.33s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =    16.33s         Checking existence of `Keyboard (First Match)`
+    t =    16.76s Get all elements bound by index for: Descendants matching type Key
+    t =    17.05s Find the Key (Element at index 0)
+    t =    17.23s Find the Key (Element at index 1)
+    t =    17.36s Find the Key (Element at index 2)
+    t =    17.49s Find the Key (Element at index 3)
+    t =    17.61s Find the Key (Element at index 4)
+    t =    17.76s Find the Key (Element at index 5)
+    t =    17.87s Find the Key (Element at index 6)
+    t =    18.04s Find the Key (Element at index 7)
+    t =    18.20s Find the Key (Element at index 8)
+    t =    18.32s Find the Key (Element at index 9)
+    t =    18.44s Find the Key (Element at index 10)
+    t =    18.57s Find the Key (Element at index 11)
+    t =    18.72s Find the Key (Element at index 12)
+    t =    18.85s Find the Key (Element at index 13)
+    t =    18.97s Find the Key (Element at index 14)
+    t =    19.17s Find the Key (Element at index 15)
+    t =    19.29s Find the Key (Element at index 16)
+    t =    19.43s Find the Key (Element at index 17)
+    t =    19.57s Find the Key (Element at index 18)
+    t =    19.82s Find the Key (Element at index 19)
+    t =    19.99s Find the Key (Element at index 20)
+    t =    20.25s Find the Key (Element at index 21)
+    t =    20.43s Find the Key (Element at index 22)
+    t =    20.64s Find the Key (Element at index 23)
+    t =    20.91s Find the Key (Element at index 24)
+    t =    21.23s Find the Key (Element at index 25)
+    t =    21.45s Find the Key (Element at index 26)
+    t =    21.64s Find the Key (Element at index 27)
+    t =    21.82s Find the Key (Element at index 28)
+    t =    22.00s Find the Key (Element at index 29)
+    t =    22.21s Find the Key (Element at index 30)
+    t =    22.37s Find the Key (Element at index 31)
+    t =    22.54s Find the Key (Element at index 32)
+    t =    22.78s Find the Key (Element at index 33)
+    t =    22.95s Find the Key (Element at index 34)
+PROBE keys ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "delete", "more", "space"]
+    t =    23.17s Press "space" Key[0.50, 0.50] for 1.5 seconds, then drag to "space" Key[0.50, 0.50] -> (-80.0, 0.0) with velocity of 60.00 pixels per second, and then hold for 0.5 seconds 
+    t =    23.17s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    23.17s     Find the "space" Key
+    t =    23.42s     Check for interrupting elements affecting "space" Key
+    t =    23.58s     Synthesize event
+    t =    23.58s         Find the "space" Key
+    t =    23.90s         Find the "space" Key
+    t =    24.23s         Find the "space" Key
+    t =    24.46s         Find the "space" Key
+    t =    24.76s         Find the "space" Key
+    t =    28.73s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    28.75s Find the "input" StaticText
+PROBE tall left "\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D"
+    t =    29.22s Find the "copied" StaticText
+PROBE tall left begin (197.5, 0.0) bounds (0.0, 0.0, 393.0, 30.333333333333332) | 196.46,0.0 | 195.78148148148148,0.0 | 193.9296296296296,0.0 | 189.35185185185188,0.0 | 185.39185185185187,0.0 | 181.43185185185186,0.0 | 177.47185185185188,0.0 | 170.8274074074074,0.0 | 166.24962962962962,0.0 | 161.67185185185187,0.0 | 157.09407407407406,0.0 | 143.7583973146426,0.0 | 139.1806195368648,0.0 | 136.34950842575373,0.0 | 133.51839731464258,0.0 | 130.68728620353147,0.0 | 127.85617509242039,0.0 | 125.5361750924204,0.0 | 122.70506398130927,0.0 | 118.12728620353147,0.0 | 115.80728620353146,0.0 | 112.97617509242039,0.0 | 110.65617509242038,0.0 | 104.73617509242038,0.0 | 100.77617509242037,0.0 | 98.92432324056853,0.0 | 95.54654546279073,0.0 | 94.11839731464259,0.0 | 92.26654546279073,0.0 | 90.4146936109389,0.0 | 90.07987879612406,0.0 | 90.07987879612406,0.0 | end | 
+    t =    29.54s Press "space" Key[0.50, 0.50] for 1.5 seconds, then drag to "space" Key[0.50, 0.50] -> (80.0, 0.0) with velocity of 60.00 pixels per second, and then hold for 0.5 seconds 
+    t =    29.54s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    29.56s     Find the "space" Key
+    t =    29.81s     Check for interrupting elements affecting "space" Key
+    t =    29.95s     Synthesize event
+    t =    29.95s         Find the "space" Key
+    t =    30.22s         Find the "space" Key
+    t =    30.47s         Find the "space" Key
+    t =    30.77s         Find the "space" Key
+    t =    31.00s         Find the "space" Key
+    t =    34.87s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    34.91s Find the "input" StaticText
+PROBE tall right "\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C"
+    t =    35.27s Find the "copied" StaticText
+PROBE tall right begin (197.5, 0.0) bounds (0.0, 0.0, 393.0, 30.333333333333332) | 196.46,0.0 | 195.78148148148148,0.0 | 193.9296296296296,0.0 | 189.35185185185188,0.0 | 185.39185185185187,0.0 | 181.43185185185186,0.0 | 177.47185185185188,0.0 | 170.8274074074074,0.0 | 166.24962962962962,0.0 | 161.67185185185187,0.0 | 157.09407407407406,0.0 | 143.7583973146426,0.0 | 139.1806195368648,0.0 | 136.34950842575373,0.0 | 133.51839731464258,0.0 | 130.68728620353147,0.0 | 127.85617509242039,0.0 | 125.5361750924204,0.0 | 122.70506398130927,0.0 | 118.12728620353147,0.0 | 115.80728620353146,0.0 | 112.97617509242039,0.0 | 110.65617509242038,0.0 | 104.73617509242038,0.0 | 100.77617509242037,0.0 | 98.92432324056853,0.0 | 95.54654546279073,0.0 | 94.11839731464259,0.0 | 92.26654546279073,0.0 | 90.4146936109389,0.0 | 90.07987879612406,0.0 | 90.07987879612406,0.0 | end | begin (197.5, 0.0) bounds (0.0, 0.0, 393.0, 30.333333333333332) | 198.1785185185185,0.0 | 198.85703703703706,0.0 | 200.70888888888888,0.0 | 203.54000000000002,0.0 | 209.46,0.0 | 213.42000000000002,0.0 | 217.38000000000002,0.0 | 220.2111111111111,0.0 | 224.1711111111111,0.0 | 227.00222222222223,0.0 | 231.58,0.0 | 234.4111111111111,0.0 | 238.98888888888888,0.0 | 243.5666666666667,0.0 | 248.79777777777778,0.0 | 251.62888888888892,0.0 | 256.20666666666665,0.0 | 260.78444444444443,0.0 | 262.2125925925926,0.0 | 264.5325925925926,0.0 | 271.93703703703704,0.0 | 274.25703703703704,0.0 | 277.08814814814815,0.0 | 279.40814814814814,0.0 | 283.3681481481482,0.0 | 285.6881481481482,0.0 | 289.64814814814815,0.0 | 291.49999999999994,0.0 | 294.87777777777774,0.0 | 296.30592592592586,0.0 | 299.1370370370371,0.0 | 300.17703703703705,0.0 | 300.85555555555555,0.0 | 300.85555555555555,0.0 | end | 
+    t =    35.55s Press "space" Key[0.50, 0.50] for 1.5 seconds, then drag to "space" Key[0.50, 0.50] -> (0.0, -80.0) with velocity of 60.00 pixels per second, and then hold for 0.5 seconds 
+    t =    35.55s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    35.56s     Find the "space" Key
+    t =    35.83s     Check for interrupting elements affecting "space" Key
+    t =    35.96s     Synthesize event
+    t =    35.96s         Find the "space" Key
+    t =    36.20s         Find the "space" Key
+    t =    36.47s         Find the "space" Key
+    t =    36.76s         Find the "space" Key
+    t =    37.03s         Find the "space" Key
+    t =    40.81s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    40.83s Find the "input" StaticText
+PROBE tall up "\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[A""\u{1B}[A""\u{1B}[A""\u{1B}[A""\u{1B}[A""\u{1B}[A""\u{1B}[A"
+    t =    41.49s Find the "copied" StaticText
+PROBE tall up begin (197.5, 0.0) bounds (0.0, 0.0, 393.0, 30.333333333333332) | 196.46,0.0 | 195.78148148148148,0.0 | 193.9296296296296,0.0 | 189.35185185185188,0.0 | 185.39185185185187,0.0 | 181.43185185185186,0.0 | 177.47185185185188,0.0 | 170.8274074074074,0.0 | 166.24962962962962,0.0 | 161.67185185185187,0.0 | 157.09407407407406,0.0 | 143.7583973146426,0.0 | 139.1806195368648,0.0 | 136.34950842575373,0.0 | 133.51839731464258,0.0 | 130.68728620353147,0.0 | 127.85617509242039,0.0 | 125.5361750924204,0.0 | 122.70506398130927,0.0 | 118.12728620353147,0.0 | 115.80728620353146,0.0 | 112.97617509242039,0.0 | 110.65617509242038,0.0 | 104.73617509242038,0.0 | 100.77617509242037,0.0 | 98.92432324056853,0.0 | 95.54654546279073,0.0 | 94.11839731464259,0.0 | 92.26654546279073,0.0 | 90.4146936109389,0.0 | 90.07987879612406,0.0 | 90.07987879612406,0.0 | end | begin (197.5, 0.0) bounds (0.0, 0.0, 393.0, 30.333333333333332) | 198.1785185185185,0.0 | 198.85703703703706,0.0 | 200.70888888888888,0.0 | 203.54000000000002,0.0 | 209.46,0.0 | 213.42000000000002,0.0 | 217.38000000000002,0.0 | 220.2111111111111,0.0 | 224.1711111111111,0.0 | 227.00222222222223,0.0 | 231.58,0.0 | 234.4111111111111,0.0 | 238.98888888888888,0.0 | 243.5666666666667,0.0 | 248.79777777777778,0.0 | 251.62888888888892,0.0 | 256.20666666666665,0.0 | 260.78444444444443,0.0 | 262.2125925925926,0.0 | 264.5325925925926,0.0 | 271.93703703703704,0.0 | 274.25703703703704,0.0 | 277.08814814814815,0.0 | 279.40814814814814,0.0 | 283.3681481481482,0.0 | 285.6881481481482,0.0 | 289.64814814814815,0.0 | 291.49999999999994,0.0 | 294.87777777777774,0.0 | 296.30592592592586,0.0 | 299.1370370370371,0.0 | 300.17703703703705,0.0 | 300.85555555555555,0.0 | 300.85555555555555,0.0 | end | begin (197.5, 0.0) bounds (0.0, 0.0, 393.0, 30.333333333333332) | 197.5,-0.6785185185185983 | 197.5,-2.5303703703703997 | 197.5,-3.2088888888888785 | 197.5,-8.440000000000142 | 197.5,-10.291851851851943 | 197.5,-16.211851851851943 | 197.5,-19.042962962963117 | 197.5,-23.002962962963114 | 197.5,-25.834074074074106 | 197.5,-30.411851851851956 | 197.5,-32.73185185185196 | 197.5,-35.56296296296313 | 197.5,-38.39407407407412 | 197.5,-41.22518518518529 | 197.5,-45.80296296296314 | 197.5,-48.634074074074135 | 197.5,-53.21185185185198 | 197.5,-57.78962962962983 | 197.5,-60.62074074074082 | 197.5,-63.451851851852 | 197.5,-68.02962962962985 | 197.5,-70.86074074074084 | 197.5,-73.18074074074083 | 197.5,-76.011851851852 | 197.5,-78.33185185185201 | 197.5,-82.90962962962985 | 197.5,-86.86962962962986 | 197.5,-88.72148148148166 | 197.5,-91.04148148148165 | 197.5,-94.41925925925938 | 197.5,-96.27111111111132 | 197.5,-98.59111111111133 | 197.5,-100.01925925925939 | 197.5,-101.05925925925938 | 197.5,-101.05925925925938 | end | 
+    t =    42.09s Press "space" Key[0.50, 0.50] for 1.5 seconds, then drag to "space" Key[0.50, 0.50] -> (0.0, 40.0) with velocity of 60.00 pixels per second, and then hold for 0.5 seconds 
+    t =    42.10s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    42.11s     Find the "space" Key
+    t =    42.45s     Check for interrupting elements affecting "space" Key
+    t =    42.71s     Synthesize event
+    t =    42.71s         Find the "space" Key
+    t =    43.05s         Find the "space" Key
+    t =    43.45s         Find the "space" Key
+    t =    43.90s         Find the "space" Key
+    t =    44.31s         Find the "space" Key
+    t =    47.74s     Wait for io.netbird.app.sshterminalhost to idle
+    t =    47.77s Find the "input" StaticText
+PROBE tall down "\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[D""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[C""\u{1B}[A""\u{1B}[A""\u{1B}[A""\u{1B}[A""\u{1B}[A""\u{1B}[A""\u{1B}[A""\u{1B}[B""\u{1B}[B""\u{1B}[B"
+    t =    48.51s Find the "copied" StaticText
+PROBE tall down begin (197.5, 0.0) bounds (0.0, 0.0, 393.0, 30.333333333333332) | 196.46,0.0 | 195.78148148148148,0.0 | 193.9296296296296,0.0 | 189.35185185185188,0.0 | 185.39185185185187,0.0 | 181.43185185185186,0.0 | 177.47185185185188,0.0 | 170.8274074074074,0.0 | 166.24962962962962,0.0 | 161.67185185185187,0.0 | 157.09407407407406,0.0 | 143.7583973146426,0.0 | 139.1806195368648,0.0 | 136.34950842575373,0.0 | 133.51839731464258,0.0 | 130.68728620353147,0.0 | 127.85617509242039,0.0 | 125.5361750924204,0.0 | 122.70506398130927,0.0 | 118.12728620353147,0.0 | 115.80728620353146,0.0 | 112.97617509242039,0.0 | 110.65617509242038,0.0 | 104.73617509242038,0.0 | 100.77617509242037,0.0 | 98.92432324056853,0.0 | 95.54654546279073,0.0 | 94.11839731464259,0.0 | 92.26654546279073,0.0 | 90.4146936109389,0.0 | 90.07987879612406,0.0 | 90.07987879612406,0.0 | end | begin (197.5, 0.0) bounds (0.0, 0.0, 393.0, 30.333333333333332) | 198.1785185185185,0.0 | 198.85703703703706,0.0 | 200.70888888888888,0.0 | 203.54000000000002,0.0 | 209.46,0.0 | 213.42000000000002,0.0 | 217.38000000000002,0.0 | 220.2111111111111,0.0 | 224.1711111111111,0.0 | 227.00222222222223,0.0 | 231.58,0.0 | 234.4111111111111,0.0 | 238.98888888888888,0.0 | 243.5666666666667,0.0 | 248.79777777777778,0.0 | 251.62888888888892,0.0 | 256.20666666666665,0.0 | 260.78444444444443,0.0 | 262.2125925925926,0.0 | 264.5325925925926,0.0 | 271.93703703703704,0.0 | 274.25703703703704,0.0 | 277.08814814814815,0.0 | 279.40814814814814,0.0 | 283.3681481481482,0.0 | 285.6881481481482,0.0 | 289.64814814814815,0.0 | 291.49999999999994,0.0 | 294.87777777777774,0.0 | 296.30592592592586,0.0 | 299.1370370370371,0.0 | 300.17703703703705,0.0 | 300.85555555555555,0.0 | 300.85555555555555,0.0 | end | begin (197.5, 0.0) bounds (0.0, 0.0, 393.0, 30.333333333333332) | 197.5,-0.6785185185185983 | 197.5,-2.5303703703703997 | 197.5,-3.2088888888888785 | 197.5,-8.440000000000142 | 197.5,-10.291851851851943 | 197.5,-16.211851851851943 | 197.5,-19.042962962963117 | 197.5,-23.002962962963114 | 197.5,-25.834074074074106 | 197.5,-30.411851851851956 | 197.5,-32.73185185185196 | 197.5,-35.56296296296313 | 197.5,-38.39407407407412 | 197.5,-41.22518518518529 | 197.5,-45.80296296296314 | 197.5,-48.634074074074135 | 197.5,-53.21185185185198 | 197.5,-57.78962962962983 | 197.5,-60.62074074074082 | 197.5,-63.451851851852 | 197.5,-68.02962962962985 | 197.5,-70.86074074074084 | 197.5,-73.18074074074083 | 197.5,-76.011851851852 | 197.5,-78.33185185185201 | 197.5,-82.90962962962985 | 197.5,-86.86962962962986 | 197.5,-88.72148148148166 | 197.5,-91.04148148148165 | 197.5,-94.41925925925938 | 197.5,-96.27111111111132 | 197.5,-98.59111111111133 | 197.5,-100.01925925925939 | 197.5,-101.05925925925938 | 197.5,-101.05925925925938 | end | begin (197.5, 0.0) bounds (0.0, 0.0, 393.0, 30.333333333333332) | 197.5,0.6785185185184786 | 197.5,2.53037037037028 | 197.5,4.85037037037028 | 197.5,13.050370370370281 | 197.5,20.454814814814902 | 197.5,25.032592592592536 | 197.5,29.610370370370386 | 197.5,34.18814814814824 | 197.5,44.04252876733689 | 197.5,48.0025287673369 | 197.5,51.96252876733689 | 197.5,54.79363987844806 | 197.5,57.11363987844807 | 197.5,57.11363987844807 | end | 
+    t =    48.98s Find the Target Application 'io.netbird.app.sshterminalhost'
+    t =    49.84s Added attachment named 'Screenshot of Target Application 'io.netbird.app.sshterminalhost'.png'
+    t =    49.85s Tear Down
+Test Case '-[NetBirdUITests.SSHTerminalUITests testProbeTall]' passed (50.701 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 297.105 (297.112) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 297.105 (297.115) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 297.105 (297.118) seconds
+** TEST EXECUTE SUCCEEDED **
