@@ -118,6 +118,14 @@ final class SSHTerminalUITests: XCTestCase {
         XCTAssertEqual(typed, #""teh  \"ls\" --all\r\u{7F}""#)
     }
 
+    func testDraggingTheSpaceBarMovesTheCursor() {
+        for (drag, key) in [(CGVector(dx: -80, dy: 0), "D"), (CGVector(dx: 80, dy: 0), "C"), (CGVector(dx: 0, dy: -80), "A")] {
+            launch(showing: rows(80))
+            dragTheSpaceBar(by: drag)
+            assertOnlyInput("\\u{1B}[\(key)")
+        }
+    }
+
     /// The system closes the keyboard to select. Nothing may move until it is back.
     func testTheKeyboardReturnsAfterASelection() {
         launch(showing: rows(80))
@@ -203,6 +211,27 @@ final class SSHTerminalUITests: XCTestCase {
     private func copied() -> String {
         XCTAssertTrue(waitForLabel("copied", NSPredicate(format: "label != ''")))
         return app.staticTexts["copied"].label
+    }
+
+    private func dragTheSpaceBar(by offset: CGVector) {
+        row("row 75").tap()
+        let space = app.keyboards.keys["space"]
+        XCTAssertTrue(space.waitForExistence(timeout: 30))
+        let middle = space.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        let drag = { middle.press(forDuration: 1.5, thenDragTo: middle.withOffset(offset), withVelocity: 60, thenHoldForDuration: 0.5) }
+        drag()
+        // A new simulator covers the keyboard with an introduction at first.
+        let introduction = app.buttons["Continue"]
+        if introduction.waitForExistence(timeout: 3) {
+            introduction.tap()
+            drag()
+        }
+    }
+
+    /// The same key several times and nothing else. How often is up to the system.
+    private func assertOnlyInput(_ key: String) {
+        XCTAssertTrue(waitForInput(containing: key + "\"\"" + key))
+        XCTAssertEqual(app.staticTexts["input"].label.replacingOccurrences(of: "\"\(key)\"", with: ""), "")
     }
 
     private func waitForInput(containing text: String) -> Bool {

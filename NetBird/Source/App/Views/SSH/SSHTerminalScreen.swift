@@ -181,6 +181,36 @@ private final class SSHTerminalKeyboard: UITextView, UITextViewDelegate {
         if let text = UIPasteboard.general.string { onPaste(text) }
     }
 
+    // MARK: Cursor
+
+    /// The drag of the held space bar. nil while the system moves the cursor
+    /// itself, in text that is still being composed.
+    private var cursorDrag: SSHCursorDrag?
+
+    override func beginFloatingCursor(at point: CGPoint) {
+        if markedTextRange == nil {
+            cursorDrag = SSHCursorDrag(at: point)
+        } else {
+            super.beginFloatingCursor(at: point)
+        }
+    }
+
+    override func updateFloatingCursor(at point: CGPoint) {
+        guard let steps = cursorDrag?.move(to: point) else { return super.updateFloatingCursor(at: point) }
+        press(steps.cols < 0 ? .keyboardLeftArrow : .keyboardRightArrow, times: abs(steps.cols))
+        press(steps.rows < 0 ? .keyboardUpArrow : .keyboardDownArrow, times: abs(steps.rows))
+    }
+
+    override func endFloatingCursor() {
+        if cursorDrag == nil { super.endFloatingCursor() }
+        cursorDrag = nil
+    }
+
+    private func press(_ usage: UIKeyboardHIDUsage, times: Int) {
+        guard let key = Self.keys[usage] else { return }
+        for _ in 0..<times { onKey(["key": key.name, "keyCode": key.code]) }
+    }
+
     // MARK: Hardware keyboard
 
     /// The keys that type no text, with the names and codes a page knows them by.
