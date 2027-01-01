@@ -180,6 +180,14 @@ final class SSHTerminalUITests: XCTestCase {
                        #""\u{1B}[1;6C\u{1B}[Z\u{03}""#)
     }
 
+    func testPicture() {
+        let log = (0..<40).map { i in ["row \(i) building the image", "row \(i) pushing the image to the registry", "row \(i) error: disk is full", "row \(i) retrying in 5 seconds"][i % 4] }
+        launch(showing: log.joined(separator: "\r\n"))
+        word(in: "row 14").press(forDuration: 1, thenDragTo: word(in: "row 19"), withVelocity: 60, thenHoldForDuration: 1)
+        if !app.menuItems["Copy"].waitForExistence(timeout: 5) { word(in: "row 16").tap(); _ = app.menuItems["Copy"].waitForExistence(timeout: 10) }
+        let picture = XCTAttachment(screenshot: app.screenshot()); picture.lifetime = .keepAlways; picture.name = "picture"; add(picture)
+    }
+
     // MARK: - Helpers
 
     private func rows(_ count: Int) -> String {
@@ -225,7 +233,14 @@ final class SSHTerminalUITests: XCTestCase {
         let space = app.keyboards.keys["space"]
         XCTAssertTrue(space.waitForExistence(timeout: 30))
         let middle = space.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-        middle.press(forDuration: 1.5, thenDragTo: middle.withOffset(offset), withVelocity: 60, thenHoldForDuration: 0.5)
+        let drag = { middle.press(forDuration: 1.5, thenDragTo: middle.withOffset(offset), withVelocity: 60, thenHoldForDuration: 0.5) }
+        drag()
+        // A new simulator covers the keyboard with an introduction at first.
+        let introduction = app.buttons["Continue"]
+        if introduction.waitForExistence(timeout: 3) {
+            introduction.tap()
+            drag()
+        }
     }
 
     /// The same key several times and nothing else. How often is up to the system.
