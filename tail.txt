@@ -1,0 +1,80 @@
+Test suite 'ProfileMigrationTests' started on 'Clone 1 of iPhone 16 - NetBird (19241)'
+Test case 'ProfileMigrationTests.testDefaultStaysDefaultAtRootNotUUID()' passed on 'Clone 1 of iPhone 16 - NetBird (19241)' (0.068 seconds)
+Test case 'ProfileMigrationTests.testDeletedProfileIsNotMigrated()' passed on 'Clone 1 of iPhone 16 - NetBird (19241)' (0.028 seconds)
+Test case 'ProfileMigrationTests.testLoggedOutProfileStillListedWithServerURL()' passed on 'Clone 1 of iPhone 16 - NetBird (19241)' (0.025 seconds)
+Test case 'ProfileMigrationTests.testNamedProfileMigratesToIdFileAndGoReadsItBack()' passed on 'Clone 1 of iPhone 16 - NetBird (19241)' (0.036 seconds)
+Test case 'ProfileMigrationTests.testNoLegacyLayoutWritesMarkerWithoutCreatingProfiles()' passed on 'Clone 1 of iPhone 16 - NetBird (19241)' (0.021 seconds)
+Test case 'ProfileMigrationTests.testReRunIsIdempotent()' passed on 'Clone 1 of iPhone 16 - NetBird (19241)' (0.035 seconds)
+Test case 'ProfileMigrationTests.testSettingsModificationTargetsResolvedProfileAndReadsBack()' passed on 'Clone 1 of iPhone 16 - NetBird (19241)' (0.086 seconds)
+Test suite 'SSHSessionManagerTests' started on 'Clone 1 of iPhone 16 - NetBird (19241)'
+Test case 'SSHSessionManagerTests.testBlockedInputHoldsUpNothingElse()' passed on 'Clone 1 of iPhone 16 - NetBird (19241)' (0.036 seconds)
+Test case 'SSHSessionManagerTests.testInputOfASessionRunsInOrder()' passed on 'Clone 1 of iPhone 16 - NetBird (19241)' (0.010 seconds)
+Test suite 'MDMBridgeIntegrationTests' started on 'Clone 1 of iPhone 16 - NetBird (19241)'
+Test case 'MDMBridgeIntegrationTests.testAppProcessNeverReadsTheMirror()' passed on 'Clone 1 of iPhone 16 - NetBird (19241)' (0.011 seconds)
+Test case 'MDMBridgeIntegrationTests.testExtensionPrefersItsOwnDomainWhenPresent()' passed on 'Clone 1 of iPhone 16 - NetBird (19241)' (0.005 seconds)
+Test case 'MDMBridgeIntegrationTests.testFetcherSerializesManagedConfiguration()' passed on 'Clone 1 of iPhone 16 - NetBird (19241)' (0.011 seconds)
+Test case 'MDMBridgeIntegrationTests.testMirrorCarriesPolicyToTheExtension()' passed on 'Clone 1 of iPhone 16 - NetBird (19241)' (0.005 seconds)
+Test case 'MDMBridgeIntegrationTests.testNoManagedConfigurationYieldsEmptyPolicy()' passed on 'Clone 1 of iPhone 16 - NetBird (19241)' (0.012 seconds)
+Test case 'MDMBridgeIntegrationTests.testPartialPolicyLocksOnlyNamedKeys()' passed on 'Clone 1 of iPhone 16 - NetBird (19241)' (0.012 seconds)
+Test case 'MDMBridgeIntegrationTests.testPushedPolicyReachesRestrictions()' passed on 'Clone 1 of iPhone 16 - NetBird (19241)' (0.007 seconds)
+Test case 'MDMBridgeIntegrationTests.testRemovingThePolicyClearsTheMirror()' passed on 'Clone 1 of iPhone 16 - NetBird (19241)' (0.011 seconds)
+Test case 'MDMBridgeIntegrationTests.testUnchangedPolicyDoesNotRewriteTheMirror()' passed on 'Clone 1 of iPhone 16 - NetBird (2027-01-01 00:13:01.362 xcodebuild[4177:66377]  iOSSimulator: 29275202-4854-4005-A7AF-CB0BB8707F2D: Failed to launch app with identifier: io.github.hansehart.netbird and options: {
+    "activate_suspended" = 0;
+    arguments =     (
+        "-FIRDebugEnabled"
+    );
+    environment =     {
+        "APP_DISTRIBUTOR_ID_OVERRIDE" = "com.apple.AppStore";
+        "CA_ASSERT_MAIN_THREAD_TRANSACTIONS" = 0;
+        "CA_DEBUG_TRANSACTIONS" = 0;
+        "DYLD_FRAMEWORK_PATH" = "/Users/runner/Library/Developer/Xcode/DerivedData/NetBird-ggyvjavamyumdjaabnmxpblacrpb/Build/Products/Debug-iphonesimulator:/Users/runner/Library/Developer/Xcode/DerivedData/NetBird-ggyvjavamyumdjaabnmxpblacrpb/Build/Products/Debug-iphonesimulator/PackageFrameworks:/Applications/Xcode_26.1.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks";
+        "DYLD_INSERT_LIBRARIES" = "/usr/lib/libRPAC.dylib:/Users/runner/Library/Developer/Xcode/DerivedData/NetBird-ggyvjavamyumdjaabnmxpblacrpb/Build/Products/Debug-iphonesimulator/NetBird.app/Frameworks/libXCTestBundleInject.dylib:/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/usr/lib/libMainThreadChecker.dylib:/usr/lib/libRPAC.dylib";
+        "DYLD_LIBRARY_PATH" = "/Users/runner/Library/Developer/Xcode/DerivedData/NetBird-ggyvjavamyumdjaabnmxpblacrpb/Build/Products/Debug-iphonesimulator:/Applications/Xcode_26.1.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib";
+        "LLVM_PROFILE_FILE" = "/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/io.github.hansehart.netbird/901A92BB-D680-448E-9C49-E9049C39AE43-4177-000000053AAA41DA/E1599621-00BB-4AAD-ACFD-235899BD169B-%p%c.profraw";
+        NSApplicationQuitWithoutSuddenTermination = YES;
+        NSUnbufferedIO = YES;
+        "OS_ACTIVITY_DT_MODE" = YES;
+        "PERFC_ENABLE_EXTENDED_DIAGNOSTIC_FORMAT" = 1;
+        "PERFC_ENABLE_PROFILE_MODE" = 1;
+        "PERFC_RESET_INSERT_LIBRARIES" = 1;
+        "PERFC_SUPPRESS_SYSTEM_REPORTS" = 1;
+        "RUN_DESTINATION_DEVICE_NAME" = "Clone 2 of iPhone 16";
+        "RUN_DESTINATION_DEVICE_PLATFORM_IDENTIFIER" = "com.apple.platform.iphonesimulator";
+        "RUN_DESTINATION_DEVICE_UDID" = "29275202-4854-4005-A7AF-CB0BB8707F2D";
+        "SQLITE_ENABLE_THREAD_ASSERTIONS" = 1;
+        TERM = dumb;
+        XCInjectBundleInto = unused;
+        "XCODE_SCHEME_NAME" = NetBird;
+        "XCODE_TEST_PLAN_NAME" = NetBird;
+        XCTestBundleInjectPath = "/usr/lib/libRPAC.dylib:/Users/runner/Library/Developer/Xcode/DerivedData/NetBird-ggyvjavamyumdjaabnmxpblacrpb/Build/Products/Debug-iphonesimulator/NetBird.app/Frameworks/libXCTestBundleInject.dylib:/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/usr/lib/libMainThreadChecker.dylib:/usr/lib/libRPAC.dylib";
+        XCTestBundlePath = "PlugIns/NetBirdTests.xctest";
+        XCTestConfigurationFilePath = "";
+        XCTestSessionIdentifier = "35835ADB-2E77-4938-9945-C432B96A6D30";
+        "__XCODE_BUILT_PRODUCTS_DIR_PATHS" = "/Users/runner/Library/Developer/Xcode/DerivedData/NetBird-ggyvjavamyumdjaabnmxpblacrpb/Build/Products/Debug-iphonesimulator";
+        "__XPC_DYLD_FRAMEWORK_PATH" = "/Users/runner/Library/Developer/Xcode/DerivedData/NetBird-ggyvjavamyumdjaabnmxpblacrpb/Build/Products/Debug-iphonesimulator";
+        "__XPC_DYLD_LIBRARY_PATH" = "/Users/runner/Library/Developer/Xcode/DerivedData/NetBird-ggyvjavamyumdjaabnmxpblacrpb/Build/Products/Debug-iphonesimulator";
+        "__XPC_LLVM_PROFILE_FILE" = "/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/io.github.hansehart.netbird/901A92BB-D680-448E-9C49-E9049C39AE43-4177-000000053AAA41DA/E1599621-00BB-4AAD-ACFD-235899BD169B-%p%c.profraw";
+    };
+    stderr = "/dev/ttys001";
+    stdout = "/dev/ttys001";
+    "terminate_running_process" = 1;
+    "wait_for_debugger" = 1;
+} (error = Error Domain=NSMachErrorDomain Code=-308 "(ipc/mig) server died")
+2027-01-01 00:13:28.666 xcodebuild[4177:14700] [MT] IDETestOperationsObserverDebug: 863.319 elapsed -- Testing started completed.
+2027-01-01 00:13:28.667 xcodebuild[4177:14700] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 00:13:28.667 xcodebuild[4177:14700] [MT] IDETestOperationsObserverDebug: 863.319 sec, +863.319 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/ios-client/ios-client/ios-client/TestResults.xcresult
+
+** TEST SUCCEEDED **
+
+19241)' (0.897 seconds)
+Test suite 'SSHTerminalPageTests' started on 'Clone 1 of iPhone 16 - NetBird (19241)'
+Test case 'SSHTerminalPageTests.testArrowKeysFollowTheProgramsMode()' passed on 'Clone 1 of iPhone 16 - NetBird (19241)' (6.524 seconds)
+Test case 'SSHTerminalPageTests.testASwipeOnTheAlternateScreenSendsCursorKeys()' passed on 'Clone 1 of iPhone 16 - NetBird (19241)' (1.136 seconds)
+Test case 'SSHTerminalPageTests.testASwipeReachesAProgramThatTracksTheMouse()' passed on 'Clone 1 of iPhone 16 - NetBird (19241)' (22.043 seconds)
+Test case 'SSHTerminalPageTests.testATapClicksInAProgramThatTracksTheMouse()' passed on 'Clone 1 of iPhone 16 - NetBird (19241)' (2.798 seconds)
+Test case 'SSHTerminalPageTests.testLiveQueriesAreAnsweredAfterAReplay()' passed on 'Clone 1 of iPhone 16 - NetBird (19241)' (1.297 seconds)
+Test case 'SSHTerminalPageTests.testReplayedQueriesSendNothing()' passed on 'Clone 1 of iPhone 16 - NetBird (19241)' (1.362 seconds)
+Test case 'SSHTerminalPageTests.testTypedTextAndKeysAreSentInOrder()' passed on 'Clone 1 of iPhone 16 - NetBird (19241)' (17.150 seconds)
