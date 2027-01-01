@@ -165,24 +165,40 @@ final class SSHTerminalUITests: XCTestCase {
                        #""\u{1B}[1;6C\u{1B}[Z\u{03}""#)
     }
 
-    func testProbeNone() { probe("") }
-    func testProbeMiddle() { probe("middle") }
-    func testProbeTall() { probe("tall") }
-    func testProbeBounds() { probe("bounds") }
-
-    private func probe(_ caret: String) {
-        app.launchEnvironment["CARET"] = caret
-        launch(showing: rows(80))
-        row("row 75").tap()
-        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 30))
-        print("PROBE keys", app.keyboards.keys.allElementsBoundByIndex.map(\.identifier))
-        let space = app.keyboards.keys["space"].coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-        for (name, x, y) in [("left", -80.0, 0.0), ("right", 80, 0), ("up", 0, -80), ("down", 0, 40)] {
-            space.press(forDuration: 1.5, thenDragTo: space.withOffset(CGVector(dx: x, dy: y)), withVelocity: 60, thenHoldForDuration: 0.5)
-            print("PROBE", caret, name, app.staticTexts["input"].label)
-            print("PROBE", caret, name, app.staticTexts["copied"].label.replacingOccurrences(of: "\n", with: " | "))
+    /// The page has no text layer, so rows are found by position.
+    func testPage160() {
+        for taps in [1, 2, 3] {
+            start("\(taps) taps")
+            point(5).tap(withNumberOfTaps: taps, numberOfTouches: 1)
+            report("\(taps) taps")
         }
-        add(XCTAttachment(screenshot: app.screenshot()))
+        start("hold")
+        point(5).press(forDuration: 1)
+        report("hold")
+        start("drag")
+        point(5).press(forDuration: 1, thenDragTo: point(9), withVelocity: 60, thenHoldForDuration: 0.5)
+        report("drag")
+        point(9).press(forDuration: 0.05, thenDragTo: point(12), withVelocity: 60, thenHoldForDuration: 0.5)
+        report("drag again from its end")
+    }
+
+    private func point(_ row: CGFloat) -> XCUICoordinate {
+        app.webViews.firstMatch.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 75, dy: 6 + (row + 0.5) * 14))
+    }
+
+    private func start(_ name: String) {
+        app.launchEnvironment["OUTPUT"] = (0..<30).map { "row \($0) alpha\($0) end" }.joined(separator: "\r\n")
+        app.launch()
+        XCTAssertTrue(app.webViews.firstMatch.waitForExistence(timeout: 120))
+        _ = app.staticTexts["never"].waitForExistence(timeout: 8)
+    }
+
+    private func report(_ name: String) {
+        _ = app.staticTexts["never"].waitForExistence(timeout: 2)
+        let picture = XCTAttachment(screenshot: app.screenshot()); picture.lifetime = .keepAlways; picture.name = name; add(picture)
+        app.buttons["Copy key"].tap()
+        _ = app.staticTexts["never"].waitForExistence(timeout: 2)
+        print("PROBE", name, "=>", app.staticTexts["copied"].label.debugDescription)
     }
 
     // MARK: - Helpers

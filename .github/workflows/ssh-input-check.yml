@@ -3,7 +3,7 @@ name: SSH input check
 # Runs the terminal's UI tests on an Intel Mac and leaves the results on a branch.
 on:
   push:
-    branches: [probe/ssh-cursor]
+    branches: [probe/ssh-160-page]
 concurrency:
   group: ssh-input-check-${{ github.sha }}
   cancel-in-progress: true
@@ -46,4 +46,4 @@ jobs:
           git init -q -b results && git add .
           git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Results of run $GITHUB_RUN_ID"
           git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "${{ github.token }}" | base64)" \
-            push -q "https://github.com/$GITHUB_REPOSITORY" "results:probe/ssh-cursor-results-$GITHUB_RUN_NUMBER"
+            push -q "https://github.com/$GITHUB_REPOSITORY" "results:probe/ssh-160-page-results-$GITHUB_RUN_NUMBER"
