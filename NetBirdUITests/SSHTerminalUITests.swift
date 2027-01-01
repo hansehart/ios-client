@@ -187,7 +187,7 @@ final class SSHTerminalUITests: XCTestCase {
     }
 
     private func start(_ name: String) {
-        app.launchEnvironment["OUTPUT"] = (0..<60).map { "row \($0) alpha\($0) end" }.joined(separator: "\r\n")
+        app.launchEnvironment["OUTPUT"] = (0..<60).map { "row \($0) alpha\($0) bravo\($0) charlie\($0) delta\($0)" }.joined(separator: "\r\n")
         app.launch()
         XCTAssertTrue(app.webViews.firstMatch.waitForExistence(timeout: 120))
         _ = app.staticTexts["never"].waitForExistence(timeout: 8)
