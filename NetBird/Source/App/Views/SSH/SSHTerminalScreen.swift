@@ -181,6 +181,42 @@ private final class SSHTerminalKeyboard: UITextView, UITextViewDelegate {
         if let text = UIPasteboard.general.string { onPaste(text) }
     }
 
+    // MARK: Cursor
+
+    /// Where the finger on the space bar was at the last step.
+    private var cursorPoint = CGPoint.zero
+
+    override func beginFloatingCursor(at point: CGPoint) {
+        // Composing moves the cursor in its own text.
+        guard markedTextRange == nil else { return super.beginFloatingCursor(at: point) }
+        cursorPoint = point
+    }
+
+    /// Sends an arrow key for each cell. A step drops what the finger drifted
+    /// on the other axis, or moving along a command would recall an older one.
+    override func updateFloatingCursor(at point: CGPoint) {
+        guard markedTextRange == nil else { return super.updateFloatingCursor(at: point) }
+        let cell = " ".size(withAttributes: [.font: font as Any])
+        let cols = Int((point.x - cursorPoint.x) / cell.width)
+        let rows = Int((point.y - cursorPoint.y) / cell.height)
+        if cols != 0, abs(cols) >= abs(rows) {
+            cursorPoint = CGPoint(x: cursorPoint.x + CGFloat(cols) * cell.width, y: point.y)
+            press(cols < 0 ? .keyboardLeftArrow : .keyboardRightArrow, times: abs(cols))
+        } else if rows != 0 {
+            cursorPoint = CGPoint(x: point.x, y: cursorPoint.y + CGFloat(rows) * cell.height)
+            press(rows < 0 ? .keyboardUpArrow : .keyboardDownArrow, times: abs(rows))
+        }
+    }
+
+    override func endFloatingCursor() {
+        if markedTextRange != nil { super.endFloatingCursor() }
+    }
+
+    private func press(_ usage: UIKeyboardHIDUsage, times: Int) {
+        guard let key = Self.keys[usage] else { return }
+        for _ in 0..<times { onKey(["key": key.name, "keyCode": key.code]) }
+    }
+
     // MARK: Hardware keyboard
 
     /// The keys that type no text, with the names and codes a page knows them by.
