@@ -126,13 +126,6 @@ final class SSHTerminalUITests: XCTestCase {
         }
     }
 
-    /// Up would replace the command with an older one.
-    func testAnUnsteadyDragOfTheSpaceBarStaysInTheLine() {
-        launch(showing: rows(80))
-        dragTheSpaceBar(by: CGVector(dx: -80, dy: -30))
-        assertOnlyInput("\\u{1B}[D")
-    }
-
     /// The system closes the keyboard to select. Nothing may move until it is back.
     func testTheKeyboardReturnsAfterASelection() {
         launch(showing: rows(80))

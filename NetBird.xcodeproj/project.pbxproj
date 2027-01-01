@@ -224,6 +224,7 @@
 		AA0021012F22002100000001 /* SSHSessionManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0021002F22002100000001 /* SSHSessionManagerTests.swift */; };
 		AA0022012F22002200000001 /* SSHScrollbackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0022002F22002200000001 /* SSHScrollbackTests.swift */; };
 		AA0020012F22002000000001 /* SSHTerminalPageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0020002F22002000000001 /* SSHTerminalPageTests.swift */; };
+		AA0026012F22002600000001 /* SSHCursorDragTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0026002F22002600000001 /* SSHCursorDragTests.swift */; };
 		AA0017012F22001700000001 /* WidgetProfilePathsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0017002F22001700000001 /* WidgetProfilePathsTests.swift */; };
 		AA0002052F22000200000001 /* ProfileBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002012F22000200000001 /* ProfileBadge.swift */; };
 		AA0002062F22000200000001 /* ProfilesListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002022F22000200000001 /* ProfilesListView.swift */; };
@@ -258,7 +259,9 @@
 		F6491406222BABA2C255A582 /* SSHTerminalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0787606E78348571292F3BED /* SSHTerminalView.swift */; };
 		FF1349B3FD24FBF5354397BF /* SSHSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B530BFC3D5396F11FD397A74 /* SSHSessionManager.swift */; };
 		AA0024022F22002400000001 /* SSHTerminalScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0024012F22002400000001 /* SSHTerminalScreen.swift */; };
+		AA0025022F22002500000001 /* SSHCursorDrag.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0025012F22002500000001 /* SSHCursorDrag.swift */; };
 		AA0024032F22002400000001 /* SSHTerminalScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0024012F22002400000001 /* SSHTerminalScreen.swift */; };
+		AA0025032F22002500000001 /* SSHCursorDrag.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0025012F22002500000001 /* SSHCursorDrag.swift */; };
 		AA0024042F22002400000001 /* Terminal in Resources */ = {isa = PBXBuildFile; fileRef = 2C7C32B75979A07D28C5193D /* Terminal */; };
 /* End PBXBuildFile section */
 
@@ -468,6 +471,7 @@
 		AA0021002F22002100000001 /* SSHSessionManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHSessionManagerTests.swift; sourceTree = "<group>"; };
 		AA0022002F22002200000001 /* SSHScrollbackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHScrollbackTests.swift; sourceTree = "<group>"; };
 		AA0020002F22002000000001 /* SSHTerminalPageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHTerminalPageTests.swift; sourceTree = "<group>"; };
+		AA0026002F22002600000001 /* SSHCursorDragTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHCursorDragTests.swift; sourceTree = "<group>"; };
 		AA0017002F22001700000001 /* WidgetProfilePathsTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetProfilePathsTests.swift; sourceTree = "<group>"; };
 		AA0002012F22000200000001 /* ProfileBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileBadge.swift; sourceTree = "<group>"; };
 		AA0002022F22000200000001 /* ProfilesListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfilesListView.swift; sourceTree = "<group>"; };
@@ -496,6 +500,7 @@
 		F1B292092EE0BC40001D91B8 /* GlobalConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalConstants.swift; sourceTree = "<group>"; };
 		F8BCB110545747678AA5A9C2 /* TVServerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVServerView.swift; sourceTree = "<group>"; };
 		AA0024012F22002400000001 /* SSHTerminalScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHTerminalScreen.swift; sourceTree = "<group>"; };
+		AA0025012F22002500000001 /* SSHCursorDrag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHCursorDrag.swift; sourceTree = "<group>"; };
 		AA0024052F22002400000001 /* SSHTerminalHost.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SSHTerminalHost.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA0024062F22002400000001 /* NetBirdUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NetBirdUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -889,6 +894,7 @@
 				AA0021002F22002100000001 /* SSHSessionManagerTests.swift */,
 				AA0022002F22002200000001 /* SSHScrollbackTests.swift */,
 				AA0020002F22002000000001 /* SSHTerminalPageTests.swift */,
+				AA0026002F22002600000001 /* SSHCursorDragTests.swift */,
 				AA0016002F22001600000001 /* WidgetURLActionTests.swift */,
 			);
 			path = NetBirdTests;
@@ -917,6 +923,7 @@
 			isa = PBXGroup;
 			children = (
 				AA0024012F22002400000001 /* SSHTerminalScreen.swift */,
+				AA0025012F22002500000001 /* SSHCursorDrag.swift */,
 				0787606E78348571292F3BED /* SSHTerminalView.swift */,
 				C00ADEFCC1B21B0A9724EB89 /* SSHConnectSheet.swift */,
 				1F48DE55DC12388C90EAB6BD /* SSHKeyboardAccessoryView.swift */,
@@ -1517,6 +1524,7 @@
 				BB001A012F99000000000001 /* TroubleshootView.swift in Sources */,
 				B4C6A34FE3D10212F7CF8008 /* SSHIPC.swift in Sources */,
 				AA0024022F22002400000001 /* SSHTerminalScreen.swift in Sources */,
+				AA0025022F22002500000001 /* SSHCursorDrag.swift in Sources */,
 				F6491406222BABA2C255A582 /* SSHTerminalView.swift in Sources */,
 				6322AE9CFD7A43C9F3845712 /* SSHSessionStore.swift in Sources */,
 				C87263E8CAE2316576801195 /* SSHConnectSheet.swift in Sources */,
@@ -1540,6 +1548,7 @@
 				AA0021012F22002100000001 /* SSHSessionManagerTests.swift in Sources */,
 				AA0022012F22002200000001 /* SSHScrollbackTests.swift in Sources */,
 				AA0020012F22002000000001 /* SSHTerminalPageTests.swift in Sources */,
+				AA0026012F22002600000001 /* SSHCursorDragTests.swift in Sources */,
 				94F739DA3E076313908BA6DF /* GlobalConstantsTests.swift in Sources */,
 				AA0016012F22001600000001 /* WidgetURLActionTests.swift in Sources */,
 				E2A000042F90000100000001 /* NetworkReconnectionStateTests.swift in Sources */,
@@ -1563,6 +1572,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				AA0024032F22002400000001 /* SSHTerminalScreen.swift in Sources */,
+				AA0025032F22002500000001 /* SSHCursorDrag.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

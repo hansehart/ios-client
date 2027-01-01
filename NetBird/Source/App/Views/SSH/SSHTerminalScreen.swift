@@ -183,33 +183,27 @@ private final class SSHTerminalKeyboard: UITextView, UITextViewDelegate {
 
     // MARK: Cursor
 
-    /// Where the finger on the space bar was at the last step.
-    private var cursorPoint = CGPoint.zero
+    /// The drag of the held space bar. nil while the system moves the cursor
+    /// itself, in text that is still being composed.
+    private var cursorDrag: SSHCursorDrag?
 
     override func beginFloatingCursor(at point: CGPoint) {
-        // Composing moves the cursor in its own text.
-        guard markedTextRange == nil else { return super.beginFloatingCursor(at: point) }
-        cursorPoint = point
-    }
-
-    /// Sends an arrow key for each cell. A step drops what the finger drifted
-    /// on the other axis, or moving along a command would recall an older one.
-    override func updateFloatingCursor(at point: CGPoint) {
-        guard markedTextRange == nil else { return super.updateFloatingCursor(at: point) }
-        let cell = " ".size(withAttributes: [.font: font as Any])
-        let cols = Int((point.x - cursorPoint.x) / cell.width)
-        let rows = Int((point.y - cursorPoint.y) / cell.height)
-        if cols != 0, abs(cols) >= abs(rows) {
-            cursorPoint = CGPoint(x: cursorPoint.x + CGFloat(cols) * cell.width, y: point.y)
-            press(cols < 0 ? .keyboardLeftArrow : .keyboardRightArrow, times: abs(cols))
-        } else if rows != 0 {
-            cursorPoint = CGPoint(x: point.x, y: cursorPoint.y + CGFloat(rows) * cell.height)
-            press(rows < 0 ? .keyboardUpArrow : .keyboardDownArrow, times: abs(rows))
+        if markedTextRange == nil {
+            cursorDrag = SSHCursorDrag(at: point)
+        } else {
+            super.beginFloatingCursor(at: point)
         }
     }
 
+    override func updateFloatingCursor(at point: CGPoint) {
+        guard let steps = cursorDrag?.move(to: point) else { return super.updateFloatingCursor(at: point) }
+        press(steps.cols < 0 ? .keyboardLeftArrow : .keyboardRightArrow, times: abs(steps.cols))
+        press(steps.rows < 0 ? .keyboardUpArrow : .keyboardDownArrow, times: abs(steps.rows))
+    }
+
     override func endFloatingCursor() {
-        if markedTextRange != nil { super.endFloatingCursor() }
+        if cursorDrag == nil { super.endFloatingCursor() }
+        cursorDrag = nil
     }
 
     private func press(_ usage: UIKeyboardHIDUsage, times: Int) {
