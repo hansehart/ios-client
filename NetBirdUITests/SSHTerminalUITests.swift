@@ -225,7 +225,14 @@ final class SSHTerminalUITests: XCTestCase {
         let space = app.keyboards.keys["space"]
         XCTAssertTrue(space.waitForExistence(timeout: 30))
         let middle = space.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-        middle.press(forDuration: 1.5, thenDragTo: middle.withOffset(offset), withVelocity: 60, thenHoldForDuration: 0.5)
+        let drag = { middle.press(forDuration: 1.5, thenDragTo: middle.withOffset(offset), withVelocity: 60, thenHoldForDuration: 0.5) }
+        drag()
+        // A new simulator covers the keyboard with an introduction at first.
+        let introduction = app.buttons["Continue"]
+        if introduction.waitForExistence(timeout: 3) {
+            introduction.tap()
+            drag()
+        }
     }
 
     /// The same key several times and nothing else. How often is up to the system.
