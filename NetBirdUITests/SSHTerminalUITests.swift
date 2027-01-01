@@ -169,7 +169,7 @@ final class SSHTerminalUITests: XCTestCase {
     func testPage160() {
         for taps in [1, 2, 3] {
             start("\(taps) taps")
-            point(5).tap(withNumberOfTaps: taps, numberOfTouches: 1)
+            app.webViews.firstMatch.tap(withNumberOfTaps: taps, numberOfTouches: 1)
             report("\(taps) taps")
         }
         start("hold")
@@ -187,7 +187,7 @@ final class SSHTerminalUITests: XCTestCase {
     }
 
     private func start(_ name: String) {
-        app.launchEnvironment["OUTPUT"] = (0..<30).map { "row \($0) alpha\($0) end" }.joined(separator: "\r\n")
+        app.launchEnvironment["OUTPUT"] = (0..<60).map { "row \($0) alpha\($0) end" }.joined(separator: "\r\n")
         app.launch()
         XCTAssertTrue(app.webViews.firstMatch.waitForExistence(timeout: 120))
         _ = app.staticTexts["never"].waitForExistence(timeout: 8)
