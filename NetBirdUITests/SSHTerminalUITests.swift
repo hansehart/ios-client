@@ -118,6 +118,21 @@ final class SSHTerminalUITests: XCTestCase {
         XCTAssertEqual(typed, #""teh  \"ls\" --all\r\u{7F}""#)
     }
 
+    func testDraggingTheSpaceBarMovesTheCursor() {
+        for (drag, key) in [(CGVector(dx: -80, dy: 0), "D"), (CGVector(dx: 80, dy: 0), "C"), (CGVector(dx: 0, dy: -80), "A")] {
+            launch(showing: rows(80))
+            dragTheSpaceBar(by: drag)
+            assertOnlyInput("\\u{1B}[\(key)")
+        }
+    }
+
+    /// Up would replace the command with an older one.
+    func testAnUnsteadyDragOfTheSpaceBarStaysInTheLine() {
+        launch(showing: rows(80))
+        dragTheSpaceBar(by: CGVector(dx: -80, dy: -30))
+        assertOnlyInput("\\u{1B}[D")
+    }
+
     /// The system closes the keyboard to select. Nothing may move until it is back.
     func testTheKeyboardReturnsAfterASelection() {
         launch(showing: rows(80))
@@ -165,26 +180,6 @@ final class SSHTerminalUITests: XCTestCase {
                        #""\u{1B}[1;6C\u{1B}[Z\u{03}""#)
     }
 
-    func testProbeNone() { probe("") }
-    func testProbeMiddle() { probe("middle") }
-    func testProbeTall() { probe("tall") }
-    func testProbeBounds() { probe("bounds") }
-
-    private func probe(_ caret: String) {
-        app.launchEnvironment["CARET"] = caret
-        launch(showing: rows(80))
-        row("row 75").tap()
-        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 30))
-        print("PROBE keys", app.keyboards.keys.allElementsBoundByIndex.map(\.identifier))
-        let space = app.keyboards.keys["space"].coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-        for (name, x, y) in [("left", -80.0, 0.0), ("right", 80, 0), ("up", 0, -80), ("down", 0, 40)] {
-            space.press(forDuration: 1.5, thenDragTo: space.withOffset(CGVector(dx: x, dy: y)), withVelocity: 60, thenHoldForDuration: 0.5)
-            print("PROBE", caret, name, app.staticTexts["input"].label)
-            print("PROBE", caret, name, app.staticTexts["copied"].label.replacingOccurrences(of: "\n", with: " | "))
-        }
-        add(XCTAttachment(screenshot: app.screenshot()))
-    }
-
     // MARK: - Helpers
 
     private func rows(_ count: Int) -> String {
@@ -223,6 +218,20 @@ final class SSHTerminalUITests: XCTestCase {
     private func copied() -> String {
         XCTAssertTrue(waitForLabel("copied", NSPredicate(format: "label != ''")))
         return app.staticTexts["copied"].label
+    }
+
+    private func dragTheSpaceBar(by offset: CGVector) {
+        row("row 75").tap()
+        let space = app.keyboards.keys["space"]
+        XCTAssertTrue(space.waitForExistence(timeout: 30))
+        let middle = space.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        middle.press(forDuration: 1.5, thenDragTo: middle.withOffset(offset), withVelocity: 60, thenHoldForDuration: 0.5)
+    }
+
+    /// The same key several times and nothing else. How often is up to the system.
+    private func assertOnlyInput(_ key: String) {
+        XCTAssertTrue(waitForInput(containing: key + "\"\"" + key))
+        XCTAssertEqual(app.staticTexts["input"].label.replacingOccurrences(of: "\"\(key)\"", with: ""), "")
     }
 
     private func waitForInput(containing text: String) -> Bool {

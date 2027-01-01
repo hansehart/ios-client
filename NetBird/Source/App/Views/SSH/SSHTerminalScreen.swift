@@ -183,26 +183,19 @@ private final class SSHTerminalKeyboard: UITextView, UITextViewDelegate {
 
     // MARK: Cursor
 
-    /// Where the held space bar last moved the cursor to.
+    /// Where the finger on the space bar was at the last step.
     private var cursorPoint = CGPoint.zero
 
-    override func beginFloatingCursor(at point: CGPoint) { cursorPoint = point; probe("begin \(point) bounds \(bounds)") }
-
-    private var probed = ""
-    private func probe(_ line: String) { probed += line + "\n"; UIPasteboard.general.string = probed }
-    override func caretRect(for position: UITextPosition) -> CGRect {
-        switch ProcessInfo.processInfo.environment["CARET"] {
-        case "middle": return CGRect(x: bounds.midX, y: 0, width: 2, height: bounds.height)
-        case "tall": return CGRect(x: bounds.midX, y: -500, width: 2, height: 1000)
-        case "bounds": return bounds
-        default: return super.caretRect(for: position)
-        }
+    override func beginFloatingCursor(at point: CGPoint) {
+        // Composing moves the cursor in its own text.
+        guard markedTextRange == nil else { return super.beginFloatingCursor(at: point) }
+        cursorPoint = point
     }
 
     /// Sends an arrow key for each cell. A step drops what the finger drifted
     /// on the other axis, or moving along a command would recall an older one.
     override func updateFloatingCursor(at point: CGPoint) {
-        probe("\(point.x),\(point.y)")
+        guard markedTextRange == nil else { return super.updateFloatingCursor(at: point) }
         let cell = " ".size(withAttributes: [.font: font as Any])
         let cols = Int((point.x - cursorPoint.x) / cell.width)
         let rows = Int((point.y - cursorPoint.y) / cell.height)
@@ -215,7 +208,9 @@ private final class SSHTerminalKeyboard: UITextView, UITextViewDelegate {
         }
     }
 
-    override func endFloatingCursor() { probe("end") }
+    override func endFloatingCursor() {
+        if markedTextRange != nil { super.endFloatingCursor() }
+    }
 
     private func press(_ usage: UIKeyboardHIDUsage, times: Int) {
         guard let key = Self.keys[usage] else { return }

@@ -1,1 +1,0 @@
--only-testing:NetBirdUITests/SSHTerminalUITests/testProbeNone -only-testing:NetBirdUITests/SSHTerminalUITests/testProbeMiddle -only-testing:NetBirdUITests/SSHTerminalUITests/testProbeTall -only-testing:NetBirdUITests/SSHTerminalUITests/testProbeBounds 
